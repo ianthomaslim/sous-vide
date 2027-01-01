@@ -2,6 +2,7 @@ export default [
   {
     id: 'char-siu', name: 'Char siu kapsim', aka: 'chasio, charsiu, bbq pork collar, babi merah',
     intro: 'The classic cut for char siu. Ten hours at 65 °C keeps it sliceable and juicy.',
+    kids: 'Sweet and mild. Slice it thin, or dice it into fried rice.',
     glaze: '#b5281c', art: 'slices', top: 'sesame',
     temp: 65, hours: 10, hold: 14, thick: 4, serves: 4, active: 30,
     ingredients: {
@@ -32,6 +33,7 @@ export default [
   {
     id: 'sate-babi', name: 'Sate babi manis', aka: 'sweet pork satay skewers',
     intro: 'Cooked through before it meets the charcoal, so the grill only has to add smoke and char.',
+    kids: 'Take the meat off the skewers, and serve the peanut sauce without chilli.',
     glaze: '#5b2a12', art: 'cubes', top: 'lime',
     temp: 60, hours: 5, hold: 8, thick: 2, serves: 4, active: 40,
     ingredients: {
@@ -46,6 +48,7 @@ export default [
   {
     id: 'pulled-pork', name: 'Pulled pork', aka: 'bbq pork shoulder, american',
     intro: 'American barbecue pork without a smoker. The oven at the end makes the bark.',
+    kids: 'Leave the cayenne out of the rub. Good in soft buns.',
     glaze: '#6e2f17', art: 'slab', top: 'sesame',
     temp: 74, hours: 20, hold: 24, thick: 6, serves: 8, active: 35,
     ingredients: {
@@ -61,6 +64,7 @@ export default [
   {
     id: 'shogayaki', name: 'Ginger pork steak', aka: 'shogayaki, japanese pork collar',
     intro: 'Shogayaki as a thick steak: pink, juicy and covered in ginger soy.',
+    kids: 'Use half the ginger. Slice it thin over rice.',
     glaze: '#a65a22', art: 'slab', top: 'scallion',
     temp: 60, hours: 4, hold: 8, thick: 2.5, serves: 4, active: 25,
     ingredients: {
@@ -90,21 +94,23 @@ export default [
   {
     id: 'kapsim-katsu', name: 'Kapsim katsu', aka: 'tonkatsu, breaded pork cutlet, japanese',
     intro: 'Already cooked, so the oil only has to brown the crumbs. No dry centre and no guessing.',
+    kids: 'Cut it into fingers for dipping. If pink meat puts them off, use 65 °C for 3 hours.',
     glaze: '#d9922f', art: 'slab', top: 'crackle',
     temp: 60, hours: 3, hold: 6, thick: 2.5, serves: 4, active: 35,
     ingredients: {
       'Pork': ['4 kapsim steaks, 180 g each and 2.5 cm thick', '7 g fine salt', '0.5 tsp ground white pepper'],
       'Coating': ['60 g plain flour', '2 eggs, beaten', '150 g panko', '700 ml oil, for frying'],
-      'Sauce': ['4 tbsp ketchup', '3 tbsp Worcestershire sauce', '1 tbsp oyster sauce', '1 tbsp sugar'],
+      'To serve': ['1 batch [[tonkatsu-sauce]]', '0.25 cabbage, shredded fine'],
     },
     before: ['Season the steaks, bag in a single layer and seal.'],
-    finish: ['Chill in ice water for 15 minutes so the crust has time to brown. Pat very dry.', 'Coat in flour, then egg, then panko, pressing the crumbs on.', 'Fry at 180 °C for 2 to 3 minutes until golden, turning once. Drain on a rack for 2 minutes.', 'Stir the sauce together. Slice the katsu and serve with shredded cabbage.'],
+    finish: ['Chill in ice water for 15 minutes so the crust has time to brown. Pat very dry.', 'Coat in flour, then egg, then panko, pressing the crumbs on.', 'Fry at 180 °C for 2 to 3 minutes until golden, turning once. Drain on a rack for 2 minutes.', 'Slice the katsu and serve with the sauce and cabbage.'],
     tip: 'Chicken breast works the same way after 2 hours at 62 °C.',
-    sauces: ['honey-mustard', 'salted-egg', 'sambal-bawang'],
+    sauces: ['tonkatsu-sauce', 'honey-mustard', 'salted-egg'],
   },
   {
     id: 'carnitas', name: 'Carnitas', aka: 'mexican pulled pork tacos',
     intro: 'Mexican shoulder with orange and cumin, crisped in its own fat.',
+    kids: 'Mild, with no chilli. Good in a soft tortilla with cheese.',
     glaze: '#b87333', art: 'cubes', top: 'lime',
     temp: 77, hours: 12, hold: 16, thick: 5, serves: 6, active: 30,
     ingredients: {
@@ -119,6 +125,7 @@ export default [
   {
     id: 'ku-lo-yuk', name: 'Ku lo yuk', aka: 'koloke, sweet and sour pork, asam manis',
     intro: 'Sweet and sour pork with a tender centre. The bath cooks it and a quick fry adds the crunch.',
+    kids: 'No chilli in it. Cut the peppers small, or serve them on the side.',
     glaze: '#e0542a', art: 'cubes', top: 'scallion',
     temp: 65, hours: 5, hold: 8, thick: 3, serves: 4, active: 40,
     ingredients: {
@@ -130,5 +137,97 @@ export default [
     finish: ['Chill in ice water for 15 minutes. Drain and pat dry.', 'Toss in the egg, then the cornflour, and press it on.', 'Fry at 190 °C for 2 minutes until crisp. Drain.', 'Stir-fry the onion and pepper for 2 minutes. Add the sauce and pineapple, boil, then toss the pork through and serve at once.'],
     tip: 'Fry a second time for 30 seconds just before tossing for a crust that stays crisp longer.',
     sauces: ['sweet-sour'],
+  },
+  {
+    id: 'apple-pork', name: 'Apple pork steaks', aka: 'pork chop apple sauce gravy',
+    intro: 'Juicy steaks with buttery apples. Sweet enough that nobody asks for ketchup.',
+    kids: 'Slice it thin across the grain. If pink meat puts them off, use 65 °C for 4 hours.',
+    glaze: '#c98a3a', art: 'slab', top: 'herb',
+    temp: 62, hours: 4, hold: 8, thick: 2.5, serves: 4, active: 25,
+    ingredients: {
+      'Pork': ['4 kapsim steaks, 200 g each and 2.5 cm thick', '6 g fine salt', '0.25 tsp ground black pepper', '1 tbsp neutral oil'],
+      'Apples': ['30 g butter', '2 apples, in wedges', '200 ml apple juice', '1 tsp Dijon mustard', '1 tsp light soy sauce'],
+    },
+    before: ['Season the steaks, bag in a single layer and seal.'],
+    finish: ['Pat the steaks very dry and sear in hot oil for 1 minute a side. Take them out.', 'Fry the apples in the butter for 4 minutes until golden.', 'Add the juice, mustard, soy and 3 tbsp of the bag juices. Boil for 4 minutes until syrupy, then pour over the steaks.'],
+    tip: 'Firm apples such as Fuji or Granny Smith hold their shape best.',
+    sauces: ['brown-gravy', 'honey-mustard'],
+  },
+  {
+    id: 'japanese-curry', name: 'Japanese pork curry', aka: 'kare raisu curry rice',
+    intro: 'Thick, mild curry with carrots and potatoes. The pork stays soft instead of going stringy.',
+    kids: 'Buy the mild roux, often marked amakuchi. The grated apple makes it sweeter.',
+    glaze: '#a8641e', art: 'bowl', top: 'none',
+    temp: 70, hours: 10, hold: 14, thick: 3, serves: 6, active: 40,
+    ingredients: {
+      'Pork': ['800 g kapsim, in 3 cm cubes', '6 g fine salt'],
+      'Curry': ['1 tbsp neutral oil', '2 onions, sliced', '2 carrots, in chunks', '3 potatoes, in chunks', '1 apple, grated', '800 ml chicken stock', '120 g Japanese curry roux, mild'],
+      'To serve': ['450 g short-grain rice, cooked'],
+    },
+    before: ['Salt the pork, bag in a single layer and seal.'],
+    finish: ['Fry the onions in the oil for 12 minutes until brown.', 'Add the carrots, potatoes, apple, stock and strained bag juices. Simmer for 15 minutes until tender.', 'Take off the heat and stir in the roux until it melts. Simmer for 5 minutes.', 'Fold in the pork and serve on the rice.'],
+    tip: 'Put kapsim katsu on top instead of pork cubes for katsu curry.',
+    sauces: [],
+  },
+  {
+    id: 'bakut-teh', name: 'Bak kut teh', aka: 'bakut teh pork herbal pepper soup',
+    intro: 'Peppery garlic broth with pork that pulls apart. Simmer the broth, not the meat.',
+    kids: 'Use half the peppercorns, and pass the soy at the table.',
+    glaze: '#b98a55', art: 'bowl', top: 'scallion',
+    temp: 74, hours: 14, hold: 18, thick: 4, serves: 4, active: 35,
+    ingredients: {
+      'Pork': ['900 g kapsim, in 4 cm chunks', '7 g fine salt'],
+      'Broth': ['1.2 litres pork or chicken stock', '2 garlic bulbs, whole', '1 tbsp white peppercorns, cracked', '1 sachet bak kut teh spices', '2 tbsp light soy sauce', '1 tsp dark soy sauce'],
+      'To serve': ['100 g tofu puffs', '2 cakwe (Chinese doughnuts), sliced', '2 spring onions, sliced', '300 g rice, cooked'],
+    },
+    before: ['Salt the pork, bag in a single layer and seal.'],
+    finish: ['Simmer the broth ingredients for 45 minutes. Strain, keeping the garlic.', 'Boil the bag juices, strain them into the broth and add the tofu puffs for 5 minutes.', 'Put the pork and garlic in bowls and pour over the boiling broth. Serve with cakwe and rice.'],
+    tip: 'Swap half the kapsim for ribs. They take the same bath.',
+    sauces: ['sambal-kecap'],
+  },
+  {
+    id: 'souvlaki', name: 'Pork souvlaki', aka: 'greek pork skewers pita gyros',
+    intro: 'Greek skewers with oregano and lemon, stuffed into warm pita.',
+    kids: 'Take the meat off the skewers, and let them fill their own pita.',
+    glaze: '#c58a3c', art: 'cubes', top: 'herb',
+    temp: 60, hours: 5, hold: 8, thick: 2.5, serves: 4, active: 30,
+    ingredients: {
+      'Pork': ['800 g kapsim, in 2.5 cm cubes', '8 g fine salt', '3 tbsp olive oil', '2 tsp dried oregano', '1 tsp garlic powder', '0.5 tsp ground black pepper', '3 strips lemon zest'],
+      'To serve': ['4 pita breads, warm', '1 batch [[garlic-yoghurt]]', '2 tomatoes, sliced', '1 cucumber, sliced', '1 lemon, in wedges'],
+    },
+    before: ['Mix the pork with everything in its list. Bag in a single layer and seal.'],
+    finish: ['Drain the pork, pat dry and thread onto 8 skewers.', 'Grill very hot for 1 to 2 minutes a side until charred in spots.', 'Squeeze over some lemon and serve in the pita with the yoghurt, tomato and cucumber.'],
+    tip: 'Boneless chicken thigh works too: 65 °C for 2 hours.',
+    sauces: ['garlic-yoghurt'],
+  },
+  {
+    id: 'al-pastor', name: 'Pork al pastor', aka: 'mexican pineapple tacos',
+    intro: 'Mexican taco-stand pork with dried chilli and pineapple.',
+    glaze: '#cc4a1f', art: 'slices', top: 'lime',
+    temp: 65, hours: 8, hold: 12, thick: 2, serves: 6, active: 40,
+    ingredients: {
+      'Pork': ['1 kg kapsim, in steaks 2 cm thick', '10 g fine salt'],
+      'Marinade': ['4 dried guajillo chillies, soaked', '1 chipotle chilli in adobo', '100 ml tinned pineapple juice', '2 tbsp white vinegar', '4 garlic cloves, fried', '1 tsp ground cumin', '1 tsp dried oregano'],
+      'To serve': ['4 pineapple rings', '18 small corn tortillas, warm', '1 onion, diced fine', '1 small bunch coriander, chopped', '2 limes, in wedges'],
+    },
+    before: ['Blend the marinade, boil it for 2 minutes and cool.', 'Coat the salted pork, bag in a single layer and seal.'],
+    finish: ['Drain the pork. Boil the juices down to a thick glaze.', 'Grill the pork and pineapple very hot for 2 minutes a side, brushing with the glaze.', 'Chop both small and serve in the tortillas with onion, coriander and lime.'],
+    tip: 'Never use fresh pineapple in the bag. Its enzyme turns the meat to mush. Tinned juice is safe.',
+    sauces: ['mango-salsa', 'chimichurri'],
+  },
+  {
+    id: 'vindaloo', name: 'Pork vindaloo', aka: 'goan curry indian hot sour',
+    intro: 'The Goan original: sharp with vinegar, red with Kashmiri chilli, not just hot.',
+    glaze: '#a92d14', art: 'bowl', top: 'herb',
+    temp: 70, hours: 12, hold: 18, thick: 3, serves: 4, active: 45,
+    ingredients: {
+      'Pork': ['900 g kapsim, in 3 cm cubes', '9 g fine salt'],
+      'Spice paste': ['8 dried Kashmiri chillies, soaked', '4 tbsp cider vinegar', '8 garlic cloves', '3 cm ginger', '2 tsp cumin seeds', '1 tsp black peppercorns', '4 cloves', '1 small cinnamon stick', '0.5 tsp ground turmeric', '1 tsp sugar', '3 tbsp neutral oil'],
+      'To finish': ['2 onions, sliced', '200 g tinned tomatoes'],
+    },
+    before: ['Toast the whole spices, then blend with the rest of the paste ingredients except the oil.', 'Fry the paste in the oil for 6 minutes and cool.', 'Coat the salted pork, bag in a single layer and seal.'],
+    finish: ['Brown the onions for 12 minutes. Add the tomatoes and the bag juices and simmer for 15 minutes until thick.', 'Fold in the pork for 2 minutes. Serve with rice.'],
+    tip: 'It tastes better on day two, when the vinegar has settled.',
+    sauces: ['garlic-yoghurt'],
   },
 ];

@@ -11,7 +11,9 @@ Each cut has one file in `recipes/`. Copy a recipe, change it, and give it a new
 - `temp` is in °C, `hours` and `hold` (longest time in the bath) in hours, `thick` in cm, `active` in minutes.
 - Start each ingredient with its amount (`2 tbsp soy sauce`) so the serving buttons can scale it.
 - `[[teriyaki]]` in an ingredient links to that sauce.
-- `glaze` is the colour in the drawing. `top` is the garnish: `sesame`, `scallion`, `chilli`, `herb`, `lime`, `crackle` or `none`.
+- `kids` is a short note on how to serve it to children. Adding it puts the recipe under the **Kid friendly** filter. The check refuses it if the bath does not pasteurise, or if the recipe has chilli and the note does not say what to do about it.
+- The **No chilli** filter works by itself from the ingredients, including linked sauces.
+- `glaze` is the colour in the drawing. `top` is the garnish: `sesame`, `scallion`, `chilli`, `herb`, `lime`, `crackle` or `none`. `art` picks another drawing: `bowl` or `bites` for anything, `cubes` or `slices` for pork.
 
 Then run the check. It fails if a bath is too short to pasteurise that thickness, or if a link is broken.
 

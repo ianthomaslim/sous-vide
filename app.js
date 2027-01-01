@@ -23,14 +23,14 @@ const scale = (line, k) => line
   .replace(/\[\[(.+?)\]\]/g, (_, id) => `<a href="#${id}">${byId[id].name.toLowerCase()}</a>`);
 
 const card = (r) => `<a class="card" href="#${r.id}" data-id="${r.id}">
-  <span class="pic" style="background:${r.cat.field}">${art(r)}</span>
+  <span class="pic" style="background:${r.cat.field}">${art(r)}${r.kids ? '<em>Kids</em>' : ''}</span>
   <b>${r.name}</b><span class="what">${r.intro}</span>
   <span class="nums">${r.temp ? `${r.temp} °C<i></i>${duration(r.hours)}` : `${r.active} min<i></i>${r.makes} ml`}</span></a>`;
 
 // Home page
 $('bath').innerHTML = bath();
 const sauces = CATS.find((c) => c.id === 'sauce').list.length;
-$('count').textContent = `${RECIPES.length - sauces} mains and ${sauces} sauces`;
+$('count').textContent = `${RECIPES.length - sauces} mains and ${sauces} sauces, ${RECIPES.filter((r) => r.kids).length} of them kid friendly`;
 $('cats').innerHTML = CATS.map((c) => `<section id="${c.id}">
   <header class="cat ${['kapsim', 'salmon'].includes(c.id) ? 'deep' : ''}" style="background:${c.field}">
     <div><h2>${c.name}</h2><p>${c.blurb}</p></div>
@@ -38,7 +38,10 @@ $('cats').innerHTML = CATS.map((c) => `<section id="${c.id}">
   </header>
   <div class="grid">${c.list.map((r) => card(byId[r.id])).join('')}</div></section>`).join('');
 
-$('filters').innerHTML = [{ id: '', name: 'All' }, ...CATS].map((c) => `<button type="button" data-cat="${c.id}" aria-pressed="${!c.id}">${c.name}</button>`).join('');
+const TOGGLES = { kids: ['Kid friendly', (r) => r.kids], mild: ['No chilli', (r) => !r.hot] };
+const on = new Set();
+$('filters').innerHTML = Object.entries(TOGGLES).map(([k, [name]]) => `<button type="button" class="toggle" data-toggle="${k}">${name}</button>`).join('')
+  + [{ id: '', name: 'All' }, ...CATS].map((c) => `<button type="button" data-cat="${c.id}">${c.short ?? c.name}</button>`).join('');
 const searchText = Object.fromEntries(RECIPES.map((r) => [r.id, JSON.stringify({ ...r, cat: r.cat.name }).toLowerCase()]));
 let cat = '';
 const filter = () => {
@@ -47,7 +50,8 @@ const filter = () => {
   for (const section of $('cats').children) {
     let here = 0;
     for (const el of section.querySelectorAll('.card')) {
-      const hit = (!cat || cat === section.id) && words.every((w) => searchText[el.dataset.id].includes(w));
+      const r = byId[el.dataset.id];
+      const hit = (!cat || cat === section.id) && [...on].every((k) => TOGGLES[k][1](r)) && words.every((w) => searchText[r.id].includes(w));
       el.hidden = !hit;
       here += hit;
     }
@@ -55,13 +59,16 @@ const filter = () => {
     shown += here;
   }
   $('none').hidden = shown > 0;
-  for (const b of $('filters').children) b.setAttribute('aria-pressed', b.dataset.cat === cat);
+  for (const b of $('filters').children) b.setAttribute('aria-pressed', b.dataset.toggle ? on.has(b.dataset.toggle) : b.dataset.cat === cat);
 };
+filter();
 $('q').addEventListener('input', filter);
 $('filters').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  cat = b.dataset.cat;
+  const k = b.dataset.toggle;
+  if (!k) cat = b.dataset.cat;
+  else if (!on.delete(k)) on.add(k);
   filter();
   if ($('recipes').getBoundingClientRect().top <= 0) $('cats').scrollIntoView();
 });
@@ -96,6 +103,7 @@ const renderRecipe = (r) => {
       <p class="small" id="note" hidden>${isSauce ? 'Amounts inside the steps are for one batch.' : `Amounts inside the steps are for ${base}. The bath time stays the same, because it depends on thickness.`}</p>
     </section>
     <section class="method" aria-label="Method">
+      ${r.kids ? `<p class="kids"><b>For kids.</b> ${r.kids}${r.honey ? ' Contains honey, so never for babies under 1.' : ''}${r.alcohol ? ' Contains a little cooking wine: boil it well, or use stock instead.' : ''}</p>` : ''}
       <h2>Method</h2>
       ${isSauce ? `<ol>${r.method.map((s) => `<li>${s}</li>`).join('')}</ol>` : `
       ${steps('Before the bath', r.before)}
@@ -138,7 +146,7 @@ const route = () => {
     return;
   }
   const target = id && $(id);
-  if (target && $('cats').contains(target) && target.hidden) { cat = ''; $('q').value = ''; filter(); }
+  if (target && $('cats').contains(target) && target.hidden) { cat = ''; on.clear(); $('q').value = ''; filter(); }
   if (wasRecipe && goingBack) scrollTo(0, homeScroll);
   else if (target) target.scrollIntoView();
   else scrollTo(0, 0);

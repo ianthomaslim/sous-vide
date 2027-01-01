@@ -50,8 +50,12 @@ h1:focus { outline: none; }
 .tools { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px 24px; padding: 12px var(--gut); background: var(--bg); border-bottom: 1px solid var(--line); }
 #filters { display: flex; gap: 6px; flex: 1; scrollbar-width: none; }
 #filters button { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--soft); font-weight: 600; cursor: pointer; }
+#filters .toggle { border: 2px solid var(--quiet); border-radius: 12px; background: transparent; }
+#filters .toggle + :not(.toggle) { margin-left: 12px; }
 #filters button:hover { background: var(--line); }
 #filters button[aria-pressed="true"] { background: var(--water); color: #fff; }
+#filters .toggle[aria-pressed="true"] { background: #f8cd4f; border-color: #f8cd4f; color: #14262b; }
+#filters .toggle[aria-pressed="true"]::before { content: "✓ "; }
 .tools label { flex: 0 1 240px; }
 #q { width: 100%; min-height: 44px; padding: 0 16px; border: 1px solid var(--quiet); border-radius: 999px; background: transparent; }
 #none { padding: 48px var(--gut); }
@@ -67,7 +71,8 @@ h1:focus { outline: none; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 232px), 1fr)); gap: 32px 20px; padding: 28px var(--gut) 56px; }
 .card { display: flex; flex-direction: column; text-decoration: none; line-height: 1.4; }
-.card .pic { display: block; margin-bottom: 10px; border-radius: 14px; overflow: hidden; }
+.card .pic { position: relative; display: block; margin-bottom: 10px; border-radius: 14px; overflow: hidden; }
+.pic em { position: absolute; left: 10px; top: 10px; padding: 1px 10px; border-radius: 999px; background: #fff; color: #14262b; font: 700 14px/1.6 Figtree, system-ui, sans-serif; }
 .card svg { transition: transform .25s; }
 .card:hover svg { transform: scale(1.05); }
 .card b { font-size: 19px; line-height: 1.2; }
@@ -117,6 +122,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 .water { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; margin: 28px 0; padding: 20px 24px; border-radius: 14px; background: linear-gradient(var(--water), var(--deep)); color: #fff; }
 .water b { font: 400 36px/1.1 var(--fat); }
 .water p { flex: 1 1 100%; }
+.kids { margin-bottom: 28px; padding: 16px 20px; border-radius: 14px; background: #f8cd4f; color: #14262b; }
 .warn { padding: 16px 20px; border-radius: 14px; background: light-dark(#ffe1d6, #4a1b10); }
 .tip { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); max-width: 64ch; }
 .with h2 { padding: 0 var(--gut); font-size: 30px; }

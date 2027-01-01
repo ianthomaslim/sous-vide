@@ -16,6 +16,7 @@ export default [
   {
     id: 'babi-kecap', name: 'Babi kecap', aka: 'sweet soy pork belly, semur babi',
     intro: 'Belly cubes in sweet soy with star anise and clove. The sauce goes into the bag and becomes the glaze.',
+    kids: 'Leave out the chillies and add boiled eggs. The sauce is sweet, so use it sparingly.',
     glaze: '#4a2110', art: 'cubes', top: 'chilli',
     temp: 77, hours: 10, hold: 12, thick: 4, serves: 4, active: 35,
     ingredients: {
@@ -31,6 +32,7 @@ export default [
   {
     id: 'char-siu-belly', name: 'Char siu belly', aka: 'chasio, charsiu, bbq pork samcan',
     intro: 'Red, sticky and charred at the edges, with more fat than the usual collar version.',
+    kids: 'Sweet and mild. Trim the charred edges and slice it thin.',
     glaze: '#b02a1c', art: 'slices', top: 'sesame',
     temp: 70, hours: 16, hold: 24, thick: 4, serves: 4, active: 30,
     ingredients: {
@@ -61,6 +63,7 @@ export default [
   {
     id: 'hong-shao-rou', name: 'Hong shao rou', aka: 'red braised pork belly, ang sio bak',
     intro: 'Shanghai red-braised belly with rock sugar and Shaoxing wine. Glossy and deep, less sweet than babi kecap.',
+    kids: 'Mild and very soft. Take out the star anise and cinnamon before serving.',
     glaze: '#7c2413', art: 'cubes', top: 'scallion',
     temp: 77, hours: 10, hold: 12, thick: 4, serves: 4, active: 35,
     ingredients: {
@@ -90,6 +93,7 @@ export default [
   {
     id: 'chashu', name: 'Ramen chashu', aka: 'japanese rolled pork belly, cha shu',
     intro: 'Rolled belly for ramen or rice bowls. Slice it cold, then torch it.',
+    kids: 'Good in noodles. Skip the torching for little ones and warm the slices in broth.',
     glaze: '#8a4a20', art: 'slices', top: 'scallion',
     temp: 70, hours: 24, hold: 30, thick: 7, serves: 6, active: 35,
     ingredients: {
@@ -133,6 +137,7 @@ export default [
   {
     id: 'cider-belly', name: 'Cider and mustard belly', aka: 'western roast pork belly apple',
     intro: 'A Sunday roast version with apple, mustard and thyme.',
+    kids: 'Use apple juice instead of cider.',
     glaze: '#cf9a3f', top: 'herb',
     temp: 70, hours: 16, hold: 24, thick: 4.5, serves: 6, active: 35,
     ingredients: {
@@ -142,6 +147,97 @@ export default [
     before: ['Rub the pork with the salt, pepper and garlic powder. Bag with the thyme and seal.'],
     finish: ['Chill in ice water for 30 minutes so the fat firms, then cut into 6 portions and pat dry.', 'Put the portions fat side down in a cold pan. Cook over medium heat for 8 minutes until deep golden, then 1 minute on each other side.', 'Pour off the fat. Boil the cider with the bag juices until reduced to about 150 ml.', 'Take off the heat, then whisk in the mustard, vinegar and butter.'],
     tip: 'Good with mashed potato and cabbage fried in the pork fat.',
-    sauces: ['honey-mustard', 'bag-juice'],
+    sauces: ['brown-gravy', 'honey-mustard', 'bag-juice'],
+  },
+  {
+    id: 'adobo', name: 'Pork adobo', aka: 'filipino adobong baboy soy vinegar',
+    intro: 'The Filipino classic: soy, vinegar, garlic and bay, reduced until it clings.',
+    kids: 'Strain out the peppercorns and bay, and spoon the sauce thinly. It is salty and a little sour.',
+    glaze: '#6a3216', art: 'cubes', top: 'none',
+    temp: 75, hours: 10, hold: 14, thick: 4, serves: 4, active: 30,
+    ingredients: {
+      'Pork': ['900 g pork belly, in 4 cm cubes'],
+      'Sauce': ['80 ml soy sauce', '80 ml cane or white vinegar', '8 garlic cloves, crushed', '3 bay leaves', '1 tsp black peppercorns', '1 tbsp brown sugar'],
+    },
+    before: ['Simmer the sauce ingredients for 3 minutes, then cool completely.', 'Bag with the pork in a single layer and seal.'],
+    finish: ['Strain the juices into a pan, skim off the fat and keep 1 tbsp of it. Boil the juices for 8 to 10 minutes until glossy.', 'Brown the pork in the fat you kept, 1 minute a side.', 'Toss the pork in the sauce and serve with rice.'],
+    tip: 'Use half pork and half boneless chicken thigh if you like. Cook the chicken in its own bag for the last 2 hours.',
+    sauces: ['garlic-yoghurt'],
+  },
+  {
+    id: 'kakuni', name: 'Kakuni', aka: 'japanese braised pork belly daikon egg',
+    intro: 'Thick Japanese belly blocks in a light soy and dashi broth, with daikon and eggs.',
+    kids: 'Mild and very soft. Cut it small, and trim some of the fat if they do not like it.',
+    glaze: '#8a4b1e', art: 'cubes', top: 'scallion',
+    temp: 77, hours: 12, hold: 14, thick: 5, serves: 4, active: 40,
+    ingredients: {
+      'Pork': ['900 g pork belly, in 5 cm blocks'],
+      'Sauce': ['60 ml sake', '60 ml mirin', '60 ml soy sauce', '2 tbsp sugar', '4 slices ginger'],
+      'To finish': ['300 ml dashi', '0.5 daikon, in thick rounds', '4 boiled eggs, peeled', '2 spring onions, sliced'],
+    },
+    before: ['Sear the blocks in a dry pan for 2 minutes a side.', 'Boil the sake and mirin for 2 minutes to drive off the alcohol. Add the soy, sugar and ginger, then cool.', 'Bag the pork with the sauce in a single layer and seal.'],
+    finish: ['Simmer the daikon in the dashi for 20 minutes until tender.', 'Strain and skim the bag juices, add them to the pan with the eggs, and simmer for 10 minutes.', 'Warm the pork in the broth for 3 minutes. Top with spring onions.'],
+    tip: 'Chill the bag overnight and the fat lifts off in one piece.',
+    sauces: ['mustard-dip'],
+  },
+  {
+    id: 'honey-garlic-belly', name: 'Honey garlic belly bites', aka: 'sticky pork bites samcan madu',
+    intro: 'Small crisp cubes in sticky honey garlic sauce. They disappear first at parties.',
+    kids: 'Cut the cubes small for under 5s, because belly fat is chewy when it cools.',
+    glaze: '#d98a24', art: 'cubes', top: 'sesame',
+    temp: 70, hours: 16, hold: 24, thick: 3, serves: 4, active: 30,
+    ingredients: {
+      'Pork': ['900 g skinless pork belly, in strips 3 cm thick', '7 g fine salt', '0.5 tsp ground white pepper'],
+      'To finish': ['1 batch [[honey-garlic]]', '1 tsp toasted sesame seeds'],
+    },
+    before: ['Season the strips, bag in a single layer and seal.'],
+    finish: ['Chill in ice water for 1¼ hours so the strips cut cleanly. Pat dry and cut into 2 cm cubes.', 'Fry in a dry pan over medium heat for 8 minutes, turning, until crisp. Pour off the fat.', 'Add the sauce and toss for 1 minute until sticky. Top with sesame.'],
+    tip: 'Air fryer: 200 °C for 10 minutes, then toss in the hot sauce.',
+    sauces: ['honey-garlic'],
+  },
+  {
+    id: 'hui-guo-rou', name: 'Twice-cooked pork', aka: 'hui guo rou sichuan doubanjiang',
+    intro: 'Sichuan belly, sliced thin and fried with chilli bean paste and leeks.',
+    glaze: '#b9341c', art: 'slices', top: 'scallion',
+    temp: 77, hours: 9, hold: 12, thick: 4, serves: 4, active: 30,
+    ingredients: {
+      'Pork': ['700 g pork belly slab', '5 g fine salt', '4 slices ginger', '1 spring onion, in lengths'],
+      'Stir-fry': ['2 tbsp chilli bean paste (doubanjiang)', '1 tbsp sweet bean paste or hoisin sauce', '1 tbsp fermented black beans, rinsed', '2 leeks, sliced on a slant', '1 green pepper, in squares', '1 tsp light soy sauce', '1 tsp sugar'],
+    },
+    before: ['Salt the pork, bag with the ginger and spring onion, and seal.'],
+    finish: ['Chill in ice water for 1¾ hours, then slice 3 mm thick.', 'Fry the slices in a dry wok over high heat for 3 minutes until the edges curl. Push them aside.', 'Fry the bean pastes and black beans in the fat for 1 minute until red.', 'Add the leeks, green pepper, soy and sugar. Toss everything for 2 minutes.'],
+    tip: 'The pork must be cold to slice thin. Do the bath a day ahead.',
+    sauces: ['ginger-scallion'],
+  },
+  {
+    id: 'kra-pao', name: 'Crispy belly kra pao', aka: 'thai basil pork moo krob',
+    intro: 'Crisp belly cubes with garlic, chilli and holy basil, and a fried egg on top.',
+    glaze: '#8a3a17', art: 'cubes', top: 'herb',
+    temp: 70, hours: 16, hold: 24, thick: 4, serves: 4, active: 30,
+    ingredients: {
+      'Pork': ['800 g skinless pork belly slab', '6 g fine salt'],
+      'Stir-fry': ['6 garlic cloves', '8 bird’s eye chillies', '2 tbsp oyster sauce', '1 tbsp light soy sauce', '1 tbsp fish sauce', '1 tsp dark soy sauce', '2 tsp sugar', '2 large handfuls holy basil or lemon basil (kemangi)'],
+      'To serve': ['4 eggs, fried crisp', '300 g jasmine rice, cooked'],
+    },
+    before: ['Salt the pork, bag flat and seal.'],
+    finish: ['Chill in ice water for 1¾ hours. Pat dry and cut into 2 cm cubes.', 'Fry in a dry pan for 8 minutes until crisp all over. Pour off most of the fat.', 'Pound the garlic and chillies and fry with the pork for 30 seconds.', 'Add the sauces and sugar for 1 minute. Take off the heat, stir in the basil, and serve with the rice and eggs.'],
+    tip: 'Siu yuk left over from last night is perfect here. Add it at the end so it stays crisp.',
+    sauces: ['nuoc-cham'],
+  },
+  {
+    id: 'gua-bao', name: 'Pork belly bao', aka: 'gua bao taiwanese steamed buns',
+    intro: 'Taiwanese steamed buns with soft belly, pickled greens and sweet peanut dust.',
+    kids: 'Fun to build at the table. Grind the peanuts to powder, and skip them if there is an allergy.',
+    glaze: '#7a3a18', art: 'slices', top: 'herb',
+    temp: 77, hours: 10, hold: 14, thick: 5, serves: 4, active: 35,
+    ingredients: {
+      'Pork': ['900 g skinless pork belly slab, 5 cm thick'],
+      'Sauce': ['3 tbsp Shaoxing wine', '3 tbsp light soy sauce', '2 tbsp brown sugar', '1 tsp five-spice powder', '2 star anise'],
+      'To serve': ['12 bao buns, steamed', '100 g pickled mustard greens, chopped', '50 g roasted peanuts, ground with 2 tbsp sugar', '1 small bunch coriander'],
+    },
+    before: ['Boil the wine for 1 minute. Add the rest of the sauce ingredients and cool.', 'Bag the pork with the sauce and seal.'],
+    finish: ['Lift out the pork and rest it for 10 minutes, then slice 1 cm thick.', 'Strain and skim the juices and boil until syrupy. Turn the slices in the glaze.', 'Fill the buns with pork, greens, peanut dust and coriander.'],
+    tip: 'Freeze cooked slices in their sauce, 3 to a bag, for quick buns later.',
+    sauces: ['hainan-chilli'],
   },
 ];

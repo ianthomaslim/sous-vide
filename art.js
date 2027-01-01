@@ -50,6 +50,26 @@ const cuts = {
   slices: (k, g, t, s) => shadow() + [0, 1, 2, 3].map((i) => block(150 - i * 40, 58 + i * 8, 48, 60, 16, k, g, t, 0.35, s + i)).join(''),
 };
 
+const bowl = (g, r, s, inside) => `${shadow(120, 140, 62, 9)}
+    <path d="M36 66C40 112 76 142 120 142C164 142 200 112 204 66Z" fill="#fff"/><path d="M150 138C182 128 202 102 204 66H176C174 100 166 122 150 138Z" fill="#d5dde0"/>
+    <path d="M42 90Q120 124 198 90L195 99Q120 133 45 99Z" fill="#2f6fb3"/>
+    <ellipse cx="120" cy="66" rx="84" ry="27" fill="#fff"/><ellipse cx="120" cy="68" rx="74" ry="21" ${fill(dark(g, 30))}/><ellipse cx="120" cy="70" rx="70" ry="18" ${fill(g)}/>
+    <path d="M64 66Q84 54 122 55Q92 60 78 72Z" ${fill(lite(g, 55))} opacity=".75"/>
+    ${inside}
+    ${garnish(r.top, (u, v) => [72 + u * 84, 60 + v * 20], 0.7, s)}`;
+
+// Any recipe can ask for one of these with `art`.
+const MEAT = { belly: '#b9685a', kapsim: '#b06250', breast: '#fff0dc', thigh: '#e9c79c', salmon: '#f6855f', dory: '#fffaf0' };
+const shared = {
+  bowl: (g, r, s) => bowl(g, r, s, [[86, 64, -14], [112, 58, 6], [140, 63, 18]].map(([x, y, a]) => `<g transform="rotate(${a} ${x} ${y})">
+    <rect x="${x - 17}" y="${y - 9}" width="38" height="18" rx="8" ${fill(dark(MEAT[r.cat.id], 28))}/><rect x="${x - 19}" y="${y - 12}" width="38" height="17" rx="8" ${fill(MEAT[r.cat.id])}/></g>`).join('')),
+  bites: (g, r, s) => shadow() + [[88, 52, 0.95], [150, 56, 1], [52, 98, 1.05], [118, 100, 1.15], [184, 98, 1]].map(([x, y, k], i) => `<g transform="translate(${x} ${y}) rotate(${(i * 37) % 24 - 12}) scale(${k})">
+    <path d="M-32 4C-34-16-16-26 4-24C24-24 36-12 33 6C32 24 14 30-6 28C-24 28-32 20-32 4Z" ${fill(dark(g, 36))}/>
+    <path d="M-32 0C-34-20-16-30 4-28C24-28 36-16 33 2C32 18 14 23-6 22C-24 22-32 14-32 0Z" ${fill(g)}/>
+    ${scatter(13, s + i).map(([u, v, q]) => `<circle cx="${(-24 + u * 50).toFixed(1)}" cy="${(-20 + v * 36).toFixed(1)}" r="${(1.6 + q * 1.8).toFixed(1)}" ${fill(q > 0.5 ? lite(g, 55) : dark(g, 24))}/>`).join('')}</g>`).join('')
+    + garnish(r.top, (u, v) => [40 + u * 150, 40 + v * 70], 0.8, s),
+};
+
 const shapes = {
   belly: (g, r, s) => cuts[r.art ?? 'slab']('belly', g, r.top, s),
   kapsim: (g, r, s) => cuts[r.art ?? 'slab']('kapsim', g, r.top, s),
@@ -75,17 +95,11 @@ const shapes = {
     <path d="M58 82C62 60 104 52 138 58C170 58 190 70 178 84C170 100 128 100 104 104C78 108 56 100 58 82Z" ${fill(g)}/>
     <path d="M72 78C82 64 108 60 130 62C108 66 90 72 82 86Z" ${fill(lite(g, 55))} opacity=".75"/>
     ${garnish(r.top, (u, v) => [70 + u * 100, 64 + v * 32], 0.9, s)}`,
-  sauce: (g, r, s) => `${shadow(120, 140, 62, 9)}
-    <path d="M36 66C40 112 76 142 120 142C164 142 200 112 204 66Z" fill="#fff"/><path d="M150 138C182 128 202 102 204 66H176C174 100 166 122 150 138Z" fill="#d5dde0"/>
-    <path d="M42 90Q120 124 198 90L195 99Q120 133 45 99Z" fill="#2f6fb3"/>
-    <ellipse cx="120" cy="66" rx="84" ry="27" fill="#fff"/><ellipse cx="120" cy="68" rx="74" ry="21" ${fill(dark(g, 30))}/><ellipse cx="120" cy="70" rx="70" ry="18" ${fill(g)}/>
-    <path d="M64 66Q84 54 122 55Q92 60 78 72Z" ${fill(lite(g, 55))} opacity=".75"/>
-    <path d="M150 70L212 20" stroke="#8f9ba1" stroke-width="7" stroke-linecap="round"/><path d="M149 68L210 19" stroke="#e8eef0" stroke-width="3" stroke-linecap="round"/>
-    ${garnish(r.top, (u, v) => [72 + u * 84, 60 + v * 20], 0.7, s)}`,
+  sauce: (g, r, s) => bowl(g, r, s, `<path d="M150 70L212 20" stroke="#8f9ba1" stroke-width="7" stroke-linecap="round"/><path d="M149 68L210 19" stroke="#e8eef0" stroke-width="3" stroke-linecap="round"/>`),
 };
 
 const seedOf = (id) => [...id].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 97, 7);
-export const art = (r) => `<svg viewBox="0 0 240 160" aria-hidden="true">${shapes[r.cat.id](r.glaze, r, seedOf(r.id))}</svg>`;
+export const art = (r) => `<svg viewBox="0 0 240 160" aria-hidden="true">${(shared[r.art] ?? shapes[r.cat.id])(r.glaze, r, seedOf(r.id))}</svg>`;
 
 // The big picture: a slab of belly in a vacuum bag, in the bath.
 export const bath = () => `<svg viewBox="0 0 620 520" role="img" aria-label="A bag of pork belly in a water bath at 70 degrees">

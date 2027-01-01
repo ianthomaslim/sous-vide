@@ -18,6 +18,8 @@ for (const r of RECIPES) {
   for (const id of [...(r.sauces ?? []), ...[...JSON.stringify(r.ingredients).matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1])]) {
     if (byId[id]?.cat.id !== 'sauce') bad(`no sauce called ${id}`);
   }
+  if (r.kids && r.unpasteurised) bad('kid friendly, but not pasteurised');
+  if (r.kids && r.hot && !/chilli|cayenne|mild|sambal|spicy/i.test(r.kids)) bad('kid friendly and has chilli, but the kids note does not deal with it');
   if (isSauce) continue;
 
   const minutes = minutesNeeded(r.cat.table, r.thick * 10, r.temp);
