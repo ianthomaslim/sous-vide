@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sous vide recipes</title>
-<meta name="description" content="Sous vide recipes for pork belly, pork kapsim, chicken breast, chicken thighs, salmon and dory, with sauces to match and a kid friendly filter. Indonesian, Chinese, Japanese, Korean and Western.">
+<meta name="description" content="Sous vide recipes for pork belly, pork kapsim, chicken breast, chicken thighs, salmon and dory, with sauces to match plus oven, air fryer, pressure cooker and other methods for every main, and a kid friendly filter. Indonesian, Chinese, Japanese, Korean and Western.">
 <meta property="og:title" content="Sous vide recipes">
 <meta property="og:description" content="Siu yuk, babi kecap, char siu, ayam goreng lengkuas, miso salmon and more, with temperatures, times and sauces.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b7480'/><path d='M5 9h22v4H5z' fill='%23c9772f'/><path d='M5 13h22v4H5z' fill='%23fff1e0'/><path d='M5 17h22v4H5z' fill='%23e88f84'/><path d='M5 21h22v3H5z' fill='%23fff1e0'/></svg>">
@@ -24,7 +24,7 @@
   <section class="hero">
     <div>
       <h1>Sous vide recipes</h1>
-      <p>Siu yuk, babi kecap, char siu kapsim, ayam goreng lengkuas, miso salmon. Set the bath, drop the bag in, finish it hot.</p>
+      <p>Siu yuk, babi kecap, char siu kapsim, ayam goreng lengkuas, miso salmon. Set the bath, drop the bag in, finish it hot. No machine? Every main also works another way, from air fryer to steamer.</p>
       <p id="count"></p>
       <a class="button" href="#recipes">Pick a recipe</a>
     </div>
@@ -34,7 +34,10 @@
   <main id="main">
     <div class="tools" id="recipes">
       <div class="scroll" id="filters" role="group" aria-label="Show"></div>
-      <label><span class="sr">Search recipes and ingredients</span><input type="search" id="q" placeholder="Search, e.g. galangal" autocomplete="off"></label>
+      <div class="find">
+        <label><span class="sr">Cook with</span><select id="way"><option value="">Any method</option></select></label>
+        <label><span class="sr">Search recipes and ingredients</span><input type="search" id="q" placeholder="Search" autocomplete="off"></label>
+      </div>
     </div>
     <p id="none" role="status" hidden>Nothing matches that. Try one ingredient, such as “ginger”, or switch off a filter.</p>
     <div id="cats"></div>
@@ -58,6 +61,7 @@
           <li><b>Not eating it now?</b> Chill the sealed bag in half ice, half water until cold through. A 4 cm piece takes 1¾ hours. Then fridge at 4 °C or less for up to 5 days, or freeze.</li>
           <li><b>Never under 54.4 °C for more than 4 hours.</b> Only the salmon here goes that low, and only for 45 minutes.</li>
           <li><b>Salmon at 50 °C is not pasteurised.</b> Use fish that was frozen at −20 °C for 7 days, which kills parasites but not bacteria. Skip it if you are pregnant, elderly, very young or have a weak immune system; use 60 °C for 1½ hours instead.</li>
+          <li><b>Cooking without the bath?</b> Use a probe thermometer. Chicken is done at 74 °C, fish at 63 °C, and pork steaks at 63 °C plus 3 minutes of rest. Braises are done when they are tender.</li>
           <li><b>Kid friendly here means</b> fully pasteurised, and mild or easy to make mild. Each recipe says what to change. Go light on soy and salt for under 5s, check fish and thighs for bones, and cut food small.</li>
           <li><b>No honey for babies under 1,</b> cooked or not.</li>
           <li><b>Raw garlic stays harsh in a cool bath.</b> Use powder or fry it first. Boil off wine and sake before they go in.</li>

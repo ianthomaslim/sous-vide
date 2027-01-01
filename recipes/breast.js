@@ -1,3 +1,5 @@
+import { breast, poachedBreast } from './ways.js';
+
 export default [
   {
     id: 'garlic-butter-breast', name: 'Garlic butter breast', aka: 'basic chicken breast, plain',
@@ -5,6 +7,7 @@ export default [
     kids: 'Plain and soft. Slice it for dipping.',
     glaze: '#d99a3a', top: 'herb',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 15,
+    ways: breast(2),
     ingredients: {
       'Chicken': ['4 chicken breasts, about 200 g each', '8 g fine salt', '0.5 tsp ground black pepper', '0.5 tsp garlic powder', '4 thyme sprigs', '1 tbsp neutral oil'],
       'Butter': ['50 g butter', '3 garlic cloves, crushed', '0.5 lemon, juiced'],
@@ -20,6 +23,7 @@ export default [
     kids: 'Serve the chilli sauce apart. The chicken, rice and cucumber are mild.',
     glaze: '#f0cf8e', top: 'scallion',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 45,
+    ways: poachedBreast(1),
     ingredients: {
       'Chicken': ['4 chicken breasts, skin on, about 200 g each', '8 g fine salt', '4 slices ginger', '2 spring onions, in lengths', '1 tsp sesame oil'],
       'Rice': ['2 tbsp chicken fat or neutral oil', '4 garlic cloves, chopped', '2 cm ginger, chopped', '300 g jasmine rice, washed', '380 ml chicken stock', '1 pandan leaf, knotted', '0.5 tsp fine salt'],
@@ -35,6 +39,7 @@ export default [
     intro: 'Warm sliced breast under raw Balinese shallot and lemongrass sambal.',
     glaze: '#e3a548', top: 'chilli',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 30,
+    ways: breast(1),
     ingredients: {
       'Chicken': ['4 chicken breasts, about 200 g each', '8 g fine salt', '1 tsp ground coriander', '0.5 tsp ground turmeric', '1 tbsp neutral oil'],
       'To serve': ['1 batch [[sambal-matah]]', '1 lime, in wedges'],
@@ -50,6 +55,7 @@ export default [
     kids: 'The soup itself has no chilli. Keep the sambal on the side.',
     glaze: '#e8b52c', art: 'bowl', top: 'scallion',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 45,
+    ways: poachedBreast(1),
     ingredients: {
       'Chicken': ['3 chicken breasts, about 200 g each', '6 g fine salt'],
       'Broth': ['6 shallots', '4 garlic cloves', '3 cm turmeric', '2 cm ginger', '3 candlenuts (kemiri)', '1 tsp ground coriander', '2 tbsp neutral oil', '2 lemongrass stalks, bruised', '4 lime leaves', '2 salam leaves', '1.2 litres chicken stock'],
@@ -65,6 +71,7 @@ export default [
     intro: 'Cold Sichuan chicken in chilli oil, black vinegar and sesame. Make it a day ahead.',
     glaze: '#c93a1e', top: 'sesame',
     temp: 60, hours: 2.75, hold: 4, thick: 4, serves: 4, active: 30,
+    ways: poachedBreast(1),
     ingredients: {
       'Chicken': ['3 chicken breasts, about 200 g each', '6 g fine salt', '4 slices ginger', '1 tsp Sichuan peppercorns'],
       'Dressing': ['3 tbsp chilli oil with its flakes', '2 tbsp light soy sauce', '1.5 tbsp Chinkiang black vinegar', '1 tbsp sesame paste or peanut butter', '2 tsp sugar', '2 garlic cloves, grated', '0.5 tsp ground Sichuan pepper'],
@@ -80,6 +87,9 @@ export default [
     intro: 'Lemon, capers and butter. On the table 10 minutes after the bag comes out.',
     glaze: '#e2b64a', top: 'lime',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 25,
+    ways: {
+      stove: ['8 min', 3, 'Cut each raw breast into 2 thin cutlets. Season, dust with the flour and fry in the oil for 3 to 4 minutes a side, until golden and 74 °C. Take them out.'],
+    },
     ingredients: {
       'Chicken': ['4 chicken breasts, about 200 g each', '7 g fine salt', '0.5 tsp ground black pepper', '2 tbsp plain flour', '2 tbsp olive oil'],
       'To serve': ['1 batch [[lemon-caper]]', '300 g spaghetti, cooked'],
@@ -95,6 +105,7 @@ export default [
     kids: 'Blend the sauce if they do not like mushroom pieces.',
     glaze: '#c9a77c', top: 'herb',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 30,
+    ways: breast(2),
     ingredients: {
       'Chicken': ['4 chicken breasts, about 200 g each', '8 g fine salt', '0.5 tsp ground black pepper', '1 tbsp neutral oil'],
       'To serve': ['1 batch [[mushroom-cream]]', '600 g potatoes, mashed'],
@@ -110,13 +121,18 @@ export default [
     kids: 'Use the lemon herb and honey soy bags, and keep the smoky chilli one for the adults.',
     glaze: '#cf7434', top: 'lime',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 6, active: 25,
+    ways: {
+      oven: ['18 min', 0, 'Put 2 raw breasts in each of 3 bowls with one marinade each, and leave for 1 hour. Roast at 220 °C for 15 to 18 minutes, until the centre reads 74 °C. Cool for up to 1 hour, then refrigerate for up to 3 days.'],
+      air: ['15 min', 0, 'Put 2 raw breasts in each of 3 bowls with one marinade each, and leave for 1 hour. Cook at 190 °C for 12 to 15 minutes, turning once, until the centre reads 74 °C. Cool for up to 1 hour, then refrigerate for up to 3 days.'],
+      grill: ['12 min', 0, 'Put 2 raw breasts in each of 3 bowls with one marinade each, and leave for 1 hour. Grill over medium-high heat for 5 to 6 minutes a side, until the centre reads 74 °C. Cool for up to 1 hour, then refrigerate for up to 3 days.'],
+    },
     ingredients: {
       'Chicken': ['6 chicken breasts, about 200 g each'],
       'Lemon herb, for 2 breasts': ['4 g fine salt', '1 tbsp olive oil', '1 tsp dried oregano', '0.5 tsp garlic powder', '2 strips lemon zest'],
       'Honey soy, for 2 breasts': ['1.5 tbsp light soy sauce', '1 tbsp honey', '1 tsp sesame oil', '0.5 tsp ginger powder'],
       'Smoky chilli, for 2 breasts': ['4 g fine salt', '1 tsp smoked paprika', '0.5 tsp ground cumin', '0.5 tsp chilli powder', '1 tbsp neutral oil'],
     },
-    before: ['Put 2 breasts in each of 3 bags, side by side. Add one marinade to each and seal.', 'Freeze now if you like. From frozen, give them 3½ hours in the bath.'],
+    before: ['Put 2 breasts in each of 3 bags, side by side. Add one marinade to each and seal.', 'Or freeze the sealed bags now. From frozen, give them 3½ hours in the bath.'],
     finish: ['To eat now: pat dry and sear for 1 minute on one side.', 'To keep: chill the sealed bags in ice water for 1¾ hours, then refrigerate for up to 5 days.', 'Slice cold for salads and rice bowls, or warm the sealed bag in a 60 °C bath for 1 hour.'],
     tip: 'Lemon juice in the bag turns the surface chalky. Use zest, and add the juice after.',
     sauces: ['peanut', 'chimichurri', 'teriyaki'],
@@ -127,6 +143,11 @@ export default [
     kids: 'A good freezer snack: freeze them crumbed, then bake from frozen at 220 °C for 15 minutes.',
     glaze: '#dc9a35', art: 'bites', top: 'none',
     temp: 65, hours: 2, hold: 4, thick: 4, serves: 4, active: 35,
+    ways: {
+      air: ['12 min', 0, 'Cut the raw chicken into 3 cm pieces and season. Coat in flour, egg, then the panko mixed with the parmesan, and spray well with oil. Cook at 200 °C for 10 to 12 minutes, shaking once, until 74 °C inside.'],
+      oven: ['18 min', 0, 'Cut the raw chicken into 3 cm pieces and season. Coat in flour, egg, then the panko mixed with the parmesan, and spray well with oil. Bake at 220 °C for 15 to 18 minutes, turning once, until 74 °C inside.'],
+      stove: ['5 min', 0, 'Cut the raw chicken into 3 cm pieces and season. Coat in flour, egg, then the panko mixed with the parmesan. Fry at 170 °C for 4 to 5 minutes, until golden and 74 °C inside.'],
+    },
     ingredients: {
       'Chicken': ['3 chicken breasts, about 200 g each', '5 g fine salt', '0.5 tsp garlic powder'],
       'Coating': ['50 g plain flour', '2 eggs, beaten', '120 g panko', '30 g parmesan, grated', '400 ml oil, for frying'],
@@ -142,6 +163,7 @@ export default [
     kids: 'The sauce hides a carrot and a courgette. Let them choose the cheese on top.',
     glaze: '#d2402a', top: 'herb',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 35,
+    ways: breast(1),
     ingredients: {
       'Chicken': ['4 chicken breasts, about 200 g each', '7 g fine salt'],
       'To finish': ['1 batch [[tomato-sauce]]', '60 g panko', '1 tbsp butter', '125 g mozzarella, sliced', '30 g parmesan, grated', '1 small bunch basil'],
@@ -157,6 +179,7 @@ export default [
     kids: 'Short pasta is easier than fettuccine for small hands.',
     glaze: '#efdcae', art: 'bowl', top: 'herb',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 25,
+    ways: breast(1),
     ingredients: {
       'Chicken': ['3 chicken breasts, about 200 g each', '5 g fine salt', '0.5 tsp garlic powder'],
       'Pasta': ['300 g fettuccine', '40 g butter', '2 garlic cloves, minced', '200 ml cream', '80 g parmesan, grated', '150 g frozen peas'],
@@ -172,6 +195,10 @@ export default [
     kids: 'Mild, soft and easy to chew. Shred the chicken fine for toddlers.',
     glaze: '#edc868', art: 'bowl', top: 'herb',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 30,
+    ways: {
+      ...poachedBreast(1),
+      stove: ['15 min', 1, 'Simmer the raw chicken gently in the soup with the vegetables for 12 to 15 minutes, until the centre reads 74 °C. Lift it out before the macaroni goes in.'],
+    },
     ingredients: {
       'Chicken': ['2 chicken breasts, about 200 g each', '3 g fine salt'],
       'Soup': ['1 tbsp butter', '4 shallots, sliced', '2 garlic cloves, minced', '1.2 litres chicken stock', '2 carrots, diced', '1 potato, diced', '0.25 tsp grated nutmeg', '0.25 tsp ground white pepper', '150 g macaroni'],
@@ -188,6 +215,10 @@ export default [
     kids: 'Keep the sambal at the adults’ end of the table. For babies, blend it smooth, use unsalted stock and leave out the soy.',
     glaze: '#f5ead2', art: 'bowl', top: 'scallion',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 30,
+    ways: {
+      stove: ['15 min', 1, 'Poach the raw chicken in the porridge stock for 12 to 15 minutes, until the centre reads 74 °C. Lift it out and use the same stock for the porridge.'],
+      pressure: ['45 min', 3, 'Put the raw chicken, rice, stock, ginger and salam in the cooker, no more than half full. Cook at high pressure for 15 minutes, then let it release by itself. Check the chicken reads 74 °C and stir the porridge smooth.'],
+    },
     ingredients: {
       'Chicken': ['2 chicken breasts, about 200 g each', '3 g fine salt'],
       'Porridge': ['200 g rice, washed', '2 litres chicken stock', '3 slices ginger', '2 salam leaves'],
@@ -203,6 +234,7 @@ export default [
     intro: 'Cold or warm breast on crisp romaine, with a mayo-based dressing instead of raw egg.',
     glaze: '#e5c98a', top: 'herb',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 25,
+    ways: breast(1),
     ingredients: {
       'Chicken': ['3 chicken breasts, about 200 g each', '6 g fine salt', '0.5 tsp ground black pepper', '1 tbsp neutral oil'],
       'Dressing': ['100 g mayonnaise', '3 anchovy fillets, mashed', '1 tbsp lemon juice', '1 tsp Dijon mustard', '1 tsp Worcestershire sauce', '1 small garlic clove, grated'],
@@ -219,6 +251,10 @@ export default [
     kids: 'Leave the chilli out of the rub and the salsa, and put hot sauce on the table for the adults.',
     glaze: '#c9642a', top: 'lime',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 30,
+    ways: {
+      ...breast(2),
+      oven: ['20 min', 3, 'Slice the raw chicken 1 cm thick and toss with the spices, oil, peppers and onion. Roast in one layer at 220 °C for 18 to 20 minutes, until the chicken reads 74 °C.'],
+    },
     ingredients: {
       'Chicken': ['3 chicken breasts, about 200 g each', '6 g fine salt', '2 tsp smoked paprika', '1 tsp ground cumin', '1 tsp garlic powder', '0.5 tsp chilli powder', '1 tbsp neutral oil'],
       'To serve': ['2 red or yellow peppers, sliced', '1 onion, sliced', '8 flour tortillas, warm', '150 g sour cream', '1 batch [[mango-salsa]]', '1 lime, in wedges'],

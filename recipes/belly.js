@@ -1,9 +1,12 @@
+import { braise, cracklingSlab, crispCubes } from './ways.js';
+
 export default [
   {
     id: 'siu-yuk', name: 'Siu yuk', aka: 'sih yuk, siew yoke, babi panggang, crispy roast pork belly',
     intro: 'Cantonese roast belly. The bath makes the meat tender, a night in the fridge dries the skin, and a hot oven blisters it.',
     glaze: '#d98a3d', top: 'crackle',
     temp: 70, hours: 16, hold: 24, thick: 4.5, serves: 6, active: 40,
+    ways: cracklingSlab(6),
     ingredients: {
       'Pork': ['1.2 kg pork belly in one flat slab, skin on', '12 g fine salt', '10 g sugar', '1.5 tsp five-spice powder (ngohiong)', '0.5 tsp ground white pepper', '1 tbsp Shaoxing wine (angciu)', '1 cube red fermented bean curd, mashed (optional)'],
       'Skin': ['1 tbsp white vinegar', '1 tsp fine salt'],
@@ -19,6 +22,7 @@ export default [
     kids: 'Leave out the chillies and add boiled eggs. The sauce is sweet, so use it sparingly.',
     glaze: '#4a2110', art: 'cubes', top: 'chilli',
     temp: 77, hours: 10, hold: 12, thick: 4, serves: 4, active: 35,
+    ways: braise(1),
     ingredients: {
       'Pork': ['900 g pork belly, in 4 cm cubes'],
       'Sauce': ['2 tbsp neutral oil', '8 shallots, sliced', '6 garlic cloves, sliced', '3 cm ginger, sliced', '100 ml kecap manis', '2 tbsp light soy sauce', '1 tbsp oyster sauce', '2 star anise', '3 cloves', '1 small cinnamon stick', '0.5 tsp ground white pepper', '0.25 tsp grated nutmeg'],
@@ -35,6 +39,11 @@ export default [
     kids: 'Sweet and mild. Trim the charred edges and slice it thin.',
     glaze: '#b02a1c', art: 'slices', top: 'sesame',
     temp: 70, hours: 16, hold: 24, thick: 4, serves: 4, active: 30,
+    ways: {
+      oven: ['1½ h', 3, 'Marinate the raw pork overnight. Roast on a rack over a tray of water at 160 °C for 1¼ hours until tender. Brush with the glaze you kept and the honey, then roast at 230 °C for 10 minutes, brushing twice.'],
+      air: ['45 min', 3, 'Marinate the raw pork overnight. Cook at 160 °C for 35 minutes until tender. Brush with the glaze you kept and the honey, then cook at 200 °C for 8 to 10 minutes, brushing twice.'],
+      grill: ['1¼ h', 3, 'Marinate the raw pork overnight. Cook away from the coals with the lid on, at about 160 °C, for 1 hour until tender. Move over the coals for 8 minutes, brushing with the glaze you kept and the honey.'],
+    },
     ingredients: {
       'Pork': ['900 g skinless pork belly, in strips 4 cm thick'],
       'Marinade': ['1 batch [[char-siu-glaze]]'],
@@ -50,6 +59,10 @@ export default [
     intro: 'Hakka belly slices steamed on preserved mustard greens, done in the bag so nothing dries out.',
     glaze: '#6b2f16', art: 'slices', top: 'scallion',
     temp: 77, hours: 12, hold: 14, thick: 4, serves: 4, active: 50,
+    ways: {
+      steam: ['2½ h', 1, 'Lay the slices skin side down in a deep bowl and put the greens on top. Cover with foil and steam for 2 to 2½ hours until tender, topping up the water.'],
+      pressure: ['1 h', 1, 'Lay the slices skin side down in a bowl with the greens on top, and cover with foil. Stand it on a rack over 400 ml water. Cook at high pressure for 40 minutes, then let it release by itself for 15 minutes, until tender.'],
+    },
     ingredients: {
       'Pork': ['900 g pork belly slab, skin on', '1 tbsp dark soy sauce', '3 tbsp neutral oil'],
       'Greens': ['100 g mei cai (preserved mustard greens)', '4 garlic cloves, chopped', '2 cm ginger, chopped', '1 tbsp sugar'],
@@ -66,6 +79,7 @@ export default [
     kids: 'Mild and very soft. Take out the star anise and cinnamon before serving.',
     glaze: '#7c2413', art: 'cubes', top: 'scallion',
     temp: 77, hours: 10, hold: 12, thick: 4, serves: 4, active: 35,
+    ways: braise(1),
     ingredients: {
       'Pork': ['900 g pork belly, skin on, in 4 cm cubes'],
       'Sauce': ['40 g rock sugar', '100 ml Shaoxing wine', '3 tbsp light soy sauce', '1 tbsp dark soy sauce', '4 slices ginger', '2 spring onions, in lengths', '2 star anise', '1 small cinnamon stick', '2 bay leaves'],
@@ -80,6 +94,7 @@ export default [
     intro: 'Bali spice paste under crackling skin. All the flavour of the whole pig, in one oven tray.',
     glaze: '#c8761e', top: 'crackle',
     temp: 70, hours: 18, hold: 24, thick: 4.5, serves: 6, active: 60,
+    ways: cracklingSlab(4),
     ingredients: {
       'Pork': ['1.2 kg pork belly slab, skin on', '12 g fine salt'],
       'Spice paste': ['10 shallots', '6 garlic cloves', '4 large red chillies', '5 bird’s eye chillies', '3 cm turmeric', '3 cm ginger', '3 cm galangal (lengkuas)', '3 cm kencur', '4 candlenuts (kemiri)', '1 tbsp coriander seeds', '1 tsp black peppercorns', '1 tsp terasi', '1 tbsp palm sugar', '3 tbsp neutral oil', '2 lemongrass stalks, bruised', '4 lime leaves, torn'],
@@ -96,6 +111,10 @@ export default [
     kids: 'Good in noodles. Skip the torching for little ones and warm the slices in broth.',
     glaze: '#8a4a20', art: 'slices', top: 'scallion',
     temp: 70, hours: 24, hold: 30, thick: 7, serves: 6, active: 35,
+    ways: {
+      stove: ['2 h', 2, 'Put the roll and the sauce in a snug pot with 500 ml water. Simmer covered for 2 hours until tender, turning every half hour. Cool in the liquid for up to 1 hour, then chill overnight.'],
+      pressure: ['1¼ h', 2, 'Put the roll and the sauce in the cooker with 200 ml water. Cook at high pressure for 45 minutes, then let it release by itself for 20 minutes, until tender. Cool in the liquid for up to 1 hour, then chill overnight.'],
+    },
     ingredients: {
       'Pork': ['1 kg skinless pork belly, rolled and tied, no more than 7 cm across'],
       'Sauce': ['100 ml soy sauce', '100 ml mirin', '50 ml sake', '30 g sugar', '4 slices ginger', '2 spring onions, in lengths'],
@@ -110,6 +129,10 @@ export default [
     intro: 'Korean belly for wrapping in lettuce with kimchi. No searing needed, so it is the easiest one here.',
     glaze: '#d9a679', art: 'slices', top: 'sesame',
     temp: 77, hours: 9, hold: 12, thick: 5, serves: 4, active: 20,
+    ways: {
+      stove: ['1 h', 2, 'Put the pork and everything in its list in a pot with 2 litres of water. Simmer covered for 50 to 60 minutes, until a skewer slides in and the meat is tender.'],
+      pressure: ['45 min', 2, 'Put the pork and everything in its list in the cooker with 750 ml water. Cook at high pressure for 25 minutes, then let it release by itself for 15 minutes, until tender.'],
+    },
     ingredients: {
       'Pork': ['900 g pork belly, in strips 5 cm thick', '3 tbsp doenjang (Korean soybean paste)', '4 g fine salt', '1 tbsp brown sugar', '1 tsp garlic powder', '4 slices ginger', '1 spring onion, in lengths'],
       'To serve': ['1 head lettuce, leaves separated', '200 g kimchi', '4 garlic cloves, sliced thin', '2 green chillies, sliced'],
@@ -124,6 +147,11 @@ export default [
     intro: 'Vietnamese caramel belly with fish sauce, coconut water and eggs.',
     glaze: '#9c5420', art: 'cubes', top: 'chilli',
     temp: 75, hours: 10, hold: 14, thick: 4, serves: 4, active: 40,
+    ways: {
+      stove: ['1½ h', 0, 'Put the pork, caramel and coconut water in a pot with 200 ml water. Simmer, partly covered, for 1¼ to 1½ hours until tender. Add the eggs and chillies for the last 20 minutes.'],
+      pressure: ['50 min', 1, 'Put the pork and caramel in the cooker with 150 ml water. Cook at high pressure for 30 minutes, then let it release by itself for 15 minutes, until tender.'],
+      slow: ['8 h', 1, 'Put the pork and caramel in the slow cooker with 100 ml water. Cook on low for 7 to 8 hours until tender.'],
+    },
     ingredients: {
       'Pork': ['900 g pork belly, in 4 cm cubes', '3 tbsp fish sauce', '0.5 tsp ground black pepper'],
       'Caramel': ['50 g sugar', '4 shallots, sliced', '3 garlic cloves, chopped'],
@@ -140,6 +168,11 @@ export default [
     kids: 'Use apple juice instead of cider.',
     glaze: '#cf9a3f', top: 'herb',
     temp: 70, hours: 16, hold: 24, thick: 4.5, serves: 6, active: 35,
+    ways: {
+      oven: ['2½ h', 3, 'Put the seasoned pork in a snug dish with 200 ml water and the thyme. Cover with foil and roast at 160 °C for 2 hours until tender. Uncover and roast at 220 °C for 20 to 25 minutes until golden, then cut into portions.'],
+      slow: ['8 h', 1, 'Put the seasoned pork and thyme in the slow cooker with 100 ml water. Cook on low for 7 to 8 hours until tender, then chill in the fridge before cutting.'],
+      pressure: ['1 h', 1, 'Put the seasoned pork and thyme in the cooker with 250 ml water. Cook at high pressure for 45 minutes, then let it release by itself for 15 minutes, until tender. Chill in the fridge before cutting.'],
+    },
     ingredients: {
       'Pork': ['1.2 kg skinless pork belly slab', '14 g fine salt', '1 tsp ground black pepper', '1 tsp garlic powder', '4 thyme sprigs'],
       'Sauce': ['300 ml dry cider or cloudy apple juice', '1 tbsp wholegrain mustard', '1 tbsp cider vinegar', '30 g cold butter'],
@@ -155,6 +188,7 @@ export default [
     kids: 'Strain out the peppercorns and bay, and spoon the sauce thinly. It is salty and a little sour.',
     glaze: '#6a3216', art: 'cubes', top: 'none',
     temp: 75, hours: 10, hold: 14, thick: 4, serves: 4, active: 30,
+    ways: braise(1),
     ingredients: {
       'Pork': ['900 g pork belly, in 4 cm cubes'],
       'Sauce': ['80 ml soy sauce', '80 ml cane or white vinegar', '8 garlic cloves, crushed', '3 bay leaves', '1 tsp black peppercorns', '1 tbsp brown sugar'],
@@ -170,6 +204,7 @@ export default [
     kids: 'Mild and very soft. Cut it small, and trim some of the fat if they do not like it.',
     glaze: '#8a4b1e', art: 'cubes', top: 'scallion',
     temp: 77, hours: 12, hold: 14, thick: 5, serves: 4, active: 40,
+    ways: braise(1),
     ingredients: {
       'Pork': ['900 g pork belly, in 5 cm blocks'],
       'Sauce': ['60 ml sake', '60 ml mirin', '60 ml soy sauce', '2 tbsp sugar', '4 slices ginger'],
@@ -186,6 +221,7 @@ export default [
     kids: 'Cut the cubes small for under 5s, because belly fat is chewy when it cools.',
     glaze: '#d98a24', art: 'cubes', top: 'sesame',
     temp: 70, hours: 16, hold: 24, thick: 3, serves: 4, active: 30,
+    ways: crispCubes(3),
     ingredients: {
       'Pork': ['900 g skinless pork belly, in strips 3 cm thick', '7 g fine salt', '0.5 tsp ground white pepper'],
       'To finish': ['1 batch [[honey-garlic]]', '1 tsp toasted sesame seeds'],
@@ -200,6 +236,10 @@ export default [
     intro: 'Sichuan belly, sliced thin and fried with chilli bean paste and leeks.',
     glaze: '#b9341c', art: 'slices', top: 'scallion',
     temp: 77, hours: 9, hold: 12, thick: 4, serves: 4, active: 30,
+    ways: {
+      stove: ['40 min', 1, 'Simmer the raw slab in water with the salt, ginger and spring onion for 35 to 40 minutes, until the centre reads at least 71 °C.'],
+      pressure: ['30 min', 1, 'Put the raw slab in the cooker with the salt, ginger, spring onion and 500 ml water. Cook at high pressure for 15 minutes, then let it release by itself for 10 minutes, until at least 71 °C.'],
+    },
     ingredients: {
       'Pork': ['700 g pork belly slab', '5 g fine salt', '4 slices ginger', '1 spring onion, in lengths'],
       'Stir-fry': ['2 tbsp chilli bean paste (doubanjiang)', '1 tbsp sweet bean paste or hoisin sauce', '1 tbsp fermented black beans, rinsed', '2 leeks, sliced on a slant', '1 green pepper, in squares', '1 tsp light soy sauce', '1 tsp sugar'],
@@ -214,6 +254,7 @@ export default [
     intro: 'Crisp belly cubes with garlic, chilli and holy basil, and a fried egg on top.',
     glaze: '#8a3a17', art: 'cubes', top: 'herb',
     temp: 70, hours: 16, hold: 24, thick: 4, serves: 4, active: 30,
+    ways: crispCubes(3),
     ingredients: {
       'Pork': ['800 g skinless pork belly slab', '6 g fine salt'],
       'Stir-fry': ['6 garlic cloves', '8 bird’s eye chillies', '2 tbsp oyster sauce', '1 tbsp light soy sauce', '1 tbsp fish sauce', '1 tsp dark soy sauce', '2 tsp sugar', '2 large handfuls holy basil or lemon basil (kemangi)'],
@@ -230,6 +271,7 @@ export default [
     kids: 'Fun to build at the table. Grind the peanuts to powder, and skip them if there is an allergy.',
     glaze: '#7a3a18', art: 'slices', top: 'herb',
     temp: 77, hours: 10, hold: 14, thick: 5, serves: 4, active: 35,
+    ways: braise(1),
     ingredients: {
       'Pork': ['900 g skinless pork belly slab, 5 cm thick'],
       'Sauce': ['3 tbsp Shaoxing wine', '3 tbsp light soy sauce', '2 tbsp brown sugar', '1 tsp five-spice powder', '2 star anise'],

@@ -1,3 +1,5 @@
+import { bonelessThigh, stewedThigh } from './ways.js';
+
 export default [
   {
     id: 'crispy-thigh', name: 'Crispy-skin thighs', aka: 'basic chicken thigh, bone in',
@@ -5,6 +7,11 @@ export default [
     kids: 'Take the meat off the bone for under 5s.',
     glaze: '#cf7a25', top: 'herb',
     temp: 74, hours: 2, hold: 4, thick: 4, serves: 4, active: 25,
+    ways: {
+      oven: ['40 min', 0, 'Season the raw thighs and lay them skin up on a rack. Roast at 220 °C for 35 to 40 minutes, until the skin is crisp and the meat reads 80 °C near the bone. Make the pan sauce with stock.'],
+      air: ['25 min', 0, 'Season the raw thighs. Cook at 200 °C for 22 to 25 minutes, skin down for the first 10, until the skin is crisp and the meat reads 80 °C near the bone. Make the pan sauce with stock.'],
+      stove: ['30 min', 0, 'Season the raw thighs and lay them skin down in a cold oiled pan. Fry over medium heat under a weight for 15 minutes, turn, and cook for 12 to 15 minutes, until 80 °C near the bone. Make the pan sauce in the same pan.'],
+    },
     ingredients: {
       'Chicken': ['8 chicken thighs, bone in and skin on, about 1.2 kg', '12 g fine salt', '0.5 tsp ground black pepper', '4 thyme sprigs', '1 tbsp neutral oil'],
       'To serve': ['1 batch [[bag-juice]]'],
@@ -20,6 +27,7 @@ export default [
     kids: 'No chilli in it. Take the meat off the bone for under 5s.',
     glaze: '#d69a2d', top: 'crackle',
     temp: 74, hours: 3, hold: 5, thick: 4, serves: 4, active: 45,
+    ways: stewedThigh(1),
     ingredients: {
       'Chicken': ['8 chicken thighs, bone in, about 1.2 kg', '12 g fine salt', '200 g galangal (lengkuas), coarsely grated'],
       'Spice paste': ['8 shallots', '5 garlic cloves', '3 cm turmeric', '2 cm ginger', '4 candlenuts (kemiri)', '1 tbsp coriander seeds', '2 tbsp neutral oil', '2 lemongrass stalks, bruised', '3 salam leaves'],
@@ -36,6 +44,11 @@ export default [
     kids: 'Leave the red chillies out of the marinade.',
     glaze: '#5a2812', top: 'lime',
     temp: 74, hours: 2, hold: 4, thick: 4, serves: 4, active: 35,
+    ways: {
+      grill: ['35 min', 0, 'Marinate the raw chicken for 2 hours. Grill over medium-low heat, lid on, for 30 to 35 minutes, turning often, until 80 °C near the bone. Boil the leftover marinade for 5 minutes and brush it on for the last 10.'],
+      oven: ['40 min', 0, 'Marinate the raw chicken for 2 hours. Roast at 200 °C for 35 to 40 minutes, until 80 °C near the bone. Boil the leftover marinade for 5 minutes and brush it on twice in the last 10.'],
+      ...stewedThigh(1),
+    },
     ingredients: {
       'Chicken': ['8 chicken thighs, bone in, about 1.2 kg', '8 g fine salt'],
       'Marinade': ['6 shallots', '4 garlic cloves', '3 large red chillies', '2 cm galangal (lengkuas)', '1 tsp ground coriander', '2 tbsp neutral oil', '80 ml kecap manis', '1 tbsp tamarind paste', '1 tbsp palm sugar'],
@@ -51,6 +64,11 @@ export default [
     intro: 'Bali’s slow-cooked chicken, wrapped in banana leaf inside the bag.',
     glaze: '#b9651f', top: 'herb',
     temp: 74, hours: 5, hold: 7, thick: 5, serves: 4, active: 50,
+    ways: {
+      oven: ['1¾ h', 2, 'Wrap the legs in the banana leaf, then tightly in foil. Roast at 160 °C for 1½ to 1¾ hours, until the meat pulls away from the bone. Open the foil and keep the juices.'],
+      steam: ['1½ h', 2, 'Wrap the legs in the banana leaf and lay them in a deep dish. Steam for 1¼ to 1½ hours, topping up the water, until the meat pulls away from the bone. Keep the juices.'],
+      pressure: ['45 min', 2, 'Wrap the legs in the banana leaf and stand them on a rack over 300 ml water. Cook at high pressure for 25 minutes, then let it release by itself for 15 minutes, until the meat pulls away from the bone.'],
+    },
     ingredients: {
       'Chicken': ['4 whole chicken legs (thigh and drumstick), about 1.2 kg', '12 g fine salt', '2 banana leaves, softened over a flame'],
       'Spice paste': ['10 shallots', '6 garlic cloves', '5 large red chillies', '5 bird’s eye chillies', '3 cm turmeric', '3 cm galangal (lengkuas)', '2 cm kencur', '2 cm ginger', '4 candlenuts (kemiri)', '1 tsp terasi', '1 tsp black peppercorns', '1 tbsp palm sugar', '4 tbsp neutral oil', '2 lemongrass stalks, sliced fine', '4 lime leaves, sliced fine'],
@@ -66,6 +84,7 @@ export default [
     kids: 'Slice it small over rice. Use half the sauce, because it is salty.',
     glaze: '#8c4318', top: 'sesame',
     temp: 65, hours: 2, hold: 4, thick: 3, serves: 4, active: 25,
+    ways: bonelessThigh(2),
     ingredients: {
       'Chicken': ['8 boneless chicken thighs, skin on, about 900 g', '6 g fine salt', '1 tbsp neutral oil'],
       'To serve': ['1 batch [[teriyaki]]', '1 tbsp toasted sesame seeds', '2 spring onions, sliced', '300 g rice, cooked'],
@@ -80,6 +99,7 @@ export default [
     intro: 'Sticky, hot and sweet. The marinade turns into the glaze.',
     glaze: '#cc2f1b', top: 'sesame',
     temp: 70, hours: 2, hold: 4, thick: 3, serves: 4, active: 25,
+    ways: bonelessThigh(3),
     ingredients: {
       'Chicken': ['8 boneless chicken thighs, about 800 g', '3 tbsp gochujang', '1 tbsp light soy sauce', '2 tbsp honey', '1 tbsp rice vinegar', '1 tsp sesame oil', '1 tsp garlic powder', '1 tsp ginger powder'],
       'To serve': ['1 tbsp toasted sesame seeds', '2 spring onions, sliced', '200 g kimchi'],
@@ -95,6 +115,10 @@ export default [
     kids: 'Use paprika, not chilli powder, and add a little more cream.',
     glaze: '#e2702c', art: 'bowl', top: 'herb',
     temp: 68, hours: 2, hold: 4, thick: 3, serves: 4, active: 45,
+    ways: {
+      ...bonelessThigh(1),
+      stove: ['15 min', 1, 'Cut the raw marinated chicken into pieces. Make the sauce, then simmer the chicken in it for 12 to 15 minutes, until it reads 74 °C.'],
+    },
     ingredients: {
       'Chicken': ['800 g boneless, skinless chicken thighs', '120 g thick yoghurt', '8 g fine salt', '2 tsp garam masala', '2 tsp Kashmiri chilli powder or paprika', '1 tsp ground turmeric', '1 tsp garlic powder'],
       'Sauce': ['60 g butter', '1 onion, chopped', '4 garlic cloves, grated', '3 cm ginger, grated', '1 tsp garam masala', '400 g tinned tomatoes', '100 ml cream', '1 tbsp honey', '1 tsp dried fenugreek leaves (kasuri methi)'],
@@ -110,6 +134,7 @@ export default [
     kids: 'Mild and creamy, with no chilli. Take the meat off the bone.',
     glaze: '#efd9a0', art: 'bowl', top: 'scallion',
     temp: 74, hours: 3, hold: 5, thick: 4, serves: 4, active: 40,
+    ways: stewedThigh(1),
     ingredients: {
       'Chicken': ['8 chicken thighs, bone in, about 1.2 kg', '12 g fine salt'],
       'Spice paste': ['8 shallots', '5 garlic cloves', '4 candlenuts (kemiri)', '2 cm ginger', '1 tbsp ground coriander', '0.5 tsp ground cumin', '0.5 tsp ground white pepper', '3 tbsp neutral oil', '3 cm galangal (lengkuas), bruised', '2 lemongrass stalks, bruised', '4 lime leaves', '3 salam leaves'],
@@ -125,6 +150,10 @@ export default [
     intro: 'Black pepper chicken with onions and peppers, in the style of a zi char stall.',
     glaze: '#3d2317', top: 'chilli',
     temp: 65, hours: 2, hold: 4, thick: 3, serves: 4, active: 30,
+    ways: {
+      ...bonelessThigh(2),
+      stove: ['7 min', 2, 'Slice the raw chicken 2 cm wide and season. Stir-fry in very hot oil for 6 to 7 minutes, until browned and 74 °C. Take it out.'],
+    },
     ingredients: {
       'Chicken': ['800 g boneless chicken thighs', '1 tbsp light soy sauce', '4 g fine salt', '1 tbsp neutral oil'],
       'To finish': ['1 onion, in wedges', '1 green pepper, in strips', '1 batch [[lada-hitam]]'],
@@ -140,6 +169,10 @@ export default [
     kids: 'Cut the noodles short, and leave the sambal on the table.',
     glaze: '#8a4a1c', art: 'bowl', top: 'scallion',
     temp: 70, hours: 2, hold: 4, thick: 3, serves: 4, active: 35,
+    ways: {
+      stove: ['20 min', 3, 'Dice the raw chicken. Fry the mushrooms in 1 tbsp of the garlic oil for 5 minutes, add the chicken, its marinade and 150 ml water, and simmer for 12 to 15 minutes, until saucy and 74 °C.'],
+      slow: ['4 h', 3, 'Put the raw chicken, its marinade, the mushrooms and 100 ml water in the slow cooker. Cook on low for 3½ to 4 hours until tender, then dice the chicken.'],
+    },
     ingredients: {
       'Chicken': ['600 g boneless, skinless chicken thighs', '3 tbsp kecap manis', '1 tbsp light soy sauce', '1 tbsp oyster sauce', '1 tsp garlic powder', '0.25 tsp ground white pepper'],
       'To serve': ['400 g fresh egg noodles', '3 tbsp garlic oil', '1 tbsp light soy sauce', '150 g mushrooms, sliced', '200 g choy sum (sawi), blanched', '2 spring onions, sliced', '600 ml chicken stock, hot'],
@@ -155,6 +188,10 @@ export default [
     kids: 'Cut the pieces smaller and let them cool for 5 minutes. They stay very hot inside.',
     glaze: '#c9812c', art: 'bites', top: 'none',
     temp: 65, hours: 2, hold: 4, thick: 3, serves: 4, active: 35,
+    ways: {
+      stove: ['10 min', 0, 'Cut the raw chicken into 4 cm pieces and marinate for 30 minutes. Coat in the starch. Fry at 170 °C for 4 minutes, rest for 4 minutes, then fry at 190 °C for 1 minute, until 74 °C inside.'],
+      air: ['16 min', 0, 'Cut the raw chicken into 4 cm pieces and marinate for 30 minutes. Coat in the starch and spray well with oil. Cook at 200 °C for 14 to 16 minutes, turning once, until 74 °C inside.'],
+    },
     ingredients: {
       'Chicken': ['800 g boneless chicken thighs, skin on', '2 tbsp soy sauce', '1 tsp sugar', '1 tsp ginger powder', '1 tsp garlic powder'],
       'Coating': ['120 g potato starch or cornflour', '600 ml oil, for frying'],
@@ -171,6 +208,7 @@ export default [
     kids: 'Take the meat off the bone, and fish out the cloves and cinnamon first.',
     glaze: '#5b2c13', top: 'none',
     temp: 74, hours: 3, hold: 5, thick: 4, serves: 4, active: 40,
+    ways: stewedThigh(1),
     ingredients: {
       'Chicken': ['8 chicken thighs, bone in, about 1.2 kg', '6 g fine salt'],
       'Sauce': ['8 shallots, sliced', '4 garlic cloves, sliced', '2 tbsp neutral oil', '80 ml kecap manis', '2 tomatoes, chopped', '0.5 tsp grated nutmeg', '0.5 tsp ground white pepper', '3 cloves', '1 small cinnamon stick'],
@@ -187,6 +225,10 @@ export default [
     kids: 'Serve the sauce as a dip if they do not like coated food.',
     glaze: '#ee8a1f', art: 'bites', top: 'sesame',
     temp: 65, hours: 2, hold: 4, thick: 3, serves: 4, active: 35,
+    ways: {
+      stove: ['8 min', 3, 'Cut the raw chicken into 3 cm pieces, salt and toss in the cornflour. Shallow-fry for 3 to 4 minutes a side, until crisp and 74 °C inside. Drain.'],
+      air: ['14 min', 3, 'Cut the raw chicken into 3 cm pieces, salt, toss in the cornflour and spray well with oil. Cook at 200 °C for 12 to 14 minutes, shaking twice, until crisp and 74 °C inside.'],
+    },
     ingredients: {
       'Chicken': ['800 g boneless, skinless chicken thighs', '5 g fine salt', '80 g cornflour', '200 ml oil, for shallow frying'],
       'Sauce': ['200 ml orange juice', '1 orange, zest only', '2 tbsp light soy sauce', '2 tbsp rice vinegar', '40 g sugar', '1 tsp grated ginger', '2 tsp cornflour'],
@@ -203,6 +245,7 @@ export default [
     kids: 'There is spice but no heat. Roll it tight in paper so it does not fall apart.',
     glaze: '#b9742a', top: 'herb',
     temp: 70, hours: 2, hold: 4, thick: 3, serves: 4, active: 30,
+    ways: bonelessThigh(3),
     ingredients: {
       'Chicken': ['900 g boneless, skinless chicken thighs', '8 g fine salt', '2 tsp ground cumin', '2 tsp paprika', '1 tsp ground coriander', '0.5 tsp ground turmeric', '0.25 tsp ground cinnamon', '1 tsp garlic powder', '2 tbsp olive oil'],
       'To serve': ['4 large flatbreads', '1 batch [[garlic-yoghurt]]', '1 cucumber, sliced', '2 tomatoes, sliced', '0.25 red cabbage, shredded'],
@@ -217,6 +260,9 @@ export default [
     intro: 'Fragrant and hot, with chicken that never goes dry in the pot.',
     glaze: '#a9bd6a', art: 'bowl', top: 'herb',
     temp: 68, hours: 2, hold: 4, thick: 3, serves: 4, active: 30,
+    ways: {
+      stove: ['10 min', 1, 'Slice the raw chicken thin. Simmer it in the curry with the aubergines for 8 to 10 minutes, until it reads 74 °C.'],
+    },
     ingredients: {
       'Chicken': ['800 g boneless, skinless chicken thighs', '6 g fine salt'],
       'Curry': ['400 ml coconut milk', '4 tbsp green curry paste', '1 tbsp fish sauce', '1 tbsp palm sugar', '200 g small aubergines, quartered', '150 g green beans', '4 lime leaves, torn', '1 large handful Thai basil', '2 large green chillies, sliced'],
@@ -231,6 +277,10 @@ export default [
     intro: 'Craggy fried chicken, smashed into fresh sambal bawang.',
     glaze: '#d8752a', art: 'bites', top: 'chilli',
     temp: 70, hours: 2, hold: 4, thick: 3, serves: 4, active: 40,
+    ways: {
+      stove: ['11 min', 4, 'Mix the flour, cornflour and baking powder. Whisk the egg with the ice water. Dip the seasoned raw chicken in flour, egg, then flour again. Fry at 165 °C for 9 to 11 minutes, until deep golden and 74 °C inside.'],
+      air: ['20 min', 4, 'Coat the seasoned raw chicken in the flour mix, the egg and ice water, then the flour again. Spray very well with oil. Cook at 200 °C for 18 to 20 minutes, turning once, until 74 °C inside.'],
+    },
     ingredients: {
       'Chicken': ['4 large boneless chicken thighs, skin on, about 800 g', '7 g fine salt', '1 tsp garlic powder', '0.5 tsp ground white pepper'],
       'Coating': ['150 g plain flour', '50 g cornflour', '0.5 tsp baking powder', '1 egg', '100 ml ice water', '700 ml oil, for frying'],
@@ -246,6 +296,10 @@ export default [
     intro: 'Dark, dry and coconutty. The sauce cooks down in a pan while the chicken stays tender in the bag.',
     glaze: '#6b3413', top: 'none',
     temp: 74, hours: 4, hold: 6, thick: 4, serves: 4, active: 60,
+    ways: {
+      stove: ['1½ h', 1, 'Put the raw salted chicken in with the coconut milk. Simmer uncovered for 45 minutes instead of 30, until the meat is tender at the bone, then go on.'],
+      pressure: ['25 min', 1, 'Put the raw salted chicken in the cooker with 200 ml water. Cook at high pressure for 10 minutes, then let it release by itself for 10 minutes, until tender at the bone.'],
+    },
     ingredients: {
       'Chicken': ['8 chicken thighs, bone in and skinless, about 1.2 kg', '10 g fine salt'],
       'Rendang': ['8 large red chillies', '10 shallots', '5 garlic cloves', '3 cm ginger', '3 cm galangal (lengkuas)', '2 cm turmeric', '3 tbsp neutral oil', '2 lemongrass stalks, bruised', '4 lime leaves', '1 turmeric leaf, knotted', '400 ml coconut milk', '50 g toasted coconut, ground (kerisik)', '1 tbsp palm sugar'],

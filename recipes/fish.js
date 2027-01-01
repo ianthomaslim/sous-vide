@@ -1,3 +1,5 @@
+import { salmonFillet, doryFillet } from './ways.js';
+
 // Salmon at 50 °C is not pasteurised, so those recipes carry `unpasteurised: true` and the page shows a warning.
 const firmSalmon = 'For a fully cooked, pasteurised version use 60 °C for 1½ hours.';
 
@@ -7,6 +9,7 @@ export const salmon = [
     intro: 'Sweet miso glaze, caramelised under a torch, over silky fish.',
     glaze: '#d08a3c', top: 'sesame', unpasteurised: true,
     temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 20,
+    ways: salmonFillet(2),
     ingredients: {
       'Salmon': ['4 salmon portions, about 150 g each and 2.5 cm thick', '4 g fine salt', '1 tbsp neutral oil'],
       'Glaze': ['3 tbsp white miso', '2 tbsp mirin', '1 tbsp sake', '1 tbsp sugar'],
@@ -21,6 +24,7 @@ export const salmon = [
     intro: 'Flaked salmon on seasoned rice under torched mentai mayo.',
     glaze: '#f08a55', top: 'scallion', unpasteurised: true,
     temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 30,
+    ways: salmonFillet(1),
     ingredients: {
       'Salmon': ['500 g salmon fillet, 2.5 cm thick', '4 g fine salt', '1 tbsp neutral oil'],
       'Rice': ['300 g short-grain rice, cooked', '2 tbsp rice vinegar', '1 tbsp sugar', '0.5 tsp fine salt', '2 tbsp furikake or crushed nori'],
@@ -35,6 +39,7 @@ export const salmon = [
     intro: 'Soft salmon with crisp skin, dill and lemon butter.',
     glaze: '#f0c75a', top: 'herb', unpasteurised: true,
     temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 20,
+    ways: salmonFillet(3),
     ingredients: {
       'Salmon': ['4 salmon portions, skin on, about 150 g each', '6 g fine salt', '2 tbsp olive oil'],
       'Butter': ['50 g butter', '1 small shallot, minced', '0.5 lemon, zest and juice', '2 tbsp chopped dill'],
@@ -48,6 +53,7 @@ export const salmon = [
     intro: 'Hot ginger and spring onion oil poured over at the table. No searing.',
     glaze: '#8fae4a', top: 'scallion', unpasteurised: true,
     temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 20,
+    ways: salmonFillet(1),
     ingredients: {
       'Salmon': ['4 salmon portions, skinless, about 150 g each', '4 g fine salt', '1 tsp sesame oil'],
       'To serve': ['2 tbsp light soy sauce', '1 tsp sugar', '1 batch [[ginger-scallion]]', '1 small bunch coriander'],
@@ -61,6 +67,7 @@ export const salmon = [
     intro: 'Rich salmon against sharp Manado tomato, chilli and lime.',
     glaze: '#e4472b', top: 'chilli', unpasteurised: true,
     temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 20,
+    ways: salmonFillet(2),
     ingredients: {
       'Salmon': ['4 salmon portions, skin on, about 150 g each', '6 g fine salt', '0.5 tsp ground coriander', '2 tbsp neutral oil'],
       'To serve': ['1 batch [[dabu-dabu]]'],
@@ -74,6 +81,7 @@ export const salmon = [
     intro: 'Three-ingredient glaze, torched until it bubbles.',
     glaze: '#d99326', top: 'none', unpasteurised: true,
     temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 15,
+    ways: salmonFillet(1),
     ingredients: {
       'Salmon': ['4 salmon portions, about 150 g each and 2.5 cm thick', '4 g fine salt', '1 tbsp neutral oil'],
       'Glaze': ['3 tbsp maple syrup', '2 tbsp wholegrain mustard', '1 tbsp light soy sauce'],
@@ -87,6 +95,9 @@ export const salmon = [
     intro: 'Padang hot and sour broth. Its sharpness suits an oily fish.',
     glaze: '#cf3a1c', top: 'chilli', unpasteurised: true,
     temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 35,
+    ways: {
+      stove: ['7 min', 1, 'Make the broth first. Poach the raw salmon in it at a bare simmer for 6 to 7 minutes, until it flakes and the centre reads 63 °C.'],
+    },
     ingredients: {
       'Salmon': ['4 salmon portions, about 150 g each and 2.5 cm thick', '4 g fine salt', '1 tbsp neutral oil'],
       'Broth': ['8 large red chillies', '6 shallots', '4 garlic cloves', '2 cm ginger', '2 cm turmeric', '3 cm galangal (lengkuas), bruised', '3 tbsp neutral oil', '1 turmeric leaf, knotted', '4 lime leaves', '400 ml water', '2 tbsp tamarind paste', '1 tsp fine salt', '1 tsp sugar'],
@@ -101,6 +112,7 @@ export const salmon = [
     kids: 'Cooked at 60 °C, so it is pasteurised. Flake it and check for pin bones with your fingers.',
     glaze: '#8a3f17', top: 'sesame',
     temp: 60, hours: 1.5, hold: 2, thick: 2.5, serves: 4, active: 20,
+    ways: salmonFillet(1),
     ingredients: {
       'Salmon': ['4 salmon portions, skinless, about 130 g each', '3 g fine salt', '1 tbsp neutral oil'],
       'Bowl': ['1 batch [[teriyaki]]', '300 g short-grain rice, cooked', '150 g edamame, shelled', '1 cucumber, sliced', '2 sheets nori, in strips', '1 tbsp toasted sesame seeds'],
@@ -116,6 +128,7 @@ export const salmon = [
     kids: 'Good to make together. Use cling film to shape them, and wrap the nori on just before eating.',
     glaze: '#fff7e8', top: 'sesame',
     temp: 60, hours: 1.5, hold: 2, thick: 2.5, serves: 4, active: 30,
+    ways: salmonFillet(1),
     ingredients: {
       'Salmon': ['300 g salmon fillet, skinless, 2.5 cm thick', '3 g fine salt'],
       'Filling': ['2 tbsp Japanese mayonnaise', '1 tsp soy sauce'],
@@ -132,6 +145,7 @@ export const salmon = [
     kids: 'Use small shells. They catch the peas and the sauce.',
     glaze: '#f7d9b4', art: 'bowl', top: 'herb',
     temp: 60, hours: 1.5, hold: 2, thick: 2.5, serves: 4, active: 25,
+    ways: salmonFillet(1),
     ingredients: {
       'Salmon': ['400 g salmon fillet, skinless, 2.5 cm thick', '3 g fine salt', '1 tbsp olive oil'],
       'Pasta': ['250 g small pasta shells', '20 g butter', '1 small leek, sliced fine', '200 ml cream', '150 g frozen peas', '40 g parmesan, grated', '0.5 lemon, zest and juice'],
@@ -147,6 +161,7 @@ export const salmon = [
     kids: 'Soft inside and easy to hold. They freeze well before frying.',
     glaze: '#d99c3a', art: 'bites', top: 'herb',
     temp: 60, hours: 1.5, hold: 2, thick: 2.5, serves: 4, active: 40,
+    ways: salmonFillet(1),
     ingredients: {
       'Salmon': ['400 g salmon fillet, skinless, 2.5 cm thick', '3 g fine salt'],
       'Potato': ['500 g floury potatoes, peeled', '2 tbsp fried shallots', '2 tbsp chopped Chinese celery leaves', '0.25 tsp grated nutmeg', '0.25 tsp ground white pepper', '0.5 tsp fine salt'],
@@ -166,6 +181,7 @@ export const dory = [
     kids: 'Leave off the raw ginger strips, and keep small hands away from the hot oil.',
     glaze: '#a9c26a', top: 'scallion',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 20,
+    ways: doryFillet(1),
     ingredients: {
       'Fish': ['4 dory fillets, about 180 g each', '5 g fine salt', '4 slices ginger'],
       'Sauce': ['3 tbsp light soy sauce', '1 tsp sugar', '1 tsp sesame oil', '3 tbsp water'],
@@ -181,6 +197,10 @@ export const dory = [
     intro: 'Manado yellow spice paste with turmeric, lemon basil and lime leaf.',
     glaze: '#e6a51f', top: 'herb',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 35,
+    ways: {
+      stove: ['10 min', 2, 'Put all the paste in a wide pan with the tomatoes, spring onions and 150 ml water. Lay in the salted raw fish, cover and simmer for 8 to 10 minutes without stirring, until it flakes and the centre reads 63 °C.'],
+      steam: ['12 min', 1, 'Spread half the paste on the salted raw fish and lay it on a deep plate. Steam for 9 to 12 minutes, until it flakes and the centre reads 63 °C. Keep the juices.'],
+    },
     ingredients: {
       'Fish': ['4 dory fillets, about 180 g each', '7 g fine salt', '1 lime, juiced'],
       'Woku paste': ['6 large red chillies', '5 bird’s eye chillies', '8 shallots', '3 candlenuts (kemiri)', '3 cm turmeric', '2 cm ginger', '4 tbsp neutral oil', '2 lemongrass stalks, bruised', '5 lime leaves, torn', '1 pandan leaf, knotted'],
@@ -197,6 +217,7 @@ export const dory = [
     kids: 'Leave out the capers and use half the lemon.',
     glaze: '#f2d46b', top: 'lime',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 20,
+    ways: doryFillet(1),
     ingredients: {
       'Fish': ['4 dory fillets, about 180 g each', '6 g fine salt', '0.25 tsp ground white pepper', '1 tbsp olive oil'],
       'To serve': ['1 batch [[lemon-caper]]', '400 g small potatoes, boiled', '200 g green beans, steamed'],
@@ -211,6 +232,7 @@ export const dory = [
     intro: 'Sweet-sour turmeric sauce with crunchy carrot and cucumber.',
     glaze: '#efbf2f', top: 'chilli',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 35,
+    ways: doryFillet(1),
     ingredients: {
       'Fish': ['4 dory fillets, about 180 g each', '6 g fine salt', '0.5 tsp ground turmeric'],
       'Acar': ['6 shallots', '3 garlic cloves', '3 candlenuts (kemiri)', '3 cm turmeric', '2 cm ginger', '3 tbsp neutral oil', '1 lemongrass stalk, bruised', '2 salam leaves', '100 ml water', '3 tbsp white vinegar', '2 tbsp sugar', '1 tsp fine salt', '1 carrot, in matchsticks', '1 cucumber, seeded, in matchsticks', '6 bird’s eye chillies, whole'],
@@ -225,6 +247,11 @@ export const dory = [
     intro: 'Banana leaf parcels with tomato and basil, cooked in the bag and finished on the grill.',
     glaze: '#d9682a', top: 'herb',
     temp: 65, hours: 1.25, hold: 1.5, thick: 2.5, serves: 4, active: 40,
+    ways: {
+      steam: ['20 min', 1, 'Steam the raw parcels for 15 to 20 minutes, until the centre of the fish reads 63 °C.'],
+      oven: ['25 min', 1, 'Bake the raw parcels at 200 °C for 20 to 25 minutes, until the centre of the fish reads 63 °C.'],
+      grill: ['20 min', 2, 'Grill the raw parcels over medium heat for 8 to 10 minutes a side, until the leaf chars and the centre of the fish reads 63 °C.'],
+    },
     ingredients: {
       'Fish': ['4 dory fillets, about 180 g each', '7 g fine salt', '4 large banana leaf pieces, softened over a flame'],
       'Spice paste': ['5 large red chillies', '8 shallots', '4 garlic cloves', '4 candlenuts (kemiri)', '3 cm turmeric', '2 cm ginger', '1 tbsp palm sugar', '1 tbsp tamarind paste', '3 tbsp neutral oil'],
@@ -241,6 +268,11 @@ export const dory = [
     kids: 'Run your fingers along the fillet for bones before crumbing. Serve with peas and mash.',
     glaze: '#dfa03a', art: 'bites', top: 'none',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 35,
+    ways: {
+      oven: ['18 min', 0, 'Freeze the raw fillets for 20 minutes so they firm up, then cut into thick fingers and salt. Coat in flour, egg, then panko, and spray well with oil. Bake at 220 °C for 15 to 18 minutes, until 63 °C inside.'],
+      air: ['12 min', 0, 'Freeze the raw fillets for 20 minutes so they firm up, then cut into thick fingers and salt. Coat in flour, egg, then panko, and spray well with oil. Cook at 200 °C for 10 to 12 minutes, turning once, until 63 °C inside.'],
+      stove: ['5 min', 0, 'Freeze the raw fillets for 20 minutes so they firm up, then cut into thick fingers and salt. Coat in flour, egg, then panko. Fry at 180 °C for 4 to 5 minutes, until golden and 63 °C inside.'],
+    },
     ingredients: {
       'Fish': ['600 g dory fillets', '5 g fine salt'],
       'Coating': ['50 g plain flour', '2 eggs, beaten', '150 g panko', '400 ml oil, for frying'],
@@ -257,6 +289,7 @@ export const dory = [
     kids: 'Mild, sweet and soft. A good first fish dish.',
     glaze: '#f3cf4a', top: 'scallion',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 20,
+    ways: doryFillet(1),
     ingredients: {
       'Fish': ['4 dory fillets, about 180 g each', '5 g fine salt', '0.25 tsp ground white pepper'],
       'To serve': ['1 batch [[corn-sauce]]', '300 g rice, cooked', '1 spring onion, sliced'],
@@ -272,6 +305,7 @@ export const dory = [
     kids: 'No chilli in it. Dice the carrot small so it softens in the sauce.',
     glaze: '#e5582c', top: 'scallion',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 25,
+    ways: doryFillet(1),
     ingredients: {
       'Fish': ['4 dory fillets, about 180 g each', '5 g fine salt'],
       'To finish': ['1 tbsp neutral oil', '1 onion, in wedges', '1 carrot, in matchsticks', '100 g pineapple chunks', '1 batch [[sweet-sour]]', '1 cucumber, seeded, in matchsticks'],
@@ -287,6 +321,7 @@ export const dory = [
     kids: 'Leave the chilli out of the salsa. Serve the parts in bowls so they can build their own.',
     glaze: '#d98a3a', top: 'lime',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 30,
+    ways: doryFillet(2),
     ingredients: {
       'Fish': ['600 g dory fillets', '5 g fine salt', '2 tsp smoked paprika', '1 tsp ground cumin', '1 tsp garlic powder', '1 tbsp neutral oil'],
       'To serve': ['12 small tortillas, warm', '0.25 cabbage, shredded', '100 g sour cream', '1 batch [[mango-salsa]]', '1 lime, in wedges'],
@@ -301,6 +336,9 @@ export const dory = [
     intro: 'Padang coconut curry, golden with turmeric and sour with tamarind.',
     glaze: '#e39a26', art: 'bowl', top: 'chilli',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 35,
+    ways: {
+      stove: ['8 min', 1, 'Make the curry first. Lay the salted raw fish in it, cover and simmer gently for 7 to 8 minutes without stirring, until it flakes and the centre reads 63 °C.'],
+    },
     ingredients: {
       'Fish': ['4 dory fillets, about 180 g each', '5 g fine salt'],
       'Gulai': ['6 large red chillies', '8 shallots', '4 garlic cloves', '3 candlenuts (kemiri)', '3 cm turmeric', '2 cm ginger', '3 tbsp neutral oil', '1 lemongrass stalk, bruised', '1 turmeric leaf, knotted', '3 lime leaves', '400 ml coconut milk', '1 tbsp tamarind paste', '1 tsp fine salt'],

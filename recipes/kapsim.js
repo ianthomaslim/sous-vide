@@ -1,3 +1,5 @@
+import { braise, porkSteak, porkSkewers } from './ways.js';
+
 export default [
   {
     id: 'char-siu', name: 'Char siu kapsim', aka: 'chasio, charsiu, bbq pork collar, babi merah',
@@ -5,6 +7,11 @@ export default [
     kids: 'Sweet and mild. Slice it thin, or dice it into fried rice.',
     glaze: '#b5281c', art: 'slices', top: 'sesame',
     temp: 65, hours: 10, hold: 14, thick: 4, serves: 4, active: 30,
+    ways: {
+      oven: ['50 min', 3, 'Marinate the raw pork overnight. Roast on a rack over a tray of water at 180 °C for 40 minutes, until the centre reads at least 70 °C. Brush with the glaze you kept and the honey, then roast at 230 °C for 8 to 10 minutes, brushing twice.'],
+      air: ['30 min', 3, 'Marinate the raw pork overnight. Cook at 180 °C for 22 minutes, until the centre reads at least 70 °C. Brush with the glaze you kept and the honey, then cook at 200 °C for 6 to 8 minutes, brushing twice.'],
+      grill: ['45 min', 3, 'Marinate the raw pork overnight. Cook away from the coals with the lid on for 35 minutes, until the centre reads at least 70 °C. Move over the coals for 8 minutes, brushing with the glaze you kept and the honey.'],
+    },
     ingredients: {
       'Pork': ['1 kg kapsim, in strips 4 cm thick'],
       'Marinade': ['1 batch [[char-siu-glaze]]'],
@@ -20,13 +27,14 @@ export default [
     intro: 'Manado chilli pork with lemongrass, lime leaf and a fistful of basil at the end.',
     glaze: '#d8391f', art: 'cubes', top: 'herb',
     temp: 70, hours: 12, hold: 18, thick: 3, serves: 4, active: 40,
+    ways: braise(1),
     ingredients: {
       'Pork': ['900 g kapsim, in 3 cm cubes', '9 g fine salt'],
       'Rica paste': ['10 large red chillies', '10 bird’s eye chillies, or fewer', '8 shallots', '5 garlic cloves', '3 cm ginger', '4 tbsp neutral oil', '2 lemongrass stalks, bruised', '5 lime leaves, torn', '1 pandan leaf, knotted', '1 tsp sugar'],
       'To finish': ['1 lime, juiced', '1 large bunch lemon basil (kemangi)'],
     },
     before: ['Pulse the chillies, shallots, garlic and ginger to a rough paste.', 'Fry in the oil with the lemongrass, lime leaves and pandan for 8 to 10 minutes. Add the sugar and cool.', 'Toss the pork with the salt and paste. Bag in a single layer and seal.'],
-    finish: ['Tip the whole bag into a wide hot pan. Boil hard for 6 to 8 minutes until the liquid has gone and the paste starts to fry.', 'Take off the heat. Stir in the lime juice and basil.'],
+    finish: ['Tip everything into a wide hot pan. Boil hard for 6 to 8 minutes until the liquid has gone and the paste starts to fry.', 'Take off the heat. Stir in the lime juice and basil.'],
     tip: 'Seed the large chillies for a milder dish with the same colour.',
     sauces: ['dabu-dabu'],
   },
@@ -36,6 +44,7 @@ export default [
     kids: 'Take the meat off the skewers, and serve the peanut sauce without chilli.',
     glaze: '#5b2a12', art: 'cubes', top: 'lime',
     temp: 60, hours: 5, hold: 8, thick: 2, serves: 4, active: 40,
+    ways: porkSkewers(4),
     ingredients: {
       'Pork': ['700 g kapsim, in 2 cm cubes', '4 tbsp kecap manis', '1 tbsp light soy sauce', '4 g fine salt', '1 tsp ground coriander', '0.5 tsp ground cumin', '1 tsp garlic powder', '1 tbsp palm sugar'],
       'To finish': ['16 bamboo skewers, soaked', '2 tbsp kecap manis', '1 tbsp neutral oil', '4 shallots, sliced', '2 limes, in wedges'],
@@ -51,6 +60,12 @@ export default [
     kids: 'Leave the cayenne out of the rub. Good in soft buns.',
     glaze: '#6e2f17', art: 'slab', top: 'sesame',
     temp: 74, hours: 20, hold: 24, thick: 6, serves: 8, active: 35,
+    ways: {
+      oven: ['5 h', 3, 'Add the rest of the rub too. Roast in a covered dish at 150 °C for 4 hours, then uncovered for 1 hour, until it pulls apart.'],
+      slow: ['9 h', 3, 'Add the rest of the rub too. Cook on low with 100 ml water for 8 to 9 hours, until it pulls apart. For a crust, finish in the oven at 220 °C for 20 minutes.'],
+      pressure: ['1½ h', 3, 'Cut the raw pork into 8 pieces and add the rest of the rub too. Cook at high pressure with 250 ml water for 60 minutes, then let it release by itself for 20 minutes, until it pulls apart.'],
+      grill: ['6 h', 3, 'Add the rest of the rub too. Smoke away from the coals, lid on, at 120 to 130 °C for 5 to 6 hours, until it pulls apart, at about 95 °C.'],
+    },
     ingredients: {
       'Pork': ['1.5 kg kapsim, in 2 pieces up to 6 cm thick'],
       'Rub': ['22 g fine salt', '30 g brown sugar', '2 tbsp smoked paprika', '1 tbsp ground black pepper', '2 tsp garlic powder', '1 tsp ground cumin', '0.5 tsp cayenne'],
@@ -67,6 +82,7 @@ export default [
     kids: 'Use half the ginger. Slice it thin over rice.',
     glaze: '#a65a22', art: 'slab', top: 'scallion',
     temp: 60, hours: 4, hold: 8, thick: 2.5, serves: 4, active: 25,
+    ways: porkSteak(2),
     ingredients: {
       'Pork': ['4 kapsim steaks, 200 g each and 2.5 cm thick', '6 g fine salt', '1 tbsp neutral oil'],
       'Sauce': ['4 tbsp soy sauce', '3 tbsp mirin', '2 tbsp sake', '1 tbsp sugar', '3 cm ginger, finely grated'],
@@ -82,6 +98,7 @@ export default [
     intro: 'Vietnamese grilled pork for rice noodles, rice or banh mi.',
     glaze: '#b8692a', art: 'slices', top: 'herb',
     temp: 60, hours: 4, hold: 8, thick: 2, serves: 4, active: 35,
+    ways: porkSteak(3),
     ingredients: {
       'Pork': ['800 g kapsim, in steaks 2 cm thick', '3 lemongrass stalks, tender part, minced', '4 shallots, minced', '2 tbsp fish sauce', '1 tbsp light soy sauce', '2 tbsp honey', '1 tsp garlic powder', '0.5 tsp ground black pepper', '1 tbsp neutral oil'],
       'To serve': ['300 g rice vermicelli, cooked', '1 cucumber, in sticks', '1 carrot, shredded', '1 bunch mint and coriander', '50 g roasted peanuts, crushed', '1 batch [[nuoc-cham]]'],
@@ -97,6 +114,10 @@ export default [
     kids: 'Cut it into fingers for dipping. If pink meat puts them off, use 65 °C for 3 hours.',
     glaze: '#d9922f', art: 'slab', top: 'crackle',
     temp: 60, hours: 3, hold: 6, thick: 2.5, serves: 4, active: 35,
+    ways: {
+      stove: ['8 min', 4, 'Beat the raw steaks to 1.5 cm and season. Coat in flour, egg, then panko. Fry at 170 °C for 3 to 4 minutes a side, until golden and at least 63 °C in the centre. Rest for 3 minutes.'],
+      air: ['15 min', 4, 'Beat the raw steaks to 1.5 cm and season. Coat in flour, egg, then panko, and spray well with oil. Cook at 200 °C for 12 to 15 minutes, turning once, until at least 63 °C in the centre. Rest for 3 minutes.'],
+    },
     ingredients: {
       'Pork': ['4 kapsim steaks, 180 g each and 2.5 cm thick', '7 g fine salt', '0.5 tsp ground white pepper'],
       'Coating': ['60 g plain flour', '2 eggs, beaten', '150 g panko', '700 ml oil, for frying'],
@@ -113,6 +134,7 @@ export default [
     kids: 'Mild, with no chilli. Good in a soft tortilla with cheese.',
     glaze: '#b87333', art: 'cubes', top: 'lime',
     temp: 77, hours: 12, hold: 16, thick: 5, serves: 6, active: 30,
+    ways: braise(1),
     ingredients: {
       'Pork': ['1.2 kg kapsim, in 5 cm chunks', '14 g fine salt', '2 tsp ground cumin', '1 tsp dried oregano', '1 tsp garlic powder', '1 orange, zest in strips and juice', '1 onion, sliced', '1 small cinnamon stick', '2 bay leaves'],
       'To serve': ['18 small corn tortillas, warm', '1 onion, diced fine', '1 bunch coriander, chopped', '2 limes, in wedges'],
@@ -128,6 +150,10 @@ export default [
     kids: 'No chilli in it. Cut the peppers small, or serve them on the side.',
     glaze: '#e0542a', art: 'cubes', top: 'scallion',
     temp: 65, hours: 5, hold: 8, thick: 3, serves: 4, active: 40,
+    ways: {
+      stove: ['7 min', 4, 'Season the raw cubes, then toss in the egg and the cornflour. Fry at 170 °C for 5 to 6 minutes until at least 70 °C inside, then at 190 °C for 30 seconds to crisp.'],
+      air: ['15 min', 4, 'Season the raw cubes, toss in the egg and the cornflour, and spray well with oil. Cook at 200 °C for 13 to 15 minutes, shaking twice, until at least 70 °C inside.'],
+    },
     ingredients: {
       'Pork': ['700 g kapsim, in 3 cm cubes', '1 tbsp light soy sauce', '4 g fine salt', '0.5 tsp ground white pepper', '0.5 tsp five-spice powder'],
       'Coating': ['1 egg, beaten', '100 g cornflour', '500 ml oil, for frying'],
@@ -144,6 +170,7 @@ export default [
     kids: 'Slice it thin across the grain. If pink meat puts them off, use 65 °C for 4 hours.',
     glaze: '#c98a3a', art: 'slab', top: 'herb',
     temp: 62, hours: 4, hold: 8, thick: 2.5, serves: 4, active: 25,
+    ways: porkSteak(2),
     ingredients: {
       'Pork': ['4 kapsim steaks, 200 g each and 2.5 cm thick', '6 g fine salt', '0.25 tsp ground black pepper', '1 tbsp neutral oil'],
       'Apples': ['30 g butter', '2 apples, in wedges', '200 ml apple juice', '1 tsp Dijon mustard', '1 tsp light soy sauce'],
@@ -159,6 +186,11 @@ export default [
     kids: 'Buy the mild roux, often marked amakuchi. The grated apple makes it sweeter.',
     glaze: '#a8641e', art: 'bowl', top: 'none',
     temp: 70, hours: 10, hold: 14, thick: 3, serves: 6, active: 40,
+    ways: {
+      stove: ['1½ h', 1, 'Brown the raw pork first and set it aside. In the curry, simmer it in the stock for 1 hour until tender before the carrots and potatoes go in.'],
+      pressure: ['45 min', 3, 'Fry the onions in the cooker for 12 minutes. Add the raw pork, carrots, potatoes, apple and 600 ml of the stock. Cook at high pressure for 20 minutes, then let it release by itself for 10 minutes, until tender.'],
+      slow: ['8 h', 3, 'Fry the onions, then put them in the slow cooker with the raw pork, carrots, potatoes, apple and 600 ml of the stock. Cook on low for 7 to 8 hours until tender.'],
+    },
     ingredients: {
       'Pork': ['800 g kapsim, in 3 cm cubes', '6 g fine salt'],
       'Curry': ['1 tbsp neutral oil', '2 onions, sliced', '2 carrots, in chunks', '3 potatoes, in chunks', '1 apple, grated', '800 ml chicken stock', '120 g Japanese curry roux, mild'],
@@ -175,6 +207,11 @@ export default [
     kids: 'Use half the peppercorns, and pass the soy at the table.',
     glaze: '#b98a55', art: 'bowl', top: 'scallion',
     temp: 74, hours: 14, hold: 18, thick: 4, serves: 4, active: 35,
+    ways: {
+      stove: ['1½ h', 2, 'Simmer the raw pork with all the broth ingredients, partly covered, for 1¼ to 1½ hours until tender. Lift out the pork and garlic and strain the broth.'],
+      pressure: ['45 min', 2, 'Put the raw pork and all the broth ingredients in the cooker. Cook at high pressure for 25 minutes, then let it release by itself for 15 minutes, until tender. Lift out the pork and garlic and strain the broth.'],
+      slow: ['7 h', 2, 'Put the raw pork and all the broth ingredients in the slow cooker. Cook on low for 6 to 7 hours until tender. Lift out the pork and garlic and strain the broth.'],
+    },
     ingredients: {
       'Pork': ['900 g kapsim, in 4 cm chunks', '7 g fine salt'],
       'Broth': ['1.2 litres pork or chicken stock', '2 garlic bulbs, whole', '1 tbsp white peppercorns, cracked', '1 sachet bak kut teh spices', '2 tbsp light soy sauce', '1 tsp dark soy sauce'],
@@ -191,6 +228,7 @@ export default [
     kids: 'Take the meat off the skewers, and let them fill their own pita.',
     glaze: '#c58a3c', art: 'cubes', top: 'herb',
     temp: 60, hours: 5, hold: 8, thick: 2.5, serves: 4, active: 30,
+    ways: porkSkewers(3),
     ingredients: {
       'Pork': ['800 g kapsim, in 2.5 cm cubes', '8 g fine salt', '3 tbsp olive oil', '2 tsp dried oregano', '1 tsp garlic powder', '0.5 tsp ground black pepper', '3 strips lemon zest'],
       'To serve': ['4 pita breads, warm', '1 batch [[garlic-yoghurt]]', '2 tomatoes, sliced', '1 cucumber, sliced', '1 lemon, in wedges'],
@@ -205,6 +243,10 @@ export default [
     intro: 'Mexican taco-stand pork with dried chilli and pineapple.',
     glaze: '#cc4a1f', art: 'slices', top: 'lime',
     temp: 65, hours: 8, hold: 12, thick: 2, serves: 6, active: 40,
+    ways: {
+      ...porkSteak(3),
+      grill: ['10 min', 3, 'Marinate the raw steaks for 2 hours. Grill over medium-high heat for 4 to 5 minutes a side, with the pineapple alongside, until the centre reads 63 °C. Rest for 3 minutes.'],
+    },
     ingredients: {
       'Pork': ['1 kg kapsim, in steaks 2 cm thick', '10 g fine salt'],
       'Marinade': ['4 dried guajillo chillies, soaked', '1 chipotle chilli in adobo', '100 ml tinned pineapple juice', '2 tbsp white vinegar', '4 garlic cloves, fried', '1 tsp ground cumin', '1 tsp dried oregano'],
@@ -220,6 +262,7 @@ export default [
     intro: 'The Goan original: sharp with vinegar, red with Kashmiri chilli, not just hot.',
     glaze: '#a92d14', art: 'bowl', top: 'herb',
     temp: 70, hours: 12, hold: 18, thick: 3, serves: 4, active: 45,
+    ways: braise(1),
     ingredients: {
       'Pork': ['900 g kapsim, in 3 cm cubes', '9 g fine salt'],
       'Spice paste': ['8 dried Kashmiri chillies, soaked', '4 tbsp cider vinegar', '8 garlic cloves', '3 cm ginger', '2 tsp cumin seeds', '1 tsp black peppercorns', '4 cloves', '1 small cinnamon stick', '0.5 tsp ground turmeric', '1 tsp sugar', '3 tbsp neutral oil'],

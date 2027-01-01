@@ -1,6 +1,7 @@
 import { CATS, RECIPES, byId } from './recipes.js';
 import { minutesNeeded } from './pasteur.js';
 import { art, bath } from './art.js';
+import { WAYS } from './recipes/ways.js';
 
 const $ = (id) => document.getElementById(id);
 const fahrenheit = (c) => Math.round(c * 1.8 + 32);
@@ -22,10 +23,15 @@ const scale = (line, k) => line
   })
   .replace(/\[\[(.+?)\]\]/g, (_, id) => `<a href="#${id}">${byId[id].name.toLowerCase()}</a>`);
 
+let way = ''; // the cooking method picked in the filter; '' is any, so cards show the bath
+const nums = (r) => {
+  if (!r.temp) return `${r.active} min<i></i>${r.makes} ml`;
+  return r.ways[way] ? `${WAYS[way]}<i></i>${r.ways[way][0]}` : `${r.temp} °C<i></i>${duration(r.hours)}`;
+};
 const card = (r) => `<a class="card" href="#${r.id}" data-id="${r.id}">
   <span class="pic" style="background:${r.cat.field}">${art(r)}${r.kids ? '<em>Kids</em>' : ''}</span>
   <b>${r.name}</b><span class="what">${r.intro}</span>
-  <span class="nums">${r.temp ? `${r.temp} °C<i></i>${duration(r.hours)}` : `${r.active} min<i></i>${r.makes} ml`}</span></a>`;
+  <span class="nums">${nums(r)}</span></a>`;
 
 // Home page
 $('bath').innerHTML = bath();
@@ -43,6 +49,7 @@ const on = new Set();
 $('filters').innerHTML = Object.entries(TOGGLES).map(([k, [name]]) => `<button type="button" class="toggle" data-toggle="${k}">${name}</button>`).join('')
   + [{ id: '', name: 'All' }, ...CATS].map((c) => `<button type="button" data-cat="${c.id}">${c.short ?? c.name}</button>`).join('');
 const searchText = Object.fromEntries(RECIPES.map((r) => [r.id, JSON.stringify({ ...r, cat: r.cat.name }).toLowerCase()]));
+$('way').insertAdjacentHTML('beforeend', Object.entries(WAYS).map(([k, name]) => `<option value="${k}">${name}</option>`).join(''));
 let cat = '';
 const filter = () => {
   const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -51,18 +58,22 @@ const filter = () => {
     let here = 0;
     for (const el of section.querySelectorAll('.card')) {
       const r = byId[el.dataset.id];
-      const hit = (!cat || cat === section.id) && [...on].every((k) => TOGGLES[k][1](r)) && words.every((w) => searchText[r.id].includes(w));
+      const hit = (!cat || cat === section.id) && (!way || r.ways?.[way] || cat === 'sauce') && [...on].every((k) => TOGGLES[k][1](r)) && words.every((w) => searchText[r.id].includes(w));
       el.hidden = !hit;
+      el.querySelector('.nums').innerHTML = nums(r);
       here += hit;
     }
     section.hidden = !here;
     shown += here;
   }
   $('none').hidden = shown > 0;
+  $('cats').classList.toggle('no-bath', Boolean(way));
   for (const b of $('filters').children) b.setAttribute('aria-pressed', b.dataset.toggle ? on.has(b.dataset.toggle) : b.dataset.cat === cat);
 };
 filter();
+const toTop = () => { if ($('recipes').getBoundingClientRect().top <= 0) $('cats').scrollIntoView(); };
 $('q').addEventListener('input', filter);
+$('way').addEventListener('change', () => { way = $('way').value; filter(); toTop(); });
 $('filters').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
@@ -70,7 +81,7 @@ $('filters').addEventListener('click', (e) => {
   if (!k) cat = b.dataset.cat;
   else if (!on.delete(k)) on.add(k);
   filter();
-  if ($('recipes').getBoundingClientRect().top <= 0) $('cats').scrollIntoView();
+  toTop();
 });
 
 const COLUMNS = [['Pork', 'pork', 60], ['Chicken', 'poultry', 60], ['Chicken', 'poultry', 62], ['Chicken', 'poultry', 65], ['Salmon', 'fatty', 60], ['Dory', 'lean', 60]];
@@ -79,6 +90,36 @@ $('table').innerHTML = `<thead><tr><th scope="col">Thick</th>${COLUMNS.map(([n, 
 
 // Recipe page
 const steps = (title, list, start = 1) => `<h3>${title}</h3><ol start="${start}">${list.map((s) => `<li>${s}</li>`).join('')}</ol>`;
+const facts = (r, chosen) => {
+  const rows = r.cat.id === 'sauce' ? [['Makes', `${r.makes} ml`], ['Hands-on', `${r.active} min`], ['Keeps in the fridge', r.keeps]]
+    : chosen ? [['Method', WAYS[chosen]], ['Cooking time', r.ways[chosen][0]], ['Hands-on', `${r.active} min`]]
+      : [['Bath', `${r.temp} °C <small>${fahrenheit(r.temp)} °F</small>`], ['Time', `${duration(r.hours)} <small>up to ${duration(r.hold)}</small>`], ['Thickness', `${r.thick} cm`], ['Hands-on', `${r.active} min`]];
+  return rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+};
+
+const bathMethod = (r) => `
+  ${steps('Before the bath', r.before)}
+  <div class="water"><b>${r.temp} °C</b><b>${duration(r.hours)}</b><p>Lower the bag in when the water is at temperature. It can stay in for up to ${duration(r.hold)}. For pieces thicker than ${r.thick} cm, check the <a href="#safety">times table</a>.</p></div>
+  ${r.unpasteurised ? '<p class="warn"><b>Not pasteurised.</b> Use fish that was frozen at −20 °C for 7 days. Not for anyone pregnant, elderly, very young or with a weak immune system.</p>' : ''}
+  ${steps('To finish', r.finish, r.before.length + 1)}
+  <p class="tip"><b>Good to know.</b> ${r.tip}</p>`;
+
+// The same steps for cooking without a bath: no bagging, no sealing.
+const withoutBag = (list) => list
+  .map((s) => s.replace(/, bag\b[^.]*\bseal( gently)?\./g, '.').replace(/\.$/, '').split('. ').filter((x) => !/\b(bags?|seal|bath)\b/i.test(x)).join('. '))
+  .filter(Boolean).map((s) => `${s}.`);
+
+const otherMethod = (r, chosen) => {
+  const [time, from, text] = r.ways[chosen];
+  const before = withoutBag(r.before);
+  const finish = r.finish.slice(from - 1).map((s) => s.replace(/bag juices/g, 'cooking juices'));
+  return `
+  ${before.length ? steps('First', before) : ''}
+  <div class="water heat"><b>${WAYS[chosen]}</b><b>${time}</b><p>${text}</p></div>
+  ${from ? `${steps('To finish', finish, before.length + 1)}
+  <p class="tip"><b>Good to know.</b> These steps were written for the bath. If you have no cooking juices, use stock. Where a step chills the bag, chill the meat in the fridge. Skip a second sear if the meat is already brown.</p>` : ''}`;
+};
+
 const renderRecipe = (r) => {
   const isSauce = r.cat.id === 'sauce';
   const base = isSauce ? 1 : r.serves;
@@ -91,10 +132,7 @@ const renderRecipe = (r) => {
   <header class="top ${['kapsim', 'salmon'].includes(r.cat.id) ? 'deep' : ''}" style="background:${r.cat.field}">
     <div><a class="back" href="#${r.cat.id}">All ${r.cat.name.toLowerCase()}</a><h1 tabindex="-1">${r.name}</h1><p>${r.intro}</p></div>${art(r)}
   </header>
-  <dl class="facts">${(isSauce
-    ? [['Makes', `${r.makes} ml`], ['Hands-on', `${r.active} min`], ['Keeps in the fridge', r.keeps]]
-    : [['Bath', `${r.temp} °C <small>${fahrenheit(r.temp)} °F</small>`], ['Time', `${duration(r.hours)} <small>up to ${duration(r.hold)}</small>`], ['Thickness', `${r.thick} cm`], ['Hands-on', `${r.active} min`]])
-    .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+  <dl class="facts" id="facts"></dl>
   <div class="body">
     <section class="ing" aria-label="Ingredients">
       <h2>Ingredients</h2>
@@ -106,11 +144,8 @@ const renderRecipe = (r) => {
       ${r.kids ? `<p class="kids"><b>For kids.</b> ${r.kids}${r.honey ? ' Contains honey, so never for babies under 1.' : ''}${r.alcohol ? ' Contains a little cooking wine: boil it well, or use stock instead.' : ''}</p>` : ''}
       <h2>Method</h2>
       ${isSauce ? `<ol>${r.method.map((s) => `<li>${s}</li>`).join('')}</ol>` : `
-      ${steps('Before the bath', r.before)}
-      <div class="water"><b>${r.temp} °C</b><b>${duration(r.hours)}</b><p>Lower the bag in when the water is at temperature. It can stay in for up to ${duration(r.hold)}. For pieces thicker than ${r.thick} cm, check the <a href="#safety">times table</a>.</p></div>
-      ${r.unpasteurised ? '<p class="warn"><b>Not pasteurised.</b> Use fish that was frozen at −20 °C for 7 days. Not for anyone pregnant, elderly, very young or with a weak immune system.</p>' : ''}
-      ${steps('To finish', r.finish, r.before.length + 1)}
-      <p class="tip"><b>Good to know.</b> ${r.tip}</p>`}
+      <div class="ways" id="ways" role="group" aria-label="Cook it with">${Object.entries({ '': 'Sous vide', ...WAYS }).filter(([k]) => !k || r.ways[k]).map(([k, name]) => `<button type="button" data-way="${k}">${name}</button>`).join('')}</div>
+      <div id="method"></div>`}
     </section>
   </div>
   ${goesWith.length ? `<section class="with"><h2>Goes with</h2><div class="grid">${goesWith.map(card).join('')}</div></section>` : ''}`;
@@ -120,6 +155,14 @@ const renderRecipe = (r) => {
     for (const el of $('recipe').querySelectorAll('[data-i]')) el.innerHTML = scale(lines[el.dataset.i], n / base);
     $('note').hidden = n === base;
   };
+  const show = (chosen) => {
+    $('facts').innerHTML = facts(r, chosen);
+    if (isSauce) return;
+    $('method').innerHTML = chosen ? otherMethod(r, chosen) : bathMethod(r);
+    for (const b of $('ways').children) b.setAttribute('aria-pressed', b.dataset.way === chosen);
+  };
+  if (!isSauce) $('ways').onclick = (e) => { if (e.target.dataset.way !== undefined) show(e.target.dataset.way); };
+  show(r.ways?.[way] ? way : '');
   $('recipe').querySelector('.step').onclick = (e) => {
     const d = Number(e.target.dataset?.d);
     if (!d) return;
@@ -146,7 +189,7 @@ const route = () => {
     return;
   }
   const target = id && $(id);
-  if (target && $('cats').contains(target) && target.hidden) { cat = ''; on.clear(); $('q').value = ''; filter(); }
+  if (!goingBack && target && $('cats').contains(target) && target.hidden) { cat = ''; on.clear(); way = $('way').value = $('q').value = ''; filter(); }
   if (wasRecipe && goingBack) scrollTo(0, homeScroll);
   else if (target) target.scrollIntoView();
   else scrollTo(0, 0);

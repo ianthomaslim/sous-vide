@@ -2,6 +2,12 @@
 // Fails if a bath is too short to pasteurise, a link points nowhere, or a field is missing.
 import { RECIPES, byId } from './recipes.js';
 import { minutesNeeded } from './pasteur.js';
+import { WAYS } from './recipes/ways.js';
+
+// Every other way to cook a main must name a safe or tender end point.
+const DONE = {
+  belly: /tender|7\d °C/, kapsim: /tender|pulls apart|63 °C|70 °C/, breast: /74 °C/, thigh: /74 °C|80 °C|bone|tender/, salmon: /63 °C/, dory: /63 °C/,
+};
 
 const errors = [];
 const ids = new Set();
@@ -12,7 +18,7 @@ for (const r of RECIPES) {
 
   const isSauce = r.cat.id === 'sauce';
   const needed = ['name', 'intro', 'glaze', 'ingredients', 'active',
-    ...(isSauce ? ['makes', 'keeps', 'method'] : ['temp', 'hours', 'hold', 'thick', 'serves', 'before', 'finish', 'tip', 'sauces'])];
+    ...(isSauce ? ['makes', 'keeps', 'method'] : ['temp', 'hours', 'hold', 'thick', 'serves', 'before', 'finish', 'tip', 'sauces', 'ways'])];
   for (const key of needed) if (r[key] === undefined) bad(`missing ${key}`);
 
   for (const id of [...(r.sauces ?? []), ...[...JSON.stringify(r.ingredients).matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1])]) {
@@ -21,6 +27,14 @@ for (const r of RECIPES) {
   if (r.kids && r.unpasteurised) bad('kid friendly, but not pasteurised');
   if (r.kids && r.hot && !/chilli|cayenne|mild|sambal|spicy/i.test(r.kids)) bad('kid friendly and has chilli, but the kids note does not deal with it');
   if (isSauce) continue;
+
+  if (!Object.keys(r.ways ?? {}).length) bad('no other way to cook it');
+  for (const [way, [time, from, text]] of Object.entries(r.ways ?? {})) {
+    if (!WAYS[way]) bad(`unknown way ${way}`);
+    if (!/^[\d¼½¾]+ (min|h)$/.test(time)) bad(`${way}: odd time ${time}`);
+    if (!Number.isInteger(from) || from < 0 || from > r.finish.length) bad(`${way}: no finishing step ${from}`);
+    if (!DONE[r.cat.id].test(text)) bad(`${way}: does not say when it is done`);
+  }
 
   const minutes = minutesNeeded(r.cat.table, r.thick * 10, r.temp);
   const safe = r.hours * 60 >= minutes;

@@ -11,6 +11,7 @@ Each cut has one file in `recipes/`. Copy a recipe, change it, and give it a new
 - `temp` is in °C, `hours` and `hold` (longest time in the bath) in hours, `thick` in cm, `active` in minutes.
 - Start each ingredient with its amount (`2 tbsp soy sauce`) so the serving buttons can scale it.
 - `[[teriyaki]]` in an ingredient links to that sauce.
+- `ways` holds the other cooking methods, each as `[time, from, text]`. `from` is the finishing step to go on with (1 is the first, 0 means the dish is done). Recipes that cook the same way share a set from `recipes/ways.js`, such as `braise(1)`. The text must say when the food is done; the check looks for it.
 - `kids` is a short note on how to serve it to children. Adding it puts the recipe under the **Kid friendly** filter. The check refuses it if the bath does not pasteurise, or if the recipe has chilli and the note does not say what to do about it.
 - The **No chilli** filter works by itself from the ingredients, including linked sauces.
 - `glaze` is the colour in the drawing. `top` is the garnish: `sesame`, `scallion`, `chilli`, `herb`, `lime`, `crackle` or `none`. `art` picks another drawing: `bowl` or `bites` for anything, `cubes` or `slices` for pork.
