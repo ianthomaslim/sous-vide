@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sous vide recipes</title>
+<meta name="description" content="Sous vide recipes for pork belly, pork kapsim, chicken breast, chicken thighs, salmon and dory, with sauces to match. Indonesian, Chinese, Japanese, Korean and Western.">
+<meta property="og:title" content="Sous vide recipes">
+<meta property="og:description" content="Siu yuk, babi kecap, char siu, ayam goreng lengkuas, miso salmon and more, with temperatures, times and sauces.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b7480'/><path d='M5 9h22v4H5z' fill='%23c9772f'/><path d='M5 13h22v4H5z' fill='%23fff1e0'/><path d='M5 17h22v4H5z' fill='%23e88f84'/><path d='M5 21h22v3H5z' fill='%23fff1e0'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the recipes</a>
+<header class="nav">
+  <a class="logo" href="#">Sous vide</a>
+  <nav aria-label="Site"><a href="#recipes">Recipes</a><a href="#sauce">Sauces</a><a href="#safety">Times and safety</a></nav>
+</header>
+
+<div id="home">
+  <section class="hero">
+    <div>
+      <h1>Sous vide recipes</h1>
+      <p>Siu yuk, babi kecap, char siu kapsim, ayam goreng lengkuas, miso salmon. Set the bath, drop the bag in, finish it hot.</p>
+      <p id="count"></p>
+      <a class="button" href="#recipes">Pick a recipe</a>
+    </div>
+    <div id="bath"></div>
+  </section>
+
+  <main id="main">
+    <div class="tools" id="recipes">
+      <div class="scroll" id="filters" role="group" aria-label="Show"></div>
+      <label><span class="sr">Search recipes and ingredients</span><input type="search" id="q" placeholder="Search, e.g. galangal" autocomplete="off"></label>
+    </div>
+    <p id="none" role="status" hidden>Nothing matches that. Try one ingredient, such as “ginger”.</p>
+    <div id="cats"></div>
+  </main>
+
+  <section class="safety" id="safety">
+    <h2>Times and safety</h2>
+    <p class="lead">Time depends on thickness, not weight. Four fillets take as long as one, as long as they lie side by side.</p>
+    <div class="cols">
+      <div>
+        <h3>Shortest safe bath, from the fridge</h3>
+        <div class="scroll"><table id="table"></table></div>
+        <p class="small">Time in the water until the centre is pasteurised. Source: <a href="https://douglasbaldwin.com/sous-vide.html">Douglas Baldwin, A Practical Guide to Sous Vide Cooking</a>. Hotter baths need less time. Tender cuts can stop here; belly and kapsim need far longer to soften.</p>
+      </div>
+      <div>
+        <h3>House rules</h3>
+        <ul>
+          <li><b>Measure the thickest point.</b> Twice as thick takes up to four times as long.</li>
+          <li><b>From frozen,</b> add 1½ hours for pieces up to 4 cm, or 2½ hours for 5 to 6 cm.</li>
+          <li><b>Keep the bag under water.</b> Weigh it down if it floats. Cover the pot for anything over 4 hours and top up the water.</li>
+          <li><b>Not eating it now?</b> Chill the sealed bag in half ice, half water until cold through. A 4 cm piece takes 1¾ hours. Then fridge at 4 °C or less for up to 5 days, or freeze.</li>
+          <li><b>Never under 54.4 °C for more than 4 hours.</b> Only the salmon here goes that low, and only for 45 minutes.</li>
+          <li><b>Salmon at 50 °C is not pasteurised.</b> Use fish that was frozen at −20 °C for 7 days, which kills parasites but not bacteria. Skip it if you are pregnant, elderly, very young or have a weak immune system; use 60 °C for 1½ hours instead.</li>
+          <li><b>Raw garlic stays harsh in a cool bath.</b> Use powder or fry it first. Boil off wine and sake before they go in.</li>
+          <li><b>Use bags made for cooking.</b> Above 70 °C, cheap zip bags can split at the seam.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<article id="recipe" hidden></article>
+
+<footer>
+  <p>Bath times are checked against Baldwin’s pasteurisation tables. Seasoning is a starting point, so taste and adjust.</p>
+  <p><a href="https://github.com/ianthomaslim/sous-vide">Add or fix a recipe on GitHub</a></p>
+</footer>
+<noscript><p class="lead">This page needs JavaScript to show the recipes. You can also read them in the <a href="https://github.com/ianthomaslim/sous-vide/tree/main/recipes">recipe files</a>.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

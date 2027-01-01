@@ -1,0 +1,28 @@
+# Sous vide recipes
+
+Pork belly, pork kapsim, chicken breast, chicken thighs, salmon, dory, and the sauces that go with them.
+
+**Site:** https://ianthomaslim.github.io/sous-vide/
+
+## Add or change a recipe
+
+Each cut has one file in `recipes/`. Copy a recipe, change it, and give it a new `id` (the `id` is also its web address, such as `#siu-yuk`).
+
+- `temp` is in °C, `hours` and `hold` (longest time in the bath) in hours, `thick` in cm, `active` in minutes.
+- Start each ingredient with its amount (`2 tbsp soy sauce`) so the serving buttons can scale it.
+- `[[teriyaki]]` in an ingredient links to that sauce.
+- `glaze` is the colour in the drawing. `top` is the garnish: `sesame`, `scallion`, `chilli`, `herb`, `lime`, `crackle` or `none`.
+
+Then run the check. It fails if a bath is too short to pasteurise that thickness, or if a link is broken.
+
+```
+node check.mjs
+```
+
+Push to `main` and the site updates in about a minute. There is no build step.
+
+To see it on your own computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
+
+## Where the safety numbers come from
+
+`pasteur.js` holds the pasteurisation tables from Douglas Baldwin's [A Practical Guide to Sous Vide Cooking](https://douglasbaldwin.com/sous-vide.html). The salmon recipes at 50 °C are not pasteurised, and say so on the page.

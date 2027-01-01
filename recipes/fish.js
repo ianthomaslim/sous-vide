@@ -1,0 +1,148 @@
+// Salmon at 50 °C is not pasteurised, so those recipes carry `unpasteurised: true` and the page shows a warning.
+const firmSalmon = 'For a fully cooked, pasteurised version use 60 °C for 1½ hours.';
+
+export const salmon = [
+  {
+    id: 'miso-salmon', name: 'Miso salmon', aka: 'saikyo yaki, japanese',
+    intro: 'Sweet miso glaze, caramelised under a torch, over silky fish.',
+    glaze: '#d08a3c', top: 'sesame', unpasteurised: true,
+    temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 20,
+    ingredients: {
+      'Salmon': ['4 salmon portions, about 150 g each and 2.5 cm thick', '4 g fine salt', '1 tbsp neutral oil'],
+      'Glaze': ['3 tbsp white miso', '2 tbsp mirin', '1 tbsp sake', '1 tbsp sugar'],
+      'To serve': ['1 tsp toasted sesame seeds', '1 spring onion, sliced'],
+    },
+    before: ['Salt the salmon and leave it in the fridge for 20 minutes. Pat dry.', 'Bag in a single layer with the oil and seal gently.', 'Simmer the mirin and sake for 1 minute. Stir in the sugar and miso and cool.'],
+    finish: ['Slide the salmon onto a foil-lined tray and blot the top dry.', 'Spread on the glaze. Torch, or grill close to the heat for 2 to 3 minutes, until it browns and bubbles.', 'Add the sesame and spring onion.'],
+    tip: firmSalmon, sauces: ['miso-butter', 'teriyaki'],
+  },
+  {
+    id: 'salmon-mentai', name: 'Salmon mentai rice', aka: 'mentaiko, mentai jepang bowl',
+    intro: 'Flaked salmon on seasoned rice under torched mentai mayo.',
+    glaze: '#f08a55', top: 'scallion', unpasteurised: true,
+    temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 30,
+    ingredients: {
+      'Salmon': ['500 g salmon fillet, 2.5 cm thick', '4 g fine salt', '1 tbsp neutral oil'],
+      'Rice': ['300 g short-grain rice, cooked', '2 tbsp rice vinegar', '1 tbsp sugar', '0.5 tsp fine salt', '2 tbsp furikake or crushed nori'],
+      'To serve': ['1 batch [[mentai]]', '1 spring onion, sliced'],
+    },
+    before: ['Salt the salmon and leave it in the fridge for 20 minutes. Pat dry, bag with the oil and seal gently.'],
+    finish: ['Season the warm rice with the vinegar, sugar and salt. Press into 4 small heatproof dishes and add the furikake.', 'Flake the salmon over the rice and cover with the mentai sauce.', 'Torch, or grill for 3 minutes, until browned in spots. Top with spring onion.'],
+    tip: firmSalmon, sauces: ['mentai'],
+  },
+  {
+    id: 'lemon-dill-salmon', name: 'Lemon dill salmon', aka: 'western herb butter salmon',
+    intro: 'Soft salmon with crisp skin, dill and lemon butter.',
+    glaze: '#f0c75a', top: 'herb', unpasteurised: true,
+    temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 20,
+    ingredients: {
+      'Salmon': ['4 salmon portions, skin on, about 150 g each', '6 g fine salt', '2 tbsp olive oil'],
+      'Butter': ['50 g butter', '1 small shallot, minced', '0.5 lemon, zest and juice', '2 tbsp chopped dill'],
+    },
+    before: ['Salt the salmon and leave it in the fridge for 20 minutes. Pat dry, bag in a single layer with half the oil and seal gently.'],
+    finish: ['Lift the salmon out carefully and pat the skin dry.', 'Fry skin side down in the rest of the oil over high heat for 1 minute until crisp. Do not turn it.', 'Soften the shallot in the butter for 2 minutes. Take off the heat, add the lemon and dill, and spoon over.'],
+    tip: firmSalmon, sauces: ['lemon-caper', 'chimichurri'],
+  },
+  {
+    id: 'ginger-soy-salmon', name: 'Ginger soy salmon', aka: 'chinese scallion salmon',
+    intro: 'Hot ginger and spring onion oil poured over at the table. No searing.',
+    glaze: '#8fae4a', top: 'scallion', unpasteurised: true,
+    temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 20,
+    ingredients: {
+      'Salmon': ['4 salmon portions, skinless, about 150 g each', '4 g fine salt', '1 tsp sesame oil'],
+      'To serve': ['2 tbsp light soy sauce', '1 tsp sugar', '1 batch [[ginger-scallion]]', '1 small bunch coriander'],
+    },
+    before: ['Salt the salmon and leave it in the fridge for 20 minutes. Pat dry, bag in a single layer with the sesame oil and seal gently.'],
+    finish: ['Warm the soy and sugar with 2 tbsp water until dissolved.', 'Slide the salmon onto plates, pour the soy around it and spoon over the ginger scallion oil. Top with coriander.'],
+    tip: firmSalmon, sauces: ['ginger-scallion'],
+  },
+  {
+    id: 'salmon-dabu-dabu', name: 'Salmon dabu-dabu', aka: 'manado tomato relish salmon',
+    intro: 'Rich salmon against sharp Manado tomato, chilli and lime.',
+    glaze: '#e4472b', top: 'chilli', unpasteurised: true,
+    temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 20,
+    ingredients: {
+      'Salmon': ['4 salmon portions, skin on, about 150 g each', '6 g fine salt', '0.5 tsp ground coriander', '2 tbsp neutral oil'],
+      'To serve': ['1 batch [[dabu-dabu]]'],
+    },
+    before: ['Rub the salmon with the salt and coriander and leave it in the fridge for 20 minutes. Pat dry, bag in a single layer with half the oil and seal gently.'],
+    finish: ['Pat the skin dry and fry skin side down in the rest of the oil for 1 minute until crisp.', 'Spoon the dabu-dabu over just before eating.'],
+    tip: firmSalmon, sauces: ['dabu-dabu', 'sambal-matah'],
+  },
+];
+
+export const dory = [
+  {
+    id: 'cantonese-dory', name: 'Cantonese steamed-style dory', aka: 'ikan tim, steamed fish soy ginger',
+    intro: 'The ikan tim treatment: soy, ginger, spring onion and sizzling oil.',
+    glaze: '#a9c26a', top: 'scallion',
+    temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 20,
+    ingredients: {
+      'Fish': ['4 dory fillets, about 180 g each', '5 g fine salt', '4 slices ginger'],
+      'Sauce': ['3 tbsp light soy sauce', '1 tsp sugar', '1 tsp sesame oil', '3 tbsp water'],
+      'To finish': ['3 cm ginger, in fine strips', '3 spring onions, in fine strips', '1 small bunch coriander', '4 tbsp neutral oil'],
+    },
+    before: ['Pat the fillets dry and salt them. Bag in a single layer with the ginger slices and seal gently.'],
+    finish: ['Warm the sauce ingredients until the sugar dissolves.', 'Slide the fish onto a warm plate and blot up any liquid. Pour the sauce around it.', 'Pile on the ginger, spring onions and coriander. Heat the oil until it smokes and pour it over.'],
+    tip: 'Thaw frozen fillets fully and press them dry. Dory holds a lot of water.',
+    sauces: ['ginger-scallion', 'padang', 'sambal-bawang'],
+  },
+  {
+    id: 'dory-woku', name: 'Dory woku', aka: 'woku belanga manado fish',
+    intro: 'Manado yellow spice paste with turmeric, lemon basil and lime leaf.',
+    glaze: '#e6a51f', top: 'herb',
+    temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 35,
+    ingredients: {
+      'Fish': ['4 dory fillets, about 180 g each', '7 g fine salt', '1 lime, juiced'],
+      'Woku paste': ['6 large red chillies', '5 bird’s eye chillies', '8 shallots', '3 candlenuts (kemiri)', '3 cm turmeric', '2 cm ginger', '4 tbsp neutral oil', '2 lemongrass stalks, bruised', '5 lime leaves, torn', '1 pandan leaf, knotted'],
+      'To finish': ['2 tomatoes, in wedges', '2 spring onions, in lengths', '1 bunch lemon basil (kemangi)'],
+    },
+    before: ['Blend the chillies, shallots, candlenuts, turmeric and ginger. Fry in the oil with the lemongrass and leaves for 10 minutes. Cool.', 'Salt the fish. Bag in a single layer with half the paste and seal gently.'],
+    finish: ['Lift the fish onto a warm dish. Pour the juices into the pan with the rest of the paste, the tomatoes and the spring onions. Boil for 4 minutes.', 'Stir in the lime juice and basil, and pour over the fish.'],
+    tip: 'Do not stir the fish in the pan. It flakes as soon as you touch it.',
+    sauces: ['dabu-dabu'],
+  },
+  {
+    id: 'dory-lemon-caper', name: 'Dory in lemon caper butter', aka: 'fish meuniere western',
+    intro: 'A mild fish that takes on all the butter you give it.',
+    glaze: '#f2d46b', top: 'lime',
+    temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 20,
+    ingredients: {
+      'Fish': ['4 dory fillets, about 180 g each', '6 g fine salt', '0.25 tsp ground white pepper', '1 tbsp olive oil'],
+      'To serve': ['1 batch [[lemon-caper]]', '400 g small potatoes, boiled', '200 g green beans, steamed'],
+    },
+    before: ['Pat the fillets dry and season. Bag in a single layer with the oil and seal gently.'],
+    finish: ['Make the lemon caper butter.', 'Lift the fish onto warm plates, blot up any liquid, and pour the butter over. Serve with the potatoes and beans.'],
+    tip: 'For colour, brush the top with butter and torch it for 20 seconds.',
+    sauces: ['lemon-caper', 'mushroom-cream'],
+  },
+  {
+    id: 'dory-acar-kuning', name: 'Dory acar kuning', aka: 'yellow pickle fish turmeric',
+    intro: 'Sweet-sour turmeric sauce with crunchy carrot and cucumber.',
+    glaze: '#efbf2f', top: 'chilli',
+    temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 35,
+    ingredients: {
+      'Fish': ['4 dory fillets, about 180 g each', '6 g fine salt', '0.5 tsp ground turmeric'],
+      'Acar': ['6 shallots', '3 garlic cloves', '3 candlenuts (kemiri)', '3 cm turmeric', '2 cm ginger', '3 tbsp neutral oil', '1 lemongrass stalk, bruised', '2 salam leaves', '100 ml water', '3 tbsp white vinegar', '2 tbsp sugar', '1 tsp fine salt', '1 carrot, in matchsticks', '1 cucumber, seeded, in matchsticks', '6 bird’s eye chillies, whole'],
+    },
+    before: ['Rub the fish with the salt and turmeric. Bag in a single layer and seal gently.'],
+    finish: ['Blend the shallots, garlic, candlenuts, turmeric and ginger. Fry in the oil with the lemongrass and salam for 8 minutes.', 'Add the water, vinegar, sugar, salt and bag juices and boil for 3 minutes.', 'Add the carrot for 1 minute, then the cucumber and chillies for 30 seconds. Pour over the fish.'],
+    tip: 'The acar tastes better after a day. Make it ahead and warm it while the fish is in the bath.',
+    sauces: ['sambal-bawang'],
+  },
+  {
+    id: 'pepes-dory', name: 'Pepes dory', aka: 'banana leaf spiced fish, pais ikan',
+    intro: 'Banana leaf parcels with tomato and basil, cooked in the bag and finished on the grill.',
+    glaze: '#d9682a', top: 'herb',
+    temp: 65, hours: 1.25, hold: 1.5, thick: 2.5, serves: 4, active: 40,
+    ingredients: {
+      'Fish': ['4 dory fillets, about 180 g each', '7 g fine salt', '4 large banana leaf pieces, softened over a flame'],
+      'Spice paste': ['5 large red chillies', '8 shallots', '4 garlic cloves', '4 candlenuts (kemiri)', '3 cm turmeric', '2 cm ginger', '1 tbsp palm sugar', '1 tbsp tamarind paste', '3 tbsp neutral oil'],
+      'For the parcels': ['2 tomatoes, sliced', '4 salam leaves', '1 lemongrass stalk, in 4 pieces', '1 bunch lemon basil (kemangi)'],
+    },
+    before: ['Blend the paste and fry it for 8 minutes. Cool.', 'Coat the salted fish with the paste. Lay each fillet on a leaf with the tomato, salam, lemongrass and basil. Fold into flat parcels and pin with cocktail sticks laid flat.', 'Trim the stick ends so they cannot pierce the bag. Bag in a single layer and seal gently.'],
+    finish: ['Grill the parcels over high heat, or in a dry pan, for 2 minutes a side until the leaf chars.', 'Open at the table.'],
+    tip: 'The charred leaf makes the flavour, so do not skip the grill.',
+    sauces: ['sambal-bawang', 'sambal-ijo'],
+  },
+];
