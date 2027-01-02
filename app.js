@@ -77,7 +77,7 @@ $('page-list').innerHTML = `
   <div id="results"></div>`;
 const part = (css) => $('page-list').querySelector(css);
 const fits = { kids: (r) => r.kids, mild: (r) => !r.hot };
-// What a search looks through, best match first: the name (also written without spaces), the section, then the ingredients and methods.
+// What a search looks through, best match first: exactly this name, a name with these words (also written without spaces), the section, then the ingredients and methods.
 const withJoined = (name) => `${name} ${name.replace(/ /g, '')}`;
 const texts = RECIPES.map((r) => [r, [
   [r.name, ...(r.aka ?? '').split(', ')].map(withJoined).join(' '),
@@ -87,10 +87,11 @@ const texts = RECIPES.map((r) => [r, [
 let shown = ALL;
 const find = ({ cat, way, q, ...toggles }) => {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const isNamed = (r) => [r.name, ...(r.aka ?? '').split(', ')].some((name) => name.toLowerCase().replace(/ /g, '') === words.join(''));
   return texts
     .filter(([r]) => (!cat || cat === r.cat.id) && (!way || r.ways?.[way] || cat === 'sauce') && Object.keys(fits).every((k) => !toggles[k] || fits[k](r)))
     .map(([r, levels]) => [r, levels.findIndex((text) => words.every((w) => text.includes(w)))])
-    .filter(([, level]) => level >= 0).sort((a, b) => a[1] - b[1]).map(([r]) => r);
+    .filter(([, level]) => level >= 0).sort((a, b) => a[1] - b[1] || isNamed(b[0]) - isNamed(a[0])).map(([r]) => r);
 };
 const renderList = (s) => {
   shown = s;

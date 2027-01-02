@@ -1,10 +1,10 @@
 // Keeps the site working without internet.
 // The four values below are written by `node check.mjs --save`. Do not change them by hand.
-const VERSION = '989a9302d0';
+const VERSION = '222db7820a';
 const FILES = {
-  './': 'sha256-8APV3V04roRYow7kjLd/I4AvjaQyuMO1Zc6WWTaprz4=',
+  './': 'sha256-iNT3e4894YWJ1F5awBTcyuAypim+W38A/43F3IHIr8k=',
   'style.css': 'sha256-7UxHp9+sd2aIlhVGK0aIf+nWM4zMNlJj4gW7IEUU1NI=',
-  'app.js': 'sha256-IDpzImLwIwmnVvBRIV1rZG+b4uEPmPDJEwzgH02YaDE=',
+  'app.js': 'sha256-JYf64nBBH1WF+3jh6pGX/Fi0FmOLhvDO06kcf7wlxoo=',
   'manifest.webmanifest': 'sha256-56Ld8YIzy5Fm4xUJ4GcGylqqsTiAEWCBzb/UAXQcbd0=',
   'pasteur.js': 'sha256-9jDBCEB9PkA09mZHQi9FaD07a1+8pcm4WI5keFOPmvY=',
   'photos.js': 'sha256-0v/Z9SyIUUlNJ2tjS/OAKgnRyqPrO+TekabkKj8/v4E=',
