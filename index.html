@@ -17,76 +17,59 @@
 <meta name="apple-mobile-web-app-title" content="Sous vide">
 <link rel="preload" href="fonts/title.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=989a9302d0">
 </head>
 <body>
-<a class="skip" href="#main">Skip to the recipes</a>
-<header class="nav">
+<a class="skip" href="#">Skip to the content</a>
+<header class="bar">
   <a class="logo" href="#">Sous vide</a>
-  <nav aria-label="Site"><a href="#recipes">Recipes</a><a href="#sauce">Sauces</a><a href="#safety">Times and safety</a></nav>
+  <form id="search" role="search">
+    <label class="sr" for="q">Search recipes</label>
+    <input type="search" id="q" placeholder="Search a dish or ingredient" autocomplete="off" enterkeyhint="search">
+  </form>
+  <a class="times" href="#safety">Times and safety</a>
 </header>
 
-<div id="home">
-  <section class="hero">
-    <div>
-      <h1>Sous vide recipes</h1>
-      <p>Siu yuk, babi kecap, char siu kapsim, ayam goreng lengkuas, miso salmon. Set the bath, drop the bag in, finish it hot. No machine? Every main also works another way, from air fryer to steamer.</p>
-      <p id="count"></p>
-      <a class="button" href="#recipes">Pick a recipe</a>
-    </div>
-    <figure id="hero"></figure>
-  </section>
-
-  <main id="main">
-    <div class="tools" id="recipes">
-      <div class="scroll" id="filters" role="group" aria-label="Show"></div>
-      <div class="find">
-        <label><span class="sr">Cook with</span><select id="way"><option value="">Any method</option></select></label>
-        <label><span class="sr">Search recipes and ingredients</span><input type="search" id="q" placeholder="Search" autocomplete="off"></label>
-      </div>
-    </div>
-    <p id="none" role="status" hidden>Nothing matches that. Try one ingredient, such as “ginger”, or switch off a filter.</p>
-    <div id="cats"></div>
-  </main>
-
-  <section class="safety" id="safety">
-    <h2>Times and safety</h2>
+<main>
+  <div id="page-home" hidden></div>
+  <div id="page-list" hidden></div>
+  <article id="page-recipe" hidden></article>
+  <article id="page-safety" hidden>
+    <h1 tabindex="-1">Times and safety</h1>
     <p class="lead">Time depends on thickness, not weight. Four fillets take as long as one, as long as they lie side by side.</p>
-    <div class="cols">
-      <div>
-        <h3>Shortest safe bath, from the fridge</h3>
-        <div class="scroll"><table id="table"></table></div>
-        <p class="small">Time in the water until the centre is pasteurised. Source: <a href="https://douglasbaldwin.com/sous-vide.html">Douglas Baldwin, A Practical Guide to Sous Vide Cooking</a>. Hotter baths need less time. Tender cuts can stop here; belly and kapsim need far longer to soften.</p>
-      </div>
-      <div>
-        <h3>House rules</h3>
-        <ul>
-          <li><b>Measure the thickest point.</b> Twice as thick takes up to four times as long.</li>
-          <li><b>From frozen,</b> add 1½ hours for pieces up to 4 cm, or 2½ hours for 5 to 6 cm.</li>
-          <li><b>Keep the bag under water.</b> Weigh it down if it floats. Cover the pot for anything over 4 hours and top up the water.</li>
-          <li><b>Not eating it now?</b> Chill the sealed bag in half ice, half water until cold through. A 4 cm piece takes 1¾ hours. Then fridge at 4 °C or less for up to 5 days, or freeze.</li>
-          <li><b>Never under 54.4 °C for more than 4 hours.</b> Only the salmon here goes that low, and only for 45 minutes.</li>
-          <li><b>Salmon at 50 °C is not pasteurised.</b> Use fish that was frozen at −20 °C for 7 days, which kills parasites but not bacteria. Skip it if you are pregnant, elderly, very young or have a weak immune system; use 60 °C for 1½ hours instead.</li>
-          <li><b>Cooking without the bath?</b> Use a probe thermometer. Chicken is done at 74 °C, fish at 63 °C, and pork steaks at 63 °C plus 3 minutes of rest. Braises are done when they are tender.</li>
-          <li><b>Kid friendly here means</b> fully pasteurised, and mild or easy to make mild. Each recipe says what to change. Go light on soy and salt for under 5s, check fish and thighs for bones, and cut food small.</li>
-          <li><b>No honey for babies under 1,</b> cooked or not.</li>
-          <li><b>Raw garlic stays harsh in a cool bath.</b> Use powder or fry it first. Boil off wine and sake before they go in.</li>
-          <li><b>Use bags made for cooking.</b> Above 70 °C, cheap zip bags can split at the seam.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</div>
 
-<article id="recipe" hidden></article>
-<article id="credits" hidden></article>
+    <h2>Shortest safe bath</h2>
+    <p class="lead">Time in the water by thickness, for meat from the fridge, until the centre is pasteurised. Tender cuts can stop here. Belly and kapsim need far longer to soften, so follow the recipe.</p>
+    <div class="scroll" tabindex="0" role="group" aria-label="Shortest safe bath"><table id="times"></table></div>
+    <p class="small">Source: <a href="https://douglasbaldwin.com/sous-vide.html">Douglas Baldwin, A Practical Guide to Sous Vide Cooking</a>.</p>
+
+    <h2>Which temperature for which texture</h2>
+    <div id="textures"></div>
+
+    <h2>House rules</h2>
+    <ul class="rules">
+      <li><b>Measure the thickest point.</b> Twice as thick takes up to four times as long.</li>
+      <li><b>From frozen,</b> add 1½ hours for pieces up to 4 cm, or 2½ hours for 5 to 6 cm.</li>
+      <li><b>Keep the bag under water.</b> Weigh it down if it floats. Cover the pot for anything over 4 hours and top up the water.</li>
+      <li><b>Not eating it now?</b> Chill the sealed bag in half ice, half water until cold through. A 4 cm piece takes 1¾ hours. Then fridge at 4 °C or less for up to 5 days, or freeze.</li>
+      <li><b>Never under 54.4 °C for more than 4 hours.</b> Only the salmon here goes that low, for 45 minutes and never more than an hour.</li>
+      <li class="warn"><b>Salmon at 50 °C is not pasteurised.</b> Use fish that was frozen at −20 °C for 7 days, which kills parasites but not bacteria. Skip it if you are pregnant, elderly, very young or have a weak immune system; use 60 °C for 1½ hours instead.</li>
+      <li><b>Cooking without the bath?</b> Use a probe thermometer. Chicken is done at 74 °C, fish at 63 °C, and pork steaks at 63 °C plus 3 minutes of rest. Braises are done when they are tender. Some pressure cookers need more water than a recipe says: follow the cooker’s own minimum.</li>
+      <li><b>Kid friendly here means</b> fully pasteurised, and mild or easy to make mild. Each recipe says what to change. Go light on soy and salt for under 5s, check fish and thighs for bones, and cut food small.</li>
+      <li><b>No honey for babies under 1,</b> cooked or not.</li>
+      <li><b>Raw garlic stays harsh in a cool bath.</b> Use powder or fry it first. Boil off wine and sake before they go in.</li>
+      <li><b>Use bags made for cooking.</b> Above 70 °C, cheap zip bags can split at the seam.</li>
+    </ul>
+  </article>
+  <article id="page-credits" hidden></article>
+</main>
 
 <footer>
-  <p>Bath times are checked against Baldwin’s pasteurisation tables. Seasoning is a starting point, so taste and adjust.</p>
   <p>Works without internet after the first visit. To keep it on your phone, choose Add to Home Screen or Install app in the browser menu.</p>
   <p><a href="#credits">Photo credits</a> <a href="https://github.com/ianthomaslim/sous-vide">Add or fix a recipe on GitHub</a></p>
 </footer>
 <noscript><p class="lead">This page needs JavaScript to show the recipes. You can also read them in the <a href="https://github.com/ianthomaslim/sous-vide/tree/main/recipes">recipe files</a>.</p></noscript>
-<script type="module" src="app.js"></script>
+<script type="importmap">{"imports":{"./pasteur.js":"./pasteur.js?v=989a9302d0","./photos.js":"./photos.js?v=989a9302d0","./recipes.js":"./recipes.js?v=989a9302d0","./recipes/belly.js":"./recipes/belly.js?v=989a9302d0","./recipes/breast.js":"./recipes/breast.js?v=989a9302d0","./recipes/fish.js":"./recipes/fish.js?v=989a9302d0","./recipes/kapsim.js":"./recipes/kapsim.js?v=989a9302d0","./recipes/sauce.js":"./recipes/sauce.js?v=989a9302d0","./recipes/thigh.js":"./recipes/thigh.js?v=989a9302d0","./recipes/ways.js":"./recipes/ways.js?v=989a9302d0"}}</script>
+<script type="module" src="app.js?v=989a9302d0"></script>
 </body>
 </html>

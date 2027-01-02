@@ -8,10 +8,12 @@ Pork belly, pork kapsim, chicken breast, chicken thighs, salmon, dory, and the s
 
 Each cut has one file in `recipes/`. Copy a recipe, change it, and give it a new `id` (the `id` is also its web address, such as `#siu-yuk`).
 
-- `temp` is in °C, `hours` and `hold` (longest time in the bath) in hours, `thick` in cm, `active` in minutes.
+- `temp` is in °C, `hours` and `hold` (longest time in the bath) in hours, `thick` in cm, `active` (your own working time) in minutes. `total` is the time from starting to eating, such as `'2¾ h'`.
+- `before`, `during` and `finish` are the steps before, while and after the meat is in the bath.
 - Start each ingredient with its amount (`2 tbsp soy sauce`) so the serving buttons can scale it.
 - `[[teriyaki]]` in an ingredient links to that sauce.
-- `ways` holds the other cooking methods, each as `[time, from, text]`. `from` is the finishing step to go on with (1 is the first, 0 means the dish is done). Recipes that cook the same way share a set from `recipes/ways.js`, such as `braise(1)`. The text must say when the food is done; the check looks for it.
+- `ways` holds the other cooking methods. Each has its own cooking `time`, `total` and `steps`. A step is text, or a pointer to one that is the same for the bath: `b2` is the second of `before`, `d1` the first of `during`, `f3` the third of `finish`. The steps must say when the food is done and never speak of a bag or a bath; the check looks for both. `skip` leaves out ingredients this method does not use, `add` puts in what only this method needs.
+- In `tip` and `kids`, start the part that is only true for the bath with "In the bath," and put it last. The other methods leave it out.
 - `kids` is a short note on how to serve it to children. Adding it puts the recipe under the **Kid friendly** filter. The check refuses it if the bath does not pasteurise, or if the recipe has chilli and the note does not say what to do about it.
 - The **No chilli** filter works by itself from the ingredients, including linked sauces.
 
@@ -20,6 +22,7 @@ Every recipe also needs a photo:
 - `photos/<id>.webp`, 1000 x 750 pixels and under 120 KB, and a small one for the lists in `photos/small/<id>.webp`, 480 x 360.
 - An entry in `photos.js` with the author, licence and link. Use only photos with a free licence (CC0, CC BY, CC BY-SA or public domain) from [Wikimedia Commons](https://commons.wikimedia.org/).
 - If the picture shows an ingredient or a similar dish, say what it is in `of`. The site then shows that with the picture.
+- Keep the pictures alike: the food in the middle, daylight colours, not too dark. `cover` in `recipes.js` picks the picture of a section on the first page.
 
 Then run the check. It fails if a bath is too short to pasteurise that thickness, if a link is broken, or if a photo or its credit is missing.
 
@@ -28,7 +31,7 @@ node check.mjs --save
 node check.mjs
 ```
 
-The first line gives the site a new version number. Do this after every change, also a small one: people who visited before keep a saved copy for use without internet, and only a new version replaces it. The second line fails if you forget.
+The first line gives the site a new version number, in `index.html` and `sw.js`. Every file is asked for by that version, so a browser never mixes old and new ones. Do this after every change, also a small one: people who visited before keep a saved copy for use without internet, and only a new version replaces it. The second line fails if you forget.
 
 Push to `main` and the site updates in about a minute. There is no build step.
 

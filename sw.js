@@ -1,21 +1,21 @@
 // Keeps the site working without internet.
 // The four values below are written by `node check.mjs --save`. Do not change them by hand.
-const VERSION = '5f827e918c';
+const VERSION = '989a9302d0';
 const FILES = {
-  './': 'sha256-45TEQWkSSceLEIkrQyYfuS1oNUktYCgteiotHdeb/xY=',
-  'style.css': 'sha256-w8uqVZumXmXQn0UeUJCsZbedbNCg7Uc1+hVbySI0/n8=',
+  './': 'sha256-8APV3V04roRYow7kjLd/I4AvjaQyuMO1Zc6WWTaprz4=',
+  'style.css': 'sha256-7UxHp9+sd2aIlhVGK0aIf+nWM4zMNlJj4gW7IEUU1NI=',
+  'app.js': 'sha256-IDpzImLwIwmnVvBRIV1rZG+b4uEPmPDJEwzgH02YaDE=',
   'manifest.webmanifest': 'sha256-56Ld8YIzy5Fm4xUJ4GcGylqqsTiAEWCBzb/UAXQcbd0=',
-  'app.js': 'sha256-X3ktjcUBZFRQLqdIqff0Amv3bbihB+P22WQGn9vsp30=',
   'pasteur.js': 'sha256-9jDBCEB9PkA09mZHQi9FaD07a1+8pcm4WI5keFOPmvY=',
-  'photos.js': 'sha256-T6l0yvNVWO4NWl1ujxjEtcuXVF53P/m5wwTFVtqfTts=',
-  'recipes.js': 'sha256-76tdRQ5n3T/p58HWLngCqCvmzx0//TPb4OLqaeS6RgQ=',
-  'recipes/belly.js': 'sha256-wfPE5sSQDQnfgxSRyShCNicOVFLAURDC21WtLTOam0M=',
-  'recipes/breast.js': 'sha256-ueyNgkFOlcsShdHHA61wA4MOtKA3V20OxRNU9fNWGb8=',
-  'recipes/fish.js': 'sha256-eq7/4CERhBUktRU1pQ/7vvjQQp9yJ3Q99h+roo5yU8c=',
-  'recipes/kapsim.js': 'sha256-rDtWCV+eqypf73O9SCWvg6yGFh2FaOs1KTmhWD+337g=',
+  'photos.js': 'sha256-0v/Z9SyIUUlNJ2tjS/OAKgnRyqPrO+TekabkKj8/v4E=',
+  'recipes.js': 'sha256-q8fvuD933hFIxsm0aLdWO8rOfZgqD5n8YWo0EFedApo=',
+  'recipes/belly.js': 'sha256-cm3Y1yelKwmG2UWkdv6sAyQ06iif+b5H+Uwj7dNh3gY=',
+  'recipes/breast.js': 'sha256-7wotZl7jFfwMCNskLD1taYudh3kgEvEUku+5m8GldKw=',
+  'recipes/fish.js': 'sha256-J0WS0H8hTY9SFMJzU15Ntd2pn79E4ypof4lh2Iyq0M4=',
+  'recipes/kapsim.js': 'sha256-MIV0ILEJRuuR6d4dfkq8chLkqRNrojO48z7kHRKUeUc=',
   'recipes/sauce.js': 'sha256-cQFQZ6ZuO2Xc2grwslpDuajemaetT5Y9Swc1YmnJNQM=',
-  'recipes/thigh.js': 'sha256-OwcFKhuPtnpyDCFnswAR/+Vw58JHg0KfuK2kvPFkxH8=',
-  'recipes/ways.js': 'sha256-dUeps+6VsRtpJxFLd9Yue1QZ3tBbJFyWF8CN6bLPiBg=',
+  'recipes/thigh.js': 'sha256-G7AkP1HK76NjspGYOy+hED5M2AS7AfXWV4wx/FEj01Q=',
+  'recipes/ways.js': 'sha256-7va8Y7VXETZwoZvW5ZaxsrRYrJmr5brFKjLCZQphAUI=',
   'fonts/text.woff2': 'sha256-59lV+WKD7VYvvvPPdyronF7Gh8zUbiegCuzhpstpf6c=',
   'fonts/title.woff2': 'sha256-Tltj3IrXPPoGuthCZnMH55bN1asbYBMRKC/fAhYUXa0=',
   'icons/192.png': 'sha256-JLyHmwo4/4FVUogtsXxL1vrFY6UTJ7Yia1ybr3DkAYA=',
@@ -23,9 +23,8 @@ const FILES = {
   'icons/apple-180.png': 'sha256-NgNIJMkFsi6fx6EkR11+D6KNpPyg7hAbGoS15ZFZU7Q=',
   'icons/maskable-512.png': 'sha256-1bEaCvu2Rzwo5rHPT/C6z+Fl76J9Ung35EyJv2H4VNs=',
 };
-const PHOTOS_VERSION = 'a249a65780';
+const PHOTOS_VERSION = '731fe390f6';
 const PHOTOS = [
-  'photos/kapsim-katsu.webp',
   'photos/small/adobo.webp',
   'photos/small/al-pastor.webp',
   'photos/small/alfredo.webp',
