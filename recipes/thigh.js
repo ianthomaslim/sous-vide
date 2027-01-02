@@ -5,7 +5,6 @@ export default [
     id: 'crispy-thigh', name: 'Crispy-skin thighs', aka: 'basic chicken thigh, bone in',
     intro: 'Glass-crisp skin over meat that slips off the bone, with a pan sauce from the bag.',
     kids: 'Take the meat off the bone for under 5s.',
-    glaze: '#cf7a25', top: 'herb',
     temp: 74, hours: 2, hold: 4, thick: 4, serves: 4, active: 25,
     ways: {
       oven: ['40 min', 0, 'Season the raw thighs and lay them skin up on a rack. Roast at 220 °C for 35 to 40 minutes, until the skin is crisp and the meat reads 80 °C near the bone. Make the pan sauce with stock.'],
@@ -25,7 +24,6 @@ export default [
     id: 'ayam-goreng-lengkuas', name: 'Ayam goreng lengkuas', aka: 'galangal fried chicken, ungkep',
     intro: 'Ungkep was made for sous vide. The spices cook into the meat in the bag, then the galangal fries to a crunchy floss.',
     kids: 'No chilli in it. Take the meat off the bone for under 5s.',
-    glaze: '#d69a2d', top: 'crackle',
     temp: 74, hours: 3, hold: 5, thick: 4, serves: 4, active: 45,
     ways: stewedThigh(1),
     ingredients: {
@@ -42,7 +40,6 @@ export default [
     id: 'ayam-bakar', name: 'Ayam bakar kecap', aka: 'indonesian grilled chicken sweet soy',
     intro: 'Sweet soy grilled chicken. It is already tender, so grill it hard and fast.',
     kids: 'Leave the red chillies out of the marinade.',
-    glaze: '#5a2812', top: 'lime',
     temp: 74, hours: 2, hold: 4, thick: 4, serves: 4, active: 35,
     ways: {
       grill: ['35 min', 0, 'Marinate the raw chicken for 2 hours. Grill over medium-low heat, lid on, for 30 to 35 minutes, turning often, until 80 °C near the bone. Boil the leftover marinade for 5 minutes and brush it on for the last 10.'],
@@ -62,7 +59,6 @@ export default [
   {
     id: 'ayam-betutu', name: 'Ayam betutu', aka: 'balinese spiced chicken banana leaf',
     intro: 'Bali’s slow-cooked chicken, wrapped in banana leaf inside the bag.',
-    glaze: '#b9651f', top: 'herb',
     temp: 74, hours: 5, hold: 7, thick: 5, serves: 4, active: 50,
     ways: {
       oven: ['1¾ h', 2, 'Wrap the legs in the banana leaf, then tightly in foil. Roast at 160 °C for 1½ to 1¾ hours, until the meat pulls away from the bone. Open the foil and keep the juices.'],
@@ -82,7 +78,6 @@ export default [
     id: 'teriyaki-thigh', name: 'Teriyaki thighs', aka: 'japanese chicken rice bowl donburi',
     intro: 'Boneless thigh with crisp skin and a shiny glaze. A weeknight rice bowl.',
     kids: 'Slice it small over rice. Use half the sauce, because it is salty.',
-    glaze: '#8c4318', top: 'sesame',
     temp: 65, hours: 2, hold: 4, thick: 3, serves: 4, active: 25,
     ways: bonelessThigh(2),
     ingredients: {
@@ -97,7 +92,6 @@ export default [
   {
     id: 'gochujang-thigh', name: 'Gochujang thighs', aka: 'korean spicy chicken, dakgalbi, yangnyeom',
     intro: 'Sticky, hot and sweet. The marinade turns into the glaze.',
-    glaze: '#cc2f1b', top: 'sesame',
     temp: 70, hours: 2, hold: 4, thick: 3, serves: 4, active: 25,
     ways: bonelessThigh(3),
     ingredients: {
@@ -113,7 +107,6 @@ export default [
     id: 'butter-chicken', name: 'Butter chicken', aka: 'murgh makhani, indian curry, tikka',
     intro: 'Yoghurt-marinated thigh, charred, then folded into tomato and butter.',
     kids: 'Use paprika, not chilli powder, and add a little more cream.',
-    glaze: '#e2702c', art: 'bowl', top: 'herb',
     temp: 68, hours: 2, hold: 4, thick: 3, serves: 4, active: 45,
     ways: {
       ...bonelessThigh(1),
@@ -132,7 +125,6 @@ export default [
     id: 'opor-ayam', name: 'Opor ayam', aka: 'white coconut chicken curry lebaran',
     intro: 'Mild white coconut curry. Coconut milk goes in at the end so it stays creamy.',
     kids: 'Mild and creamy, with no chilli. Take the meat off the bone.',
-    glaze: '#efd9a0', art: 'bowl', top: 'scallion',
     temp: 74, hours: 3, hold: 5, thick: 4, serves: 4, active: 40,
     ways: stewedThigh(1),
     ingredients: {
@@ -148,7 +140,6 @@ export default [
   {
     id: 'lada-hitam-thigh', name: 'Ayam lada hitam', aka: 'black pepper chicken',
     intro: 'Black pepper chicken with onions and peppers, in the style of a zi char stall.',
-    glaze: '#3d2317', top: 'chilli',
     temp: 65, hours: 2, hold: 4, thick: 3, serves: 4, active: 30,
     ways: {
       ...bonelessThigh(2),
@@ -167,7 +158,6 @@ export default [
     id: 'mie-ayam', name: 'Mie ayam', aka: 'indonesian chicken noodles bakmi',
     intro: 'Springy noodles, sweet soy chicken and mushrooms, with a small bowl of broth.',
     kids: 'Cut the noodles short, and leave the sambal on the table.',
-    glaze: '#8a4a1c', art: 'bowl', top: 'scallion',
     temp: 70, hours: 2, hold: 4, thick: 3, serves: 4, active: 35,
     ways: {
       stove: ['20 min', 3, 'Dice the raw chicken. Fry the mushrooms in 1 tbsp of the garlic oil for 5 minutes, add the chicken, its marinade and 150 ml water, and simmer for 12 to 15 minutes, until saucy and 74 °C.'],
@@ -186,7 +176,6 @@ export default [
     id: 'karaage', name: 'Karaage', aka: 'japanese fried chicken',
     intro: 'Japanese fried chicken with a shatter-thin crust and no risk of a raw middle.',
     kids: 'Cut the pieces smaller and let them cool for 5 minutes. They stay very hot inside.',
-    glaze: '#c9812c', art: 'bites', top: 'none',
     temp: 65, hours: 2, hold: 4, thick: 3, serves: 4, active: 35,
     ways: {
       stove: ['10 min', 0, 'Cut the raw chicken into 4 cm pieces and marinate for 30 minutes. Coat in the starch. Fry at 170 °C for 4 minutes, rest for 4 minutes, then fry at 190 °C for 1 minute, until 74 °C inside.'],
@@ -206,7 +195,6 @@ export default [
     id: 'semur-ayam', name: 'Semur ayam', aka: 'betawi sweet soy chicken stew potato',
     intro: 'Betawi sweet soy stew with nutmeg, tomato and fried potatoes.',
     kids: 'Take the meat off the bone, and fish out the cloves and cinnamon first.',
-    glaze: '#5b2c13', top: 'none',
     temp: 74, hours: 3, hold: 5, thick: 4, serves: 4, active: 40,
     ways: stewedThigh(1),
     ingredients: {
@@ -223,7 +211,6 @@ export default [
     id: 'orange-chicken', name: 'Orange chicken', aka: 'chinese american sticky citrus',
     intro: 'Crisp pieces in a real orange juice glaze, sweet and a little sharp.',
     kids: 'Serve the sauce as a dip if they do not like coated food.',
-    glaze: '#ee8a1f', art: 'bites', top: 'sesame',
     temp: 65, hours: 2, hold: 4, thick: 3, serves: 4, active: 35,
     ways: {
       stove: ['8 min', 3, 'Cut the raw chicken into 3 cm pieces, salt and toss in the cornflour. Shallow-fry for 3 to 4 minutes a side, until crisp and 74 °C inside. Drain.'],
@@ -243,7 +230,6 @@ export default [
     id: 'shawarma', name: 'Chicken shawarma', aka: 'middle eastern wrap kebab pita',
     intro: 'Warm spices, crisp edges and garlic yoghurt in a soft wrap.',
     kids: 'There is spice but no heat. Roll it tight in paper so it does not fall apart.',
-    glaze: '#b9742a', top: 'herb',
     temp: 70, hours: 2, hold: 4, thick: 3, serves: 4, active: 30,
     ways: bonelessThigh(3),
     ingredients: {
@@ -258,7 +244,6 @@ export default [
   {
     id: 'green-curry', name: 'Thai green curry', aka: 'gaeng keow wan coconut',
     intro: 'Fragrant and hot, with chicken that never goes dry in the pot.',
-    glaze: '#a9bd6a', art: 'bowl', top: 'herb',
     temp: 68, hours: 2, hold: 4, thick: 3, serves: 4, active: 30,
     ways: {
       stove: ['10 min', 1, 'Slice the raw chicken thin. Simmer it in the curry with the aubergines for 8 to 10 minutes, until it reads 74 °C.'],
@@ -275,7 +260,6 @@ export default [
   {
     id: 'ayam-geprek', name: 'Ayam geprek', aka: 'smashed fried chicken sambal',
     intro: 'Craggy fried chicken, smashed into fresh sambal bawang.',
-    glaze: '#d8752a', art: 'bites', top: 'chilli',
     temp: 70, hours: 2, hold: 4, thick: 3, serves: 4, active: 40,
     ways: {
       stove: ['11 min', 4, 'Mix the flour, cornflour and baking powder. Whisk the egg with the ice water. Dip the seasoned raw chicken in flour, egg, then flour again. Fry at 165 °C for 9 to 11 minutes, until deep golden and 74 °C inside.'],
@@ -294,7 +278,6 @@ export default [
   {
     id: 'ayam-rendang', name: 'Ayam rendang', aka: 'padang dry coconut curry',
     intro: 'Dark, dry and coconutty. The sauce cooks down in a pan while the chicken stays tender in the bag.',
-    glaze: '#6b3413', top: 'none',
     temp: 74, hours: 4, hold: 6, thick: 4, serves: 4, active: 60,
     ways: {
       stove: ['1½ h', 1, 'Put the raw salted chicken in with the coconut milk. Simmer uncovered for 45 minutes instead of 30, until the meat is tender at the bone, then go on.'],

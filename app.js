@@ -1,6 +1,6 @@
 import { CATS, RECIPES, byId } from './recipes.js';
 import { minutesNeeded } from './pasteur.js';
-import { art, bath } from './art.js';
+import { PHOTOS, LICENCES, HERO } from './photos.js';
 import { WAYS } from './recipes/ways.js';
 
 const $ = (id) => document.getElementById(id);
@@ -28,17 +28,21 @@ const nums = (r) => {
   if (!r.temp) return `${r.active} min<i></i>${r.makes} ml`;
   return r.ways[way] ? `${WAYS[way]}<i></i>${r.ways[way][0]}` : `${r.temp} °C<i></i>${duration(r.hours)}`;
 };
+const photo = (r, small, attrs = '') => `<img src="photos/${small ? 'small/' : ''}${r.id}.webp" alt="${PHOTOS[r.id].alt}" ${small ? 'width="480" height="360"' : 'width="1000" height="750"'} ${attrs}>`;
 const card = (r) => `<a class="card" href="#${r.id}" data-id="${r.id}">
-  <span class="pic" style="background:${r.cat.field}">${art(r)}${r.kids ? '<em>Kids</em>' : ''}</span>
+  <span class="pic">${photo(r, true, 'loading="lazy" decoding="async"')}${PHOTOS[r.id].of ? `<small>Shown: ${PHOTOS[r.id].of}</small>` : ''}</span>
   <b>${r.name}</b><span class="what">${r.intro}</span>
-  <span class="nums">${nums(r)}</span></a>`;
+  <span class="foot"><span class="nums">${nums(r)}</span>${r.kids ? '<em>Kids</em>' : ''}</span></a>`;
+const licence = (p) => `<a href="${LICENCES[p.licence]}">${p.licence}</a>`;
+const author = (p) => (p.site ? `<a href="${p.site}">${p.author}</a>` : p.author);
+const credit = (p) => `Photo: ${p.site ? author(p) : `<a href="${p.url}">${p.author}</a>`}, ${licence(p)}${p.cropped ? ', cropped' : ''}`;
 
 // Home page
-$('bath').innerHTML = bath();
+$('hero').innerHTML = `<a href="#${HERO}">${photo(byId[HERO], false, 'fetchpriority="high"')}</a><figcaption><a href="#${HERO}">${byId[HERO].name}</a>. ${credit(PHOTOS[HERO])}</figcaption>`;
 const sauces = CATS.find((c) => c.id === 'sauce').list.length;
 $('count').textContent = `${RECIPES.length - sauces} mains and ${sauces} sauces, ${RECIPES.filter((r) => r.kids).length} of them kid friendly`;
 $('cats').innerHTML = CATS.map((c) => `<section id="${c.id}">
-  <header class="cat ${['kapsim', 'salmon'].includes(c.id) ? 'deep' : ''}" style="background:${c.field}">
+  <header class="cat">
     <div><h2>${c.name}</h2><p>${c.blurb}</p></div>
     ${c.textures.length ? `<ul aria-label="Pick a texture">${c.textures.map(([t, h, what]) => `<li><b>${t}</b> ${h}<span>${what}</span></li>`).join('')}</ul>` : ''}
   </header>
@@ -129,8 +133,9 @@ const renderRecipe = (r) => {
   const goesWith = isSauce ? RECIPES.filter((x) => x.sauces?.includes(r.id) || JSON.stringify(x.ingredients).includes(`[[${r.id}]]`)) : r.sauces.map((id) => byId[id]);
 
   $('recipe').innerHTML = `
-  <header class="top ${['kapsim', 'salmon'].includes(r.cat.id) ? 'deep' : ''}" style="background:${r.cat.field}">
-    <div><a class="back" href="#${r.cat.id}">All ${r.cat.name.toLowerCase()}</a><h1 tabindex="-1">${r.name}</h1><p>${r.intro}</p></div>${art(r)}
+  <header class="top">
+    <div><a class="back" href="#${r.cat.id}">All ${r.cat.name.toLowerCase()}</a><h1 tabindex="-1">${r.name}</h1><p>${r.intro}</p></div>
+    <figure>${photo(r, false, `style="background-image:url(photos/small/${r.id}.webp)"`)}<figcaption>${PHOTOS[r.id].of ? `<b>Shown: ${PHOTOS[r.id].of}, not this exact ${isSauce ? 'sauce' : 'dish'}.</b> ` : ''}${credit(PHOTOS[r.id])}</figcaption></figure>
   </header>
   <dl class="facts" id="facts"></dl>
   <div class="body">
@@ -172,25 +177,36 @@ const renderRecipe = (r) => {
   update();
 };
 
-// Addresses: #siu-yuk opens a recipe, #belly or #safety scrolls the home page.
+const renderCredits = () => {
+  $('credits').innerHTML = `
+  <a class="back" href="#recipes">All recipes</a><h1 tabindex="-1">Photo credits</h1>
+  <p class="lead">Every photo comes from Wikimedia Commons and was made smaller for this site. “Cropped” means part of the picture was cut off. Changed versions of CC BY-SA photos keep the licence of the original.</p>
+  ${CATS.map((c) => `<h2>${c.name}</h2><ul>${c.list.map(({ id }) => {
+    const p = PHOTOS[id];
+    return `<li><img src="photos/small/${id}.webp" alt="" width="96" height="72" loading="lazy"><div><a href="#${id}"><b>${byId[id].name}</b></a>${p.of ? ` (shown: ${p.of})` : ''}<br><a href="${p.url}">${p.file}</a> by ${author(p)}<br>${licence(p)}${p.cropped ? ', cropped' : ''}</div></li>`;
+  }).join('')}</ul>`).join('')}
+  <h2>Typefaces</h2><p class="lead">Source Serif 4 and Source Sans 3 by Adobe, under the <a href="fonts/LICENSE.txt">SIL Open Font License</a>.</p>`;
+};
+
+// Addresses: #siu-yuk opens a recipe, #credits the photo credits, #belly or #safety scrolls the home page.
 let homeScroll = 0;
 const route = () => {
   const id = decodeURIComponent(location.hash.slice(1));
   const r = byId[id];
-  if (r && !$('home').hidden) homeScroll = lastScroll;
-  const wasRecipe = $('home').hidden;
-  $('home').hidden = Boolean(r);
-  $('recipe').hidden = !r;
-  document.title = r ? `${r.name} · Sous vide recipes` : 'Sous vide recipes';
-  if (r) {
-    renderRecipe(r);
+  const page = r ? 'recipe' : id === 'credits' ? 'credits' : 'home';
+  const wasHome = !$('home').hidden;
+  if (wasHome && page !== 'home') homeScroll = lastScroll;
+  for (const p of ['home', 'recipe', 'credits']) $(p).hidden = p !== page;
+  document.title = `${r ? `${r.name} · ` : page === 'credits' ? 'Photo credits · ' : ''}Sous vide recipes`;
+  if (page !== 'home') {
+    if (r) renderRecipe(r); else renderCredits();
     scrollTo(0, 0);
-    if (started) $('recipe').querySelector('h1').focus({ preventScroll: true });
+    if (started) $(page).querySelector('h1').focus({ preventScroll: true });
     return;
   }
   const target = id && $(id);
   if (!goingBack && target && $('cats').contains(target) && target.hidden) { cat = ''; on.clear(); way = $('way').value = $('q').value = ''; filter(); }
-  if (wasRecipe && goingBack) scrollTo(0, homeScroll);
+  if (!wasHome && goingBack) scrollTo(0, homeScroll);
   else if (target) target.scrollIntoView();
   else scrollTo(0, 0);
 };
@@ -203,3 +219,27 @@ document.addEventListener('click', (e) => { if (e.target.closest('a')) goingBack
 addEventListener('hashchange', () => { route(); goingBack = true; });
 route();
 goingBack = started = true;
+
+// Offline copy (sw.js). A new version is fetched in the background during one visit and used from the next.
+if ('serviceWorker' in navigator) {
+  const sw = navigator.serviceWorker;
+  const hadVersion = Boolean(sw.controller);
+  sw.addEventListener('controllerchange', () => { if (hadVersion) location.reload(); });
+  addEventListener('load', async () => {
+    const reg = await sw.register('sw.js', { updateViaCache: 'none' });
+    const useNew = () => reg.waiting?.postMessage('use');
+    const look = () => reg.update().catch(() => {}); // no internet: next time
+    useNew();
+    if (hadVersion) look();
+    (await sw.ready).active.postMessage('photos');
+    // An installed app can stay open for days: coming back after an hour counts as a visit.
+    let left = 0;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) left = Date.now();
+      else if (Date.now() - left > 3600e3) {
+        if (!$('home').hidden) useNew();
+        look();
+      }
+    });
+  });
+}

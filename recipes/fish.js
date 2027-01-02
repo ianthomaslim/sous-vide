@@ -7,7 +7,7 @@ export const salmon = [
   {
     id: 'miso-salmon', name: 'Miso salmon', aka: 'saikyo yaki, japanese',
     intro: 'Sweet miso glaze, caramelised under a torch, over silky fish.',
-    glaze: '#d08a3c', top: 'sesame', unpasteurised: true,
+    unpasteurised: true,
     temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 20,
     ways: salmonFillet(2),
     ingredients: {
@@ -22,7 +22,7 @@ export const salmon = [
   {
     id: 'salmon-mentai', name: 'Salmon mentai rice', aka: 'mentaiko, mentai jepang bowl',
     intro: 'Flaked salmon on seasoned rice under torched mentai mayo.',
-    glaze: '#f08a55', top: 'scallion', unpasteurised: true,
+    unpasteurised: true,
     temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 30,
     ways: salmonFillet(1),
     ingredients: {
@@ -37,7 +37,7 @@ export const salmon = [
   {
     id: 'lemon-dill-salmon', name: 'Lemon dill salmon', aka: 'western herb butter salmon',
     intro: 'Soft salmon with crisp skin, dill and lemon butter.',
-    glaze: '#f0c75a', top: 'herb', unpasteurised: true,
+    unpasteurised: true,
     temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 20,
     ways: salmonFillet(3),
     ingredients: {
@@ -51,7 +51,7 @@ export const salmon = [
   {
     id: 'ginger-soy-salmon', name: 'Ginger soy salmon', aka: 'chinese scallion salmon',
     intro: 'Hot ginger and spring onion oil poured over at the table. No searing.',
-    glaze: '#8fae4a', top: 'scallion', unpasteurised: true,
+    unpasteurised: true,
     temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 20,
     ways: salmonFillet(1),
     ingredients: {
@@ -65,7 +65,7 @@ export const salmon = [
   {
     id: 'salmon-dabu-dabu', name: 'Salmon dabu-dabu', aka: 'manado tomato relish salmon',
     intro: 'Rich salmon against sharp Manado tomato, chilli and lime.',
-    glaze: '#e4472b', top: 'chilli', unpasteurised: true,
+    unpasteurised: true,
     temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 20,
     ways: salmonFillet(2),
     ingredients: {
@@ -79,7 +79,7 @@ export const salmon = [
   {
     id: 'maple-mustard-salmon', name: 'Maple mustard salmon', aka: 'canadian sweet glaze',
     intro: 'Three-ingredient glaze, torched until it bubbles.',
-    glaze: '#d99326', top: 'none', unpasteurised: true,
+    unpasteurised: true,
     temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 15,
     ways: salmonFillet(1),
     ingredients: {
@@ -93,7 +93,7 @@ export const salmon = [
   {
     id: 'salmon-asam-padeh', name: 'Salmon asam padeh', aka: 'padang hot sour fish asam pedas',
     intro: 'Padang hot and sour broth. Its sharpness suits an oily fish.',
-    glaze: '#cf3a1c', top: 'chilli', unpasteurised: true,
+    unpasteurised: true,
     temp: 50, hours: 0.75, hold: 1, thick: 2.5, serves: 4, active: 35,
     ways: {
       stove: ['7 min', 1, 'Make the broth first. Poach the raw salmon in it at a bare simmer for 6 to 7 minutes, until it flakes and the centre reads 63 °C.'],
@@ -110,7 +110,6 @@ export const salmon = [
     id: 'teriyaki-salmon-bowl', name: 'Teriyaki salmon rice bowl', aka: 'donburi kids salmon fully cooked',
     intro: 'Fully cooked salmon that still flakes softly, with rice, edamame and cucumber.',
     kids: 'Cooked at 60 °C, so it is pasteurised. Flake it and check for pin bones with your fingers.',
-    glaze: '#8a3f17', top: 'sesame',
     temp: 60, hours: 1.5, hold: 2, thick: 2.5, serves: 4, active: 20,
     ways: salmonFillet(1),
     ingredients: {
@@ -126,7 +125,6 @@ export const salmon = [
     id: 'salmon-onigiri', name: 'Salmon onigiri', aka: 'rice balls bento lunchbox',
     intro: 'Rice triangles for lunchboxes, with a creamy salmon middle.',
     kids: 'Good to make together. Use cling film to shape them, and wrap the nori on just before eating.',
-    glaze: '#fff7e8', top: 'sesame',
     temp: 60, hours: 1.5, hold: 2, thick: 2.5, serves: 4, active: 30,
     ways: salmonFillet(1),
     ingredients: {
@@ -143,7 +141,6 @@ export const salmon = [
     id: 'salmon-pasta', name: 'Creamy salmon pasta', aka: 'salmon cream peas pasta kids',
     intro: 'Peas, lemon and big soft flakes of salmon in a light cream sauce.',
     kids: 'Use small shells. They catch the peas and the sauce.',
-    glaze: '#f7d9b4', art: 'bowl', top: 'herb',
     temp: 60, hours: 1.5, hold: 2, thick: 2.5, serves: 4, active: 25,
     ways: salmonFillet(1),
     ingredients: {
@@ -159,7 +156,6 @@ export const salmon = [
     id: 'salmon-perkedel', name: 'Salmon perkedel', aka: 'fishcakes potato patties croquettes',
     intro: 'Indonesian potato cakes with flaked salmon, nutmeg and fried shallots.',
     kids: 'Soft inside and easy to hold. They freeze well before frying.',
-    glaze: '#d99c3a', art: 'bites', top: 'herb',
     temp: 60, hours: 1.5, hold: 2, thick: 2.5, serves: 4, active: 40,
     ways: salmonFillet(1),
     ingredients: {
@@ -179,7 +175,6 @@ export const dory = [
     id: 'cantonese-dory', name: 'Cantonese steamed-style dory', aka: 'ikan tim, steamed fish soy ginger',
     intro: 'The ikan tim treatment: soy, ginger, spring onion and sizzling oil.',
     kids: 'Leave off the raw ginger strips, and keep small hands away from the hot oil.',
-    glaze: '#a9c26a', top: 'scallion',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 20,
     ways: doryFillet(1),
     ingredients: {
@@ -195,7 +190,6 @@ export const dory = [
   {
     id: 'dory-woku', name: 'Dory woku', aka: 'woku belanga manado fish',
     intro: 'Manado yellow spice paste with turmeric, lemon basil and lime leaf.',
-    glaze: '#e6a51f', top: 'herb',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 35,
     ways: {
       stove: ['10 min', 2, 'Put all the paste in a wide pan with the tomatoes, spring onions and 150 ml water. Lay in the salted raw fish, cover and simmer for 8 to 10 minutes without stirring, until it flakes and the centre reads 63 °C.'],
@@ -215,7 +209,6 @@ export const dory = [
     id: 'dory-lemon-caper', name: 'Dory in lemon caper butter', aka: 'fish meuniere western',
     intro: 'A mild fish that takes on all the butter you give it.',
     kids: 'Leave out the capers and use half the lemon.',
-    glaze: '#f2d46b', top: 'lime',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 20,
     ways: doryFillet(1),
     ingredients: {
@@ -230,7 +223,6 @@ export const dory = [
   {
     id: 'dory-acar-kuning', name: 'Dory acar kuning', aka: 'yellow pickle fish turmeric',
     intro: 'Sweet-sour turmeric sauce with crunchy carrot and cucumber.',
-    glaze: '#efbf2f', top: 'chilli',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 35,
     ways: doryFillet(1),
     ingredients: {
@@ -245,7 +237,6 @@ export const dory = [
   {
     id: 'pepes-dory', name: 'Pepes dory', aka: 'banana leaf spiced fish, pais ikan',
     intro: 'Banana leaf parcels with tomato and basil, cooked in the bag and finished on the grill.',
-    glaze: '#d9682a', top: 'herb',
     temp: 65, hours: 1.25, hold: 1.5, thick: 2.5, serves: 4, active: 40,
     ways: {
       steam: ['20 min', 1, 'Steam the raw parcels for 15 to 20 minutes, until the centre of the fish reads 63 °C.'],
@@ -266,7 +257,6 @@ export const dory = [
     id: 'fish-fingers', name: 'Dory fish fingers', aka: 'fish sticks kids crumbed',
     intro: 'Crunchy outside, soft white fish inside, and done in 2 minutes once the fish is cooked.',
     kids: 'Run your fingers along the fillet for bones before crumbing. Serve with peas and mash.',
-    glaze: '#dfa03a', art: 'bites', top: 'none',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 35,
     ways: {
       oven: ['18 min', 0, 'Freeze the raw fillets for 20 minutes so they firm up, then cut into thick fingers and salt. Coat in flour, egg, then panko, and spray well with oil. Bake at 220 °C for 15 to 18 minutes, until 63 °C inside.'],
@@ -287,7 +277,6 @@ export const dory = [
     id: 'dory-corn', name: 'Dory in sweetcorn sauce', aka: 'hong kong corn fish rice',
     intro: 'The Hong Kong café favourite: soft fish on rice under silky sweetcorn sauce.',
     kids: 'Mild, sweet and soft. A good first fish dish.',
-    glaze: '#f3cf4a', top: 'scallion',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 20,
     ways: doryFillet(1),
     ingredients: {
@@ -303,7 +292,6 @@ export const dory = [
     id: 'dory-asam-manis', name: 'Dory asam manis', aka: 'sweet and sour fish',
     intro: 'Sweet and sour fish with pineapple, without the deep fryer.',
     kids: 'No chilli in it. Dice the carrot small so it softens in the sauce.',
-    glaze: '#e5582c', top: 'scallion',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 25,
     ways: doryFillet(1),
     ingredients: {
@@ -319,7 +307,6 @@ export const dory = [
     id: 'dory-tacos', name: 'Dory fish tacos', aka: 'mexican baja fish',
     intro: 'Soft tacos with smoky fish, cabbage and mango.',
     kids: 'Leave the chilli out of the salsa. Serve the parts in bowls so they can build their own.',
-    glaze: '#d98a3a', top: 'lime',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 30,
     ways: doryFillet(2),
     ingredients: {
@@ -334,7 +321,6 @@ export const dory = [
   {
     id: 'dory-gulai', name: 'Dory gulai', aka: 'padang coconut fish curry',
     intro: 'Padang coconut curry, golden with turmeric and sour with tamarind.',
-    glaze: '#e39a26', art: 'bowl', top: 'chilli',
     temp: 60, hours: 1, hold: 1.25, thick: 2, serves: 4, active: 35,
     ways: {
       stove: ['8 min', 1, 'Make the curry first. Lay the salted raw fish in it, cover and simmer gently for 7 to 8 minutes without stirring, until it flakes and the centre reads 63 °C.'],

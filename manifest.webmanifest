@@ -1,0 +1,18 @@
+{
+  "id": "/sous-vide/",
+  "name": "Sous vide recipes",
+  "short_name": "Sous vide",
+  "description": "Recipes for pork belly, pork kapsim, chicken, salmon and dory, with sauces, times and temperatures.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": ["food"],
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -5,7 +5,6 @@ export default [
     id: 'char-siu', name: 'Char siu kapsim', aka: 'chasio, charsiu, bbq pork collar, babi merah',
     intro: 'The classic cut for char siu. Ten hours at 65 °C keeps it sliceable and juicy.',
     kids: 'Sweet and mild. Slice it thin, or dice it into fried rice.',
-    glaze: '#b5281c', art: 'slices', top: 'sesame',
     temp: 65, hours: 10, hold: 14, thick: 4, serves: 4, active: 30,
     ways: {
       oven: ['50 min', 3, 'Marinate the raw pork overnight. Roast on a rack over a tray of water at 180 °C for 40 minutes, until the centre reads at least 70 °C. Brush with the glaze you kept and the honey, then roast at 230 °C for 8 to 10 minutes, brushing twice.'],
@@ -25,7 +24,6 @@ export default [
   {
     id: 'rica-rica', name: 'Babi rica-rica', aka: 'manado spicy pork, rica',
     intro: 'Manado chilli pork with lemongrass, lime leaf and a fistful of basil at the end.',
-    glaze: '#d8391f', art: 'cubes', top: 'herb',
     temp: 70, hours: 12, hold: 18, thick: 3, serves: 4, active: 40,
     ways: braise(1),
     ingredients: {
@@ -42,7 +40,6 @@ export default [
     id: 'sate-babi', name: 'Sate babi manis', aka: 'sweet pork satay skewers',
     intro: 'Cooked through before it meets the charcoal, so the grill only has to add smoke and char.',
     kids: 'Take the meat off the skewers, and serve the peanut sauce without chilli.',
-    glaze: '#5b2a12', art: 'cubes', top: 'lime',
     temp: 60, hours: 5, hold: 8, thick: 2, serves: 4, active: 40,
     ways: porkSkewers(4),
     ingredients: {
@@ -58,7 +55,6 @@ export default [
     id: 'pulled-pork', name: 'Pulled pork', aka: 'bbq pork shoulder, american',
     intro: 'American barbecue pork without a smoker. The oven at the end makes the bark.',
     kids: 'Leave the cayenne out of the rub. Good in soft buns.',
-    glaze: '#6e2f17', art: 'slab', top: 'sesame',
     temp: 74, hours: 20, hold: 24, thick: 6, serves: 8, active: 35,
     ways: {
       oven: ['5 h', 3, 'Add the rest of the rub too. Roast in a covered dish at 150 °C for 4 hours, then uncovered for 1 hour, until it pulls apart.'],
@@ -80,7 +76,6 @@ export default [
     id: 'shogayaki', name: 'Ginger pork steak', aka: 'shogayaki, japanese pork collar',
     intro: 'Shogayaki as a thick steak: pink, juicy and covered in ginger soy.',
     kids: 'Use half the ginger. Slice it thin over rice.',
-    glaze: '#a65a22', art: 'slab', top: 'scallion',
     temp: 60, hours: 4, hold: 8, thick: 2.5, serves: 4, active: 25,
     ways: porkSteak(2),
     ingredients: {
@@ -96,7 +91,6 @@ export default [
   {
     id: 'lemongrass-pork', name: 'Lemongrass pork', aka: 'thit nuong, vietnamese grilled pork, bun',
     intro: 'Vietnamese grilled pork for rice noodles, rice or banh mi.',
-    glaze: '#b8692a', art: 'slices', top: 'herb',
     temp: 60, hours: 4, hold: 8, thick: 2, serves: 4, active: 35,
     ways: porkSteak(3),
     ingredients: {
@@ -112,7 +106,6 @@ export default [
     id: 'kapsim-katsu', name: 'Kapsim katsu', aka: 'tonkatsu, breaded pork cutlet, japanese',
     intro: 'Already cooked, so the oil only has to brown the crumbs. No dry centre and no guessing.',
     kids: 'Cut it into fingers for dipping. If pink meat puts them off, use 65 °C for 3 hours.',
-    glaze: '#d9922f', art: 'slab', top: 'crackle',
     temp: 60, hours: 3, hold: 6, thick: 2.5, serves: 4, active: 35,
     ways: {
       stove: ['8 min', 4, 'Beat the raw steaks to 1.5 cm and season. Coat in flour, egg, then panko. Fry at 170 °C for 3 to 4 minutes a side, until golden and at least 63 °C in the centre. Rest for 3 minutes.'],
@@ -132,7 +125,6 @@ export default [
     id: 'carnitas', name: 'Carnitas', aka: 'mexican pulled pork tacos',
     intro: 'Mexican shoulder with orange and cumin, crisped in its own fat.',
     kids: 'Mild, with no chilli. Good in a soft tortilla with cheese.',
-    glaze: '#b87333', art: 'cubes', top: 'lime',
     temp: 77, hours: 12, hold: 16, thick: 5, serves: 6, active: 30,
     ways: braise(1),
     ingredients: {
@@ -148,7 +140,6 @@ export default [
     id: 'ku-lo-yuk', name: 'Ku lo yuk', aka: 'koloke, sweet and sour pork, asam manis',
     intro: 'Sweet and sour pork with a tender centre. The bath cooks it and a quick fry adds the crunch.',
     kids: 'No chilli in it. Cut the peppers small, or serve them on the side.',
-    glaze: '#e0542a', art: 'cubes', top: 'scallion',
     temp: 65, hours: 5, hold: 8, thick: 3, serves: 4, active: 40,
     ways: {
       stove: ['7 min', 4, 'Season the raw cubes, then toss in the egg and the cornflour. Fry at 170 °C for 5 to 6 minutes until at least 70 °C inside, then at 190 °C for 30 seconds to crisp.'],
@@ -168,7 +159,6 @@ export default [
     id: 'apple-pork', name: 'Apple pork steaks', aka: 'pork chop apple sauce gravy',
     intro: 'Juicy steaks with buttery apples. Sweet enough that nobody asks for ketchup.',
     kids: 'Slice it thin across the grain. If pink meat puts them off, use 65 °C for 4 hours.',
-    glaze: '#c98a3a', art: 'slab', top: 'herb',
     temp: 62, hours: 4, hold: 8, thick: 2.5, serves: 4, active: 25,
     ways: porkSteak(2),
     ingredients: {
@@ -184,7 +174,6 @@ export default [
     id: 'japanese-curry', name: 'Japanese pork curry', aka: 'kare raisu curry rice',
     intro: 'Thick, mild curry with carrots and potatoes. The pork stays soft instead of going stringy.',
     kids: 'Buy the mild roux, often marked amakuchi. The grated apple makes it sweeter.',
-    glaze: '#a8641e', art: 'bowl', top: 'none',
     temp: 70, hours: 10, hold: 14, thick: 3, serves: 6, active: 40,
     ways: {
       stove: ['1½ h', 1, 'Brown the raw pork first and set it aside. In the curry, simmer it in the stock for 1 hour until tender before the carrots and potatoes go in.'],
@@ -205,7 +194,6 @@ export default [
     id: 'bakut-teh', name: 'Bak kut teh', aka: 'bakut teh pork herbal pepper soup',
     intro: 'Peppery garlic broth with pork that pulls apart. Simmer the broth, not the meat.',
     kids: 'Use half the peppercorns, and pass the soy at the table.',
-    glaze: '#b98a55', art: 'bowl', top: 'scallion',
     temp: 74, hours: 14, hold: 18, thick: 4, serves: 4, active: 35,
     ways: {
       stove: ['1½ h', 2, 'Simmer the raw pork with all the broth ingredients, partly covered, for 1¼ to 1½ hours until tender. Lift out the pork and garlic and strain the broth.'],
@@ -226,7 +214,6 @@ export default [
     id: 'souvlaki', name: 'Pork souvlaki', aka: 'greek pork skewers pita gyros',
     intro: 'Greek skewers with oregano and lemon, stuffed into warm pita.',
     kids: 'Take the meat off the skewers, and let them fill their own pita.',
-    glaze: '#c58a3c', art: 'cubes', top: 'herb',
     temp: 60, hours: 5, hold: 8, thick: 2.5, serves: 4, active: 30,
     ways: porkSkewers(3),
     ingredients: {
@@ -241,7 +228,6 @@ export default [
   {
     id: 'al-pastor', name: 'Pork al pastor', aka: 'mexican pineapple tacos',
     intro: 'Mexican taco-stand pork with dried chilli and pineapple.',
-    glaze: '#cc4a1f', art: 'slices', top: 'lime',
     temp: 65, hours: 8, hold: 12, thick: 2, serves: 6, active: 40,
     ways: {
       ...porkSteak(3),
@@ -260,7 +246,6 @@ export default [
   {
     id: 'vindaloo', name: 'Pork vindaloo', aka: 'goan curry indian hot sour',
     intro: 'The Goan original: sharp with vinegar, red with Kashmiri chilli, not just hot.',
-    glaze: '#a92d14', art: 'bowl', top: 'herb',
     temp: 70, hours: 12, hold: 18, thick: 3, serves: 4, active: 45,
     ways: braise(1),
     ingredients: {

@@ -7,10 +7,16 @@
 <meta name="description" content="Sous vide recipes for pork belly, pork kapsim, chicken breast, chicken thighs, salmon and dory, with sauces to match plus oven, air fryer, pressure cooker and other methods for every main, and a kid friendly filter. Indonesian, Chinese, Japanese, Korean and Western.">
 <meta property="og:title" content="Sous vide recipes">
 <meta property="og:description" content="Siu yuk, babi kecap, char siu, ayam goreng lengkuas, miso salmon and more, with temperatures, times and sauces.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b7480'/><path d='M5 9h22v4H5z' fill='%23c9772f'/><path d='M5 13h22v4H5z' fill='%23fff1e0'/><path d='M5 17h22v4H5z' fill='%23e88f84'/><path d='M5 21h22v3H5z' fill='%23fff1e0'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;700&display=swap">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151716">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sous vide">
+<link rel="preload" href="fonts/title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,7 +34,7 @@
       <p id="count"></p>
       <a class="button" href="#recipes">Pick a recipe</a>
     </div>
-    <div id="bath"></div>
+    <figure id="hero"></figure>
   </section>
 
   <main id="main">
@@ -73,10 +79,12 @@
 </div>
 
 <article id="recipe" hidden></article>
+<article id="credits" hidden></article>
 
 <footer>
   <p>Bath times are checked against Baldwin’s pasteurisation tables. Seasoning is a starting point, so taste and adjust.</p>
-  <p><a href="https://github.com/ianthomaslim/sous-vide">Add or fix a recipe on GitHub</a></p>
+  <p>Works without internet after the first visit. To keep it on your phone, choose Add to Home Screen or Install app in the browser menu.</p>
+  <p><a href="#credits">Photo credits</a> <a href="https://github.com/ianthomaslim/sous-vide">Add or fix a recipe on GitHub</a></p>
 </footer>
 <noscript><p class="lead">This page needs JavaScript to show the recipes. You can also read them in the <a href="https://github.com/ianthomaslim/sous-vide/tree/main/recipes">recipe files</a>.</p></noscript>
 <script type="module" src="app.js"></script>

@@ -5,7 +5,6 @@ export default [
     id: 'garlic-butter-breast', name: 'Garlic butter breast', aka: 'basic chicken breast, plain',
     intro: 'The one to learn first. Juicy from edge to edge, with a 1-minute sear.',
     kids: 'Plain and soft. Slice it for dipping.',
-    glaze: '#d99a3a', top: 'herb',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 15,
     ways: breast(2),
     ingredients: {
@@ -21,7 +20,6 @@ export default [
     id: 'hainan', name: 'Nasi ayam Hainan', aka: 'hainanese chicken rice, nasi hainam',
     intro: 'Silky chicken, rice cooked in chicken fat, two sauces. The bath replaces the tricky poaching.',
     kids: 'Serve the chilli sauce apart. The chicken, rice and cucumber are mild.',
-    glaze: '#f0cf8e', top: 'scallion',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 45,
     ways: poachedBreast(1),
     ingredients: {
@@ -37,7 +35,6 @@ export default [
   {
     id: 'breast-sambal-matah', name: 'Chicken sambal matah', aka: 'ayam sambal matah bali',
     intro: 'Warm sliced breast under raw Balinese shallot and lemongrass sambal.',
-    glaze: '#e3a548', top: 'chilli',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 30,
     ways: breast(1),
     ingredients: {
@@ -53,7 +50,6 @@ export default [
     id: 'soto-ayam', name: 'Soto ayam', aka: 'indonesian turmeric chicken soup',
     intro: 'Yellow turmeric broth with chicken that stays tender because it never boils.',
     kids: 'The soup itself has no chilli. Keep the sambal on the side.',
-    glaze: '#e8b52c', art: 'bowl', top: 'scallion',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 45,
     ways: poachedBreast(1),
     ingredients: {
@@ -69,7 +65,6 @@ export default [
   {
     id: 'kou-shui-ji', name: 'Mouthwatering chicken', aka: 'kou shui ji, sichuan cold chicken, chilli oil, bang bang',
     intro: 'Cold Sichuan chicken in chilli oil, black vinegar and sesame. Make it a day ahead.',
-    glaze: '#c93a1e', top: 'sesame',
     temp: 60, hours: 2.75, hold: 4, thick: 4, serves: 4, active: 30,
     ways: poachedBreast(1),
     ingredients: {
@@ -85,7 +80,6 @@ export default [
   {
     id: 'piccata', name: 'Chicken piccata', aka: 'italian lemon caper chicken',
     intro: 'Lemon, capers and butter. On the table 10 minutes after the bag comes out.',
-    glaze: '#e2b64a', top: 'lime',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 25,
     ways: {
       stove: ['8 min', 3, 'Cut each raw breast into 2 thin cutlets. Season, dust with the flour and fry in the oil for 3 to 4 minutes a side, until golden and 74 °C. Take them out.'],
@@ -103,7 +97,6 @@ export default [
     id: 'mushroom-breast', name: 'Chicken in mushroom cream', aka: 'creamy mushroom chicken',
     intro: 'Cold-evening food: sliced breast in a thyme and mushroom cream sauce.',
     kids: 'Blend the sauce if they do not like mushroom pieces.',
-    glaze: '#c9a77c', top: 'herb',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 30,
     ways: breast(2),
     ingredients: {
@@ -119,7 +112,6 @@ export default [
     id: 'meal-prep', name: 'Meal prep, three ways', aka: 'batch cook, freezer chicken breast, marinades',
     intro: 'Six breasts, three marinades, one bath. Freeze them raw in the bags or cook them all on Sunday.',
     kids: 'Use the lemon herb and honey soy bags, and keep the smoky chilli one for the adults.',
-    glaze: '#cf7434', top: 'lime',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 6, active: 25,
     ways: {
       oven: ['18 min', 0, 'Put 2 raw breasts in each of 3 bowls with one marinade each, and leave for 1 hour. Roast at 220 °C for 15 to 18 minutes, until the centre reads 74 °C. Cool for up to 1 hour, then refrigerate for up to 3 days.'],
@@ -141,7 +133,6 @@ export default [
     id: 'nuggets', name: 'Chicken nuggets', aka: 'homemade nugget ayam kids popcorn chicken',
     intro: 'Real chicken, already cooked, so the crumbs only need 2 minutes to brown.',
     kids: 'A good freezer snack: freeze them crumbed, then bake from frozen at 220 °C for 15 minutes.',
-    glaze: '#dc9a35', art: 'bites', top: 'none',
     temp: 65, hours: 2, hold: 4, thick: 4, serves: 4, active: 35,
     ways: {
       air: ['12 min', 0, 'Cut the raw chicken into 3 cm pieces and season. Coat in flour, egg, then the panko mixed with the parmesan, and spray well with oil. Cook at 200 °C for 10 to 12 minutes, shaking once, until 74 °C inside.'],
@@ -161,7 +152,6 @@ export default [
     id: 'parmigiana', name: 'Chicken parmigiana', aka: 'pizza chicken parma italian',
     intro: 'Tomato sauce, melted mozzarella and toasted crumbs. Pizza, but chicken.',
     kids: 'The sauce hides a carrot and a courgette. Let them choose the cheese on top.',
-    glaze: '#d2402a', top: 'herb',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 35,
     ways: breast(1),
     ingredients: {
@@ -177,7 +167,6 @@ export default [
     id: 'alfredo', name: 'Chicken alfredo', aka: 'creamy pasta fettuccine',
     intro: 'Creamy parmesan pasta with peas and sliced breast.',
     kids: 'Short pasta is easier than fettuccine for small hands.',
-    glaze: '#efdcae', art: 'bowl', top: 'herb',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 25,
     ways: breast(1),
     ingredients: {
@@ -193,7 +182,6 @@ export default [
     id: 'sup-makaroni', name: 'Sup makaroni ayam', aka: 'chicken macaroni soup sop indonesian',
     intro: 'The sick-day soup: macaroni, carrots and nutmeg in clear chicken broth.',
     kids: 'Mild, soft and easy to chew. Shred the chicken fine for toddlers.',
-    glaze: '#edc868', art: 'bowl', top: 'herb',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 30,
     ways: {
       ...poachedBreast(1),
@@ -213,7 +201,6 @@ export default [
     id: 'bubur-ayam', name: 'Bubur ayam', aka: 'indonesian chicken rice porridge congee',
     intro: 'Silky rice porridge with shredded chicken, kecap manis and all the crunchy toppings.',
     kids: 'Keep the sambal at the adults’ end of the table. For babies, blend it smooth, use unsalted stock and leave out the soy.',
-    glaze: '#f5ead2', art: 'bowl', top: 'scallion',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 30,
     ways: {
       stove: ['15 min', 1, 'Poach the raw chicken in the porridge stock for 12 to 15 minutes, until the centre reads 74 °C. Lift it out and use the same stock for the porridge.'],
@@ -232,7 +219,6 @@ export default [
   {
     id: 'caesar', name: 'Chicken Caesar', aka: 'caesar salad romaine',
     intro: 'Cold or warm breast on crisp romaine, with a mayo-based dressing instead of raw egg.',
-    glaze: '#e5c98a', top: 'herb',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 25,
     ways: breast(1),
     ingredients: {
@@ -249,7 +235,6 @@ export default [
     id: 'fajitas', name: 'Chicken fajitas', aka: 'mexican wraps peppers tortilla',
     intro: 'Smoky breast, blistered peppers and mango salsa. Everyone rolls their own.',
     kids: 'Leave the chilli out of the rub and the salsa, and put hot sauce on the table for the adults.',
-    glaze: '#c9642a', top: 'lime',
     temp: 62, hours: 2, hold: 4, thick: 4, serves: 4, active: 30,
     ways: {
       ...breast(2),

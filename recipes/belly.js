@@ -4,7 +4,6 @@ export default [
   {
     id: 'siu-yuk', name: 'Siu yuk', aka: 'sih yuk, siew yoke, babi panggang, crispy roast pork belly',
     intro: 'Cantonese roast belly. The bath makes the meat tender, a night in the fridge dries the skin, and a hot oven blisters it.',
-    glaze: '#d98a3d', top: 'crackle',
     temp: 70, hours: 16, hold: 24, thick: 4.5, serves: 6, active: 40,
     ways: cracklingSlab(6),
     ingredients: {
@@ -20,7 +19,6 @@ export default [
     id: 'babi-kecap', name: 'Babi kecap', aka: 'sweet soy pork belly, semur babi',
     intro: 'Belly cubes in sweet soy with star anise and clove. The sauce goes into the bag and becomes the glaze.',
     kids: 'Leave out the chillies and add boiled eggs. The sauce is sweet, so use it sparingly.',
-    glaze: '#4a2110', art: 'cubes', top: 'chilli',
     temp: 77, hours: 10, hold: 12, thick: 4, serves: 4, active: 35,
     ways: braise(1),
     ingredients: {
@@ -37,7 +35,6 @@ export default [
     id: 'char-siu-belly', name: 'Char siu belly', aka: 'chasio, charsiu, bbq pork samcan',
     intro: 'Red, sticky and charred at the edges, with more fat than the usual collar version.',
     kids: 'Sweet and mild. Trim the charred edges and slice it thin.',
-    glaze: '#b02a1c', art: 'slices', top: 'sesame',
     temp: 70, hours: 16, hold: 24, thick: 4, serves: 4, active: 30,
     ways: {
       oven: ['1½ h', 3, 'Marinate the raw pork overnight. Roast on a rack over a tray of water at 160 °C for 1¼ hours until tender. Brush with the glaze you kept and the honey, then roast at 230 °C for 10 minutes, brushing twice.'],
@@ -57,7 +54,6 @@ export default [
   {
     id: 'kau-yuk', name: 'Kau yuk', aka: 'khau yuk, kou rou, mei cai, babi hong, hakka pork belly',
     intro: 'Hakka belly slices steamed on preserved mustard greens, done in the bag so nothing dries out.',
-    glaze: '#6b2f16', art: 'slices', top: 'scallion',
     temp: 77, hours: 12, hold: 14, thick: 4, serves: 4, active: 50,
     ways: {
       steam: ['2½ h', 1, 'Lay the slices skin side down in a deep bowl and put the greens on top. Cover with foil and steam for 2 to 2½ hours until tender, topping up the water.'],
@@ -77,7 +73,6 @@ export default [
     id: 'hong-shao-rou', name: 'Hong shao rou', aka: 'red braised pork belly, ang sio bak',
     intro: 'Shanghai red-braised belly with rock sugar and Shaoxing wine. Glossy and deep, less sweet than babi kecap.',
     kids: 'Mild and very soft. Take out the star anise and cinnamon before serving.',
-    glaze: '#7c2413', art: 'cubes', top: 'scallion',
     temp: 77, hours: 10, hold: 12, thick: 4, serves: 4, active: 35,
     ways: braise(1),
     ingredients: {
@@ -92,7 +87,6 @@ export default [
   {
     id: 'babi-guling', name: 'Babi guling belly', aka: 'balinese roast pork, base genep, samcan bali',
     intro: 'Bali spice paste under crackling skin. All the flavour of the whole pig, in one oven tray.',
-    glaze: '#c8761e', top: 'crackle',
     temp: 70, hours: 18, hold: 24, thick: 4.5, serves: 6, active: 60,
     ways: cracklingSlab(4),
     ingredients: {
@@ -109,7 +103,6 @@ export default [
     id: 'chashu', name: 'Ramen chashu', aka: 'japanese rolled pork belly, cha shu',
     intro: 'Rolled belly for ramen or rice bowls. Slice it cold, then torch it.',
     kids: 'Good in noodles. Skip the torching for little ones and warm the slices in broth.',
-    glaze: '#8a4a20', art: 'slices', top: 'scallion',
     temp: 70, hours: 24, hold: 30, thick: 7, serves: 6, active: 35,
     ways: {
       stove: ['2 h', 2, 'Put the roll and the sauce in a snug pot with 500 ml water. Simmer covered for 2 hours until tender, turning every half hour. Cool in the liquid for up to 1 hour, then chill overnight.'],
@@ -127,7 +120,6 @@ export default [
   {
     id: 'bossam', name: 'Bossam', aka: 'korean boiled pork belly wraps, ssam',
     intro: 'Korean belly for wrapping in lettuce with kimchi. No searing needed, so it is the easiest one here.',
-    glaze: '#d9a679', art: 'slices', top: 'sesame',
     temp: 77, hours: 9, hold: 12, thick: 5, serves: 4, active: 20,
     ways: {
       stove: ['1 h', 2, 'Put the pork and everything in its list in a pot with 2 litres of water. Simmer covered for 50 to 60 minutes, until a skewer slides in and the meat is tender.'],
@@ -145,7 +137,6 @@ export default [
   {
     id: 'thit-kho', name: 'Thit kho', aka: 'vietnamese caramel pork belly and eggs',
     intro: 'Vietnamese caramel belly with fish sauce, coconut water and eggs.',
-    glaze: '#9c5420', art: 'cubes', top: 'chilli',
     temp: 75, hours: 10, hold: 14, thick: 4, serves: 4, active: 40,
     ways: {
       stove: ['1½ h', 0, 'Put the pork, caramel and coconut water in a pot with 200 ml water. Simmer, partly covered, for 1¼ to 1½ hours until tender. Add the eggs and chillies for the last 20 minutes.'],
@@ -166,7 +157,6 @@ export default [
     id: 'cider-belly', name: 'Cider and mustard belly', aka: 'western roast pork belly apple',
     intro: 'A Sunday roast version with apple, mustard and thyme.',
     kids: 'Use apple juice instead of cider.',
-    glaze: '#cf9a3f', top: 'herb',
     temp: 70, hours: 16, hold: 24, thick: 4.5, serves: 6, active: 35,
     ways: {
       oven: ['2½ h', 3, 'Put the seasoned pork in a snug dish with 200 ml water and the thyme. Cover with foil and roast at 160 °C for 2 hours until tender. Uncover and roast at 220 °C for 20 to 25 minutes until golden, then cut into portions.'],
@@ -186,7 +176,6 @@ export default [
     id: 'adobo', name: 'Pork adobo', aka: 'filipino adobong baboy soy vinegar',
     intro: 'The Filipino classic: soy, vinegar, garlic and bay, reduced until it clings.',
     kids: 'Strain out the peppercorns and bay, and spoon the sauce thinly. It is salty and a little sour.',
-    glaze: '#6a3216', art: 'cubes', top: 'none',
     temp: 75, hours: 10, hold: 14, thick: 4, serves: 4, active: 30,
     ways: braise(1),
     ingredients: {
@@ -202,7 +191,6 @@ export default [
     id: 'kakuni', name: 'Kakuni', aka: 'japanese braised pork belly daikon egg',
     intro: 'Thick Japanese belly blocks in a light soy and dashi broth, with daikon and eggs.',
     kids: 'Mild and very soft. Cut it small, and trim some of the fat if they do not like it.',
-    glaze: '#8a4b1e', art: 'cubes', top: 'scallion',
     temp: 77, hours: 12, hold: 14, thick: 5, serves: 4, active: 40,
     ways: braise(1),
     ingredients: {
@@ -219,7 +207,6 @@ export default [
     id: 'honey-garlic-belly', name: 'Honey garlic belly bites', aka: 'sticky pork bites samcan madu',
     intro: 'Small crisp cubes in sticky honey garlic sauce. They disappear first at parties.',
     kids: 'Cut the cubes small for under 5s, because belly fat is chewy when it cools.',
-    glaze: '#d98a24', art: 'cubes', top: 'sesame',
     temp: 70, hours: 16, hold: 24, thick: 3, serves: 4, active: 30,
     ways: crispCubes(3),
     ingredients: {
@@ -234,7 +221,6 @@ export default [
   {
     id: 'hui-guo-rou', name: 'Twice-cooked pork', aka: 'hui guo rou sichuan doubanjiang',
     intro: 'Sichuan belly, sliced thin and fried with chilli bean paste and leeks.',
-    glaze: '#b9341c', art: 'slices', top: 'scallion',
     temp: 77, hours: 9, hold: 12, thick: 4, serves: 4, active: 30,
     ways: {
       stove: ['40 min', 1, 'Simmer the raw slab in water with the salt, ginger and spring onion for 35 to 40 minutes, until the centre reads at least 71 °C.'],
@@ -252,7 +238,6 @@ export default [
   {
     id: 'kra-pao', name: 'Crispy belly kra pao', aka: 'thai basil pork moo krob',
     intro: 'Crisp belly cubes with garlic, chilli and holy basil, and a fried egg on top.',
-    glaze: '#8a3a17', art: 'cubes', top: 'herb',
     temp: 70, hours: 16, hold: 24, thick: 4, serves: 4, active: 30,
     ways: crispCubes(3),
     ingredients: {
@@ -269,7 +254,6 @@ export default [
     id: 'gua-bao', name: 'Pork belly bao', aka: 'gua bao taiwanese steamed buns',
     intro: 'Taiwanese steamed buns with soft belly, pickled greens and sweet peanut dust.',
     kids: 'Fun to build at the table. Grind the peanuts to powder, and skip them if there is an allergy.',
-    glaze: '#7a3a18', art: 'slices', top: 'herb',
     temp: 77, hours: 10, hold: 14, thick: 5, serves: 4, active: 35,
     ways: braise(1),
     ingredients: {
